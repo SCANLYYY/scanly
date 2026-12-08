@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCANLY Website</title>
+<meta name="claude:search" content="Multi-page website for SCANLY, a Brussels app that replaces paper receipts with a QR code at the till. Tabs explain how it works, features for shoppers, the offer for stores, Pro mode for self-employed people, the founders' story, FAQ, privacy policy and contact. Navy and teal brand with drawn phone and till mock-ups, like a startup landing site.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%230F1E3A' stroke-width='10' stroke-linecap='round'%3E%3Cpath d='M14 34V18a4 4 0 0 1 4-4h16'/%3E%3Cpath d='M62 14h16a4 4 0 0 1 4 4v16'/%3E%3Cpath d='M82 62v16a4 4 0 0 1-4 4H62'/%3E%3Cpath d='M34 82H18a4 4 0 0 1-4-4V62'/%3E%3C/g%3E%3Crect x='24' y='43' width='48' height='10' rx='5' fill='%2314B8A6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE confident consumer-tech startup, warm and plain-spoken
+   IDEA the till receipt: perforated edges, dashed rules, totals; it turns into a QR code
+   PICTURE a till screen showing a fresh QR, and a phone holding the saved receipt
+   COLOUR SCANLY navy #0F1E3A fields, teal #14B8A6 accent, white paper
+   TYPE Inter 800 display + Inter
+   LAYOUT navy hero band with title over the till-to-phone scene; tabs route by #hash; stack under 600px */
+:root{color-scheme:light;--bg:#ffffff;--ink:#0F1E3A;--soft:#F3F6FA;--line:#E3E8EF;--mut:#4F5B70;--navy:#0F1E3A;--navy2:#1B2D50;--teal:#14B8A6;--tealL:#2DD4BF;--tealT:#0F766E;--paper:#fff}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+html,body{background:#ffffff!important}
+body{margin:0;background:#ffffff;color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,42px);font-weight:800}
+h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+.lead{font-size:18px;color:var(--mut);max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:14px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:700}
+.btn.t{background:var(--teal);color:#06231f}.btn.o{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--tealL);outline-offset:2px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.card{background:var(--navy);color:#fff;border-radius:20px;padding:24px;display:grid;gap:10px;align-content:start}
+.card p{color:#c9d4e6}
+.ic{width:44px;height:44px;border-radius:13px;background:var(--navy2);display:grid;place-items:center}
+.ic svg{width:22px;height:22px;stroke:var(--tealL);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.page{display:none}.page.on{display:block}
+.sec-h{display:grid;gap:14px;margin-bottom:34px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);color:var(--ink);padding:0 max(5vw,16px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;gap:18px;min-height:68px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;letter-spacing:-.03em;font-size:25px;color:var(--ink)}
+.links{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.links a{text-decoration:none;color:var(--mut);font-weight:600;font-size:14.5px;padding:9px 11px;border-radius:10px}
+.links a:hover{color:var(--ink);background:var(--soft)}
+.links a[aria-current=page]{color:var(--ink);background:var(--soft);box-shadow:inset 0 -2px 0 var(--teal)}
+.links a.imp{color:#0F766E;font-weight:700}
+.menu{display:none;margin-left:auto;background:var(--soft);color:var(--ink);border:0;border-radius:12px;min-height:44px;padding:0 14px;font:inherit;font-weight:700}
+@media(max-width:900px){.menu{display:block}.links{display:none;width:100%;margin:0 0 12px}.links.open{display:grid;grid-template-columns:1fr 1fr}}
+</style>
+<header class="nav">
+  <div class="in">
+    <a class="logo" href="#home" aria-label="SCANLY home">
+      <svg width="36" height="36" viewBox="0 0 96 96" aria-hidden="true"><g fill="none" stroke="#0F1E3A" stroke-width="9" stroke-linecap="round"><path d="M14 34V18a4 4 0 0 1 4-4h16"/><path d="M62 14h16a4 4 0 0 1 4 4v16"/><path d="M82 62v16a4 4 0 0 1-4 4H62"/><path d="M34 82H18a4 4 0 0 1-4-4V62"/></g><rect x="24" y="43.5" width="48" height="9" rx="4.5" fill="#14B8A6"/></svg>
+      <span>scanly</span>
+    </a>
+    <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="links">Menu</button>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="#impact" class="imp">Impact</a><a href="#how">How it works</a><a href="#shoppers">Shoppers</a><a href="#stores">Stores</a><a href="#pro">Pro</a>
+      <a href="#story">Our story</a><a href="#founders">Founders</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ═════════════ HOME ═════════════ -->
+<section class="page" id="p-home">
+<style>
+.hero{background:var(--bg);border-bottom:1px solid var(--line);color:var(--ink);padding:clamp(36px,5vw,72px) max(5vw,16px) 0;overflow:hidden}
+.hero .in{display:grid;gap:34px;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:end}
+.hero h1{font-size:clamp(40px,5.4vw,70px);font-weight:800;letter-spacing:-.035em;max-width:13ch}
+.hero .lead{color:var(--mut);font-size:19px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero .top{display:grid;gap:22px;padding-bottom:clamp(36px,5vw,72px)}
+.soon{font-size:14px;color:var(--mut)}
+.scene{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:clamp(8px,1.6vw,22px);padding-top:10px}
+.till{background:linear-gradient(#EEF2F7,#E3E9F1);border:1px solid var(--line);border-radius:26px 26px 0 0;padding:18px 18px 0;justify-self:end;width:min(100%,250px)}
+.till .scr{background:#fff;box-shadow:0 1px 0 var(--line);border-radius:16px;padding:18px;display:grid;justify-items:center;gap:10px;color:var(--navy)}
+.till .scr b{font-size:14px}.till .scr small{font-size:13px;color:#4F5B70}
+.till .base{height:34px;margin:16px -18px 0;background:#D5DDE8;border-radius:0}
+.qr{width:128px;height:128px;animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.03)}}
+.arrow{align-self:center;color:var(--tealT);display:grid;justify-items:center;gap:6px;font-size:13px;font-weight:600;padding-bottom:60px}
+.arrow svg{width:48px;height:24px}
+.phone{width:min(100%,280px);background:#E6EBF2;border-radius:42px 42px 0 0;padding:10px 10px 0;box-shadow:0 30px 60px -34px rgba(15,30,58,.35),inset 0 0 0 1px #D5DDE8}
+.phone .sc{background:#FAFBFD;border-radius:32px 32px 0 0;padding:16px 14px 0;color:var(--navy);display:grid;gap:10px;height:400px;overflow:hidden;align-content:start}
+.sb{display:flex;justify-content:space-between;font-size:12px;font-weight:700;padding:0 8px}
+.rc{background:#fff;border-radius:16px;padding:14px;display:grid;gap:8px;font-size:13px}
+.rc .h{display:flex;gap:10px;align-items:center}.rc .h i{width:34px;height:34px;border-radius:10px;background:#B5121B22;color:#B5121B;display:grid;place-items:center;font-style:normal;font-weight:800}
+.rc .row{display:flex;justify-content:space-between;gap:8px;color:#3D4759}
+.rc hr{border:0;border-top:1.5px dashed #D5DBE4;margin:2px 0;width:100%}
+.rc .tot{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:20px}
+.ok{justify-self:start;background:#E0F7F4;color:#0F766E;border-radius:99px;padding:3px 10px;font-weight:700;font-size:12px}
+@media(max-width:980px){.hero .in{grid-template-columns:1fr}.hero .top{padding-bottom:0}.scene{max-width:640px}}
+@media(max-width:760px){.scene{grid-template-columns:1fr 1fr}.arrow{display:none}.till{padding:14px 14px 0}.qr{width:110px;height:110px}.phone .sc{height:330px}}
+@media(max-width:420px){.scene{grid-template-columns:1fr}.till{display:none}.phone{justify-self:center}}
+</style>
+<div class="hero">
+  <div class="in">
+    <div class="top">
+      <h1>Your receipt, without the paper.</h1>
+      <p class="lead">Pay, scan the QR code on the till screen, done. SCANLY keeps every receipt from every store in one free app, and helps stores stop printing.</p>
+      <div class="cta"><a class="btn t" href="#stores">For stores</a><a class="btn o" href="#shoppers">For shoppers</a></div>
+      <p class="soon">iPhone app in beta. Launching in Brussels.</p>
+    </div>
+    <div class="scene" aria-label="A till screen shows a QR code; the phone shows the saved receipt">
+      <div class="till"><div class="scr"><b>Scan for your receipt</b><svg class="qr" id="qrHero" viewBox="0 0 29 29" role="img" aria-label="QR code"></svg><small>New code for every customer</small></div><div class="base"></div></div>
+      <div class="arrow"><svg viewBox="0 0 64 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 6"><path d="M2 12h56"/><path d="M50 4l8 8-8 8" stroke-dasharray="0"/></svg>2 seconds</div>
+      <div class="phone"><div class="sc">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="rc">
+          <div class="h"><i>D</i><div><b>Delhaize Ixelles</b><br><span style="color:#5B6577">Today, 18:42</span></div></div>
+          <span class="ok">✓ Verified</span><hr>
+          <div class="row"><span>Sourdough</span><b>€2.95</b></div>
+          <div class="row"><span>Eggs x6</span><b>€3.49</b></div>
+          <div class="row"><span>Coffee beans</span><b>€7.49</b></div>
+          <div class="row"><span>Olive oil 750 ml</span><b>€9.99</b></div><hr>
+          <div class="tot"><span style="font-size:15px">Total</span><span>€23.92</span></div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+
+<div class="band" style="padding-bottom:0"><div class="in">
+  <div class="calc" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)">
+    <div style="display:grid;gap:12px"><h2 style="color:#fff">The end of paper receipts is why we exist.</h2><p style="color:#c9d4e6;font-size:17px">12 billion receipts a year in France alone. Made from trees and water, coated with bisphenols, impossible to recycle, and thrown away in seconds.</p></div>
+    <div style="display:grid;gap:12px;justify-items:start"><a class="btn t" href="#impact">See the real impact</a><p style="color:#9fb0cb;font-size:14px">With sources, and the honest truth about digital too.</p></div>
+  </div>
+</div></div>
+<style>
+.stats{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.stat{border-top:3px solid var(--teal);padding-top:16px;display:grid;gap:6px}
+.stat b{font-size:clamp(40px,5vw,56px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.stat span{color:var(--mut)}
+.note{font-size:13px;color:var(--mut);margin-top:18px}
+</style>
+<div class="band"><div class="in">
+  <div class="sec-h"><h2>Paper receipts don't work for anyone.</h2><p class="lead">We asked 52 people aged 16 to 25 in Brussels about their receipts. The answers were clear.</p></div>
+  <div class="stats">
+    <div class="stat"><b>76.9%</b><span>throw their receipt away straight after paying</span></div>
+    <div class="stat"><b>46.2%</b><span>have lost a receipt they actually needed, for a return or a warranty</span></div>
+    <div class="stat"><b>~70%</b><span>see paper receipts as of little or no use</span></div>
+    <div class="stat"><b>90%</b><span>say the environmental benefit would make them use SCANLY</span></div>
+  </div>
+  <p class="note">Source: SCANLY survey, February 2026, 52 respondents.</p>
+</div></div>
+
+<div class="band"><div class="in">
+  <div class="sec-h"><h2>One app for every store.</h2><p class="lead">Store apps only show receipts from their own chain. SCANLY works across all of them, so your receipts finally live in one place.</p></div>
+  <div class="grid" id="homeFeat"></div>
+  <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn t" href="#how">See how it works</a><a class="btn o" href="#story">Read our story</a></div>
+</div></div>
+</section>
+
+
+<!-- ═════════════ IMPACT ═════════════ -->
+<section class="page" id="p-impact">
+<style>
+.ihero{display:grid;gap:34px;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center}
+.ihero h2{font-size:clamp(34px,5vw,58px)}
+.roll{background:var(--navy);border-radius:26px;padding:28px;color:#fff;display:grid;gap:16px}
+.roll .big{font-size:clamp(48px,7vw,84px);font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--tealL)}
+.roll p{color:#c9d4e6}
+.facts{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.fact{background:var(--navy);color:#fff;border-radius:22px;padding:26px;display:grid;gap:8px;align-content:start}
+.fact b{font-size:clamp(34px,4vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1.05;color:var(--tealL)}
+.fact span{color:#fff;font-weight:600}
+.fact small{color:#9fb0cb;font-size:13px}
+.vs{width:100%;border-collapse:collapse;font-size:15.5px}
+.vs th{text-align:left;font-size:13px;color:var(--mut);font-weight:700;padding:10px 12px;border-bottom:2px solid var(--ink)}
+.vs td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.vs td:first-child{font-weight:700;white-space:nowrap}
+.vs .win td{background:#E0F7F4}
+.calc{background:var(--navy);color:#fff;border-radius:24px;padding:clamp(22px,3vw,36px);display:grid;gap:22px;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center}
+.calc label{display:grid;gap:10px;font-weight:700}
+.calc input[type=range]{width:100%;accent-color:#2DD4BF;height:44px}
+.calc .n{font-size:40px;font-weight:800;color:var(--tealL)}
+.res{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.res div{background:var(--navy2);border-radius:16px;padding:16px;display:grid;gap:2px}
+.res b{font-size:28px;font-weight:800;white-space:nowrap}
+.res span{color:#c9d4e6;font-size:14px}
+.src{font-size:13.5px;color:var(--mut);display:grid;gap:6px;margin:0;padding-left:18px}
+.src a{color:var(--tealT)}
+@media(max-width:820px){.ihero,.calc{grid-template-columns:1fr}}
+</style>
+<div class="band"><div class="in ihero">
+  <div style="display:grid;gap:18px">
+    <h2>A receipt lives two seconds. Its footprint doesn't.</h2>
+    <p class="lead">Making the end of paper receipts real is why SCANLY exists. Every receipt is made from trees, water and energy, coated with chemicals, printed, and then almost always thrown away within seconds. It can't even be recycled.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn t" href="#stores">Make your store paper-free</a></div>
+  </div>
+  <div class="roll">
+    <p style="color:#fff;font-weight:700">Every year in France alone</p>
+    <div class="big">12 billion</div>
+    <p>receipts printed, using about <b style="color:#fff">150,000 tonnes of paper</b>. France stopped printing them by default in August 2023.</p>
+    <p style="font-size:13px;color:#9fb0cb">French Ministry of Economy (DGCCRF), 2023.</p>
+  </div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="in">
+  <div class="sec-h"><h2>What one little slip really costs.</h2><p class="lead">The best measured figures come from the United States, where receipts have been studied for years. Europe's habits are similar.</p></div>
+  <div class="facts">
+    <div class="fact"><b>3 million</b><span>trees a year</span><small>cut to make US receipts. Green America</small></div>
+    <div class="fact"><b>~34 billion L</b><span>of water a year</span><small>nearly 9 billion gallons, for US receipts. Green America</small></div>
+    <div class="fact"><b>450,000 cars</b><span>worth of CO₂</span><small>over 4 billion pounds of CO₂ a year in the US. Green America</small></div>
+    <div class="fact"><b>Not recyclable</b><span>goes in the bin</span><small>the chemical coating contaminates recycled paper, so receipts belong in the bin</small></div>
+  </div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="in split">
+  <div style="display:grid;gap:16px">
+    <h2>It's also on your hands.</h2>
+    <p class="lead">Receipts are printed with heat, not ink. The paper is coated with bisphenols that react to heat, and they pass into the skin.</p>
+    <ul class="list">
+      <li><div><b>BPA is banned in EU receipts since 2020</b><span>but it was mostly replaced by BPS, a close chemical cousin with similar hormone-disrupting concerns.</span></div></li>
+      <li><div><b>Cashiers are the most exposed</b><span>people who handle receipts all day carry more BPA in their bodies, and hand cream or sanitiser makes absorption worse.</span></div></li>
+      <li><div><b>No receipt, no exposure</b><span>a QR code on a screen touches nobody.</span></div></li>
+    </ul>
+  </div>
+  <div style="display:grid;gap:16px">
+    <h2>Isn't digital polluting too?</h2>
+    <p class="lead">Yes, and we take it seriously. An emailed receipt is not automatically greener: estimates quoted in the French Senate suggest it can emit around 2 g of CO₂ more than a printed one, once it is sent, stored and kept forever in inboxes.</p>
+    <div class="scroll"><table class="vs">
+      <thead><tr><th>Receipt</th><th>What it costs</th></tr></thead>
+      <tbody>
+        <tr><td>Paper</td><td>Trees, water, energy, a chemical coating, not recyclable, thrown away in seconds.</td></tr>
+        <tr><td>Email</td><td>From about 0.3 g CO₂e for a short email to around 50 g with a heavy attachment, sent, stored in two inboxes, rarely deleted.</td></tr>
+        <tr class="win"><td>SCANLY</td><td>A few kilobytes of text. No email, no PDF, no images, one copy. Delete your account and it's gone.</td></tr>
+      </tbody></table></div>
+  </div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="in">
+  <div class="sec-h"><h2>How much paper would your store save?</h2><p class="lead">Move the slider to the number of receipts your till prints on a normal day.</p></div>
+  <div class="calc">
+    <label for="rc">Receipts per day<span class="n" id="rcN">800</span><input type="range" id="rc" min="50" max="5000" step="50" value="800"></label>
+    <div class="res">
+      <div><b id="rKg">3,650 kg</b><span>of paper a year</span></div>
+      <div><b id="rTr">610</b><span>trees' worth of paper</span></div>
+      <div><b id="rRec">292,000</b><span>receipts never printed</span></div>
+    </div>
+  </div>
+  <p class="note">Estimate: about 12.5 g of paper per receipt (150,000 t for 12 billion receipts in France) and about 167 trees per tonne of paper (25 million trees for 150,000 t). Real figures depend on receipt length.</p>
+</div></div>
+
+<div class="band" style="background:#F8FAFC"><div class="in split">
+  <div style="display:grid;gap:14px">
+    <h2>Our commitments.</h2>
+    <ul class="list">
+      <li><div><b>Light by design</b><span>Receipts are stored as plain text, never as emails, PDFs or images.</span></div></li>
+      <li><div><b>Measured, not claimed</b><span>Every partner store sees how many paper receipts it avoided each month.</span></div></li>
+      <li><div><b>Paper stays a choice</b><span>Anyone who wants a printed receipt still gets one. We just stop printing by default.</span></div></li>
+      <li><div><b>Less waste beyond paper</b><span>Our anti-waste deals help stores sell food before its date instead of throwing it away.</span></div></li>
+    </ul>
+  </div>
+  <div style="display:grid;gap:12px;align-content:start">
+    <h3>Sources</h3>
+    <ol class="src">
+      <li><a href="https://www.economie.gouv.fr/dgccrf/actualites-dgccrf/tickets-de-caisse-et-de-carte-bancaire-le-1er-aout-remise-la-demande-du-client">DGCCRF, French Ministry of Economy (2023): receipts printed on request</a></li>
+      <li><a href="https://reports.greenamerica.org/skip-the-slip">Green America, Skip the Slip report</a></li>
+      <li><a href="https://www.climateaction.org/news/report-skip-the-slip-environmental-costs-human-health-risks-of-paper-receip">Climate Action, summary of Skip the Slip</a></li>
+      <li><a href="https://www.senat.fr/questions/base/2022/qSEQ221204495.html">French Senate, question on the carbon footprint of digital receipts (2022)</a></li>
+      <li><a href="https://warwick.ac.uk/services/estates/admin/records_management/references">University of Warwick, email carbon estimates (Berners-Lee)</a></li>
+      <li><a href="https://pubs.rsc.org/en/Content/ArticleLanding/2025/VA/D4VA00132J">RSC Environmental Science: Advances (2025): BPA and BPS in thermal receipts</a></li>
+      <li><a href="https://www.pca.state.mn.us/green-chemistry/bpa-thermal-paper">Minnesota Pollution Control Agency: BPA in thermal paper</a></li>
+    </ol>
+  </div>
+</div></div>
+</section>
+
+<!-- ═════════════ HOW IT WORKS ═════════════ -->
+<section class="page" id="p-how">
+<style>
+.steps{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));counter-reset:s}
+.step{background:var(--navy);color:#fff;border-radius:20px;padding:24px;display:grid;gap:12px;align-content:start}
+.step .n{width:40px;height:40px;border-radius:50%;background:var(--teal);color:#06231f;display:grid;place-items:center;font-weight:800}
+.step p{color:#c9d4e6}
+.flow{margin-top:44px;background:var(--navy);color:#fff;border-radius:24px;padding:clamp(22px,4vw,40px);display:grid;gap:22px}
+.flow p{color:#c9d4e6}
+.chain{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px}
+.chain div{background:var(--navy2);border-radius:16px;padding:16px;display:grid;gap:4px}
+.chain b{color:var(--tealL)}
+.chain span{font-size:14px;color:#c9d4e6}
+</style>
+<div class="band"><div class="in">
+  <div class="sec-h"><h2>From till to phone in three steps.</h2><p class="lead">No account to show, no card to link, no email to give at the till. Just a camera.</p></div>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h3>Pay as usual</h3><p>Card, Bancontact, cash: nothing changes. The cashier closes the sale on the till like always.</p></div>
+    <div class="step"><div class="n">2</div><h3>Scan the QR code</h3><p>A fresh QR code appears on the till screen or the payment terminal. Open SCANLY and point your camera at it.</p></div>
+    <div class="step"><div class="n">3</div><h3>Your receipt is saved</h3><p>Every item, price, VAT and the return deadline land in your app, verified by the store. No paper printed.</p></div>
+  </div>
+  <div class="flow">
+    <h3 style="font-size:24px">What happens behind the screen</h3>
+    <p>Each QR code is generated for one customer, works once and expires after a few minutes. Nobody can scan your receipt over your shoulder later, and two customers never share a code.</p>
+    <div class="chain">
+      <div><b>Till</b><span>sends the total and items to SCANLY</span></div>
+      <div><b>SCANLY</b><span>creates a single-use code, valid 5 minutes</span></div>
+      <div><b>Screen</b><span>shows it as a QR code</span></div>
+      <div><b>Your phone</b><span>claims it: the receipt is now yours only</span></div>
+    </div>
+    <p>No new hardware: SCANLY plugs into the till software the store already uses. Lost signal? You can type the short code printed under the QR instead.</p>
+  </div>
+</div></div>
+</section>
+
+<!-- ═════════════ SHOPPERS ═════════════ -->
+<section class="page" id="p-shoppers">
+<div class="band"><div class="in">
+  <div class="sec-h"><h2>Everything a receipt should have been.</h2><p class="lead">SCANLY is free for shoppers. Here is what the app does today.</p></div>
+  <div class="grid" id="shopFeat"></div>
+  <p class="note">Available in English, French and Dutch.</p>
+</div></div>
+</section>
+
+<!-- ═════════════ STORES ═════════════ -->
+<section class="page" id="p-stores">
+<style>
+.split{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start}
+.list{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.list li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px}
+.list li::before{content:"";width:24px;height:24px;border-radius:50%;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-9' fill='none' stroke='%2306231f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;margin-top:2px}
+.list b{display:block}
+.list span{color:var(--mut)}
+.plan{border-radius:22px;padding:28px;display:grid;gap:14px;background:var(--navy);color:#fff}
+.plan p{color:#c9d4e6}
+.phase{display:grid;gap:10px;counter-reset:p}
+.phase div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}
+.phase i{font-style:normal;font-weight:800;color:var(--tealL);min-width:64px}
+</style>
+<div class="band"><div class="in">
+  <div class="sec-h"><h2>Stop printing. Start knowing your customers.</h2><p class="lead">SCANLY is paid for by stores, not shoppers. In return you save on paper, show real ESG progress, and reach customers who just bought from you.</p></div>
+  <div class="split">
+    <ul class="list">
+      <li><div><b>Lower printing costs</b><span>A store printing 2,000 receipts a day spends roughly €600 a month on paper and ink (our estimate). Every scan is one receipt less.</span></div></li>
+      <li><div><b>No new hardware</b><span>SCANLY connects to your existing till software through a simple API. We handle the integration during the pilot.</span></div></li>
+      <li><div><b>Anti-waste and promotions</b><span>Post near-expiry discounts and offers from a simple web page. Shoppers nearby see them in the Deals tab, by commune.</span></div></li>
+      <li><div><b>Returns without arguments</b><span>Every receipt is verified and shows the return deadline. No more "I lost the ticket".</span></div></li>
+      <li><div><b>Measurable ESG impact</b><span>See how many paper receipts your store avoided each month, ready for your sustainability report.</span></div></li>
+      <li><div><b>Anonymous insights</b><span>Understand baskets and visit patterns in aggregate. We never sell personal data.</span></div></li>
+    </ul>
+    <div class="plan">
+      <h3 style="font-size:24px">Start with a free pilot</h3>
+      <p>We are looking for our first stores in Brussels, independent franchises first.</p>
+      <div class="phase">
+        <div><i>Month 0</i><span>We connect SCANLY to your till. No cost.</span></div>
+        <div><i>Month 1–3</i><span>Free pilot: QR at checkout, staff briefing, in-store signs.</span></div>
+        <div><i>Review</i><span>We share the numbers: scans, paper saved, customer feedback.</span></div>
+        <div><i>After</i><span>Continue with a monthly subscription per store, if it works for you.</span></div>
+      </div>
+      <a class="btn t" href="#contact" style="justify-self:start">Book a pilot</a>
+    </div>
+  </div>
+</div></div>
+<div class="band"><div class="in">
+  <div class="sec-h"><h2>Built to respect the rules.</h2></div>
+  <div class="grid">
+    <div class="card"><h3>Your official receipt stays official</h3><p>Where the law requires a certified till receipt (for example the "white till" in restaurants and cafés), SCANLY delivers the digital copy of that receipt; it does not replace your certified system.</p></div>
+    <div class="card"><h3>GDPR from day one</h3><p>Receipts are private to each shopper. Stores see aggregated, anonymous figures only. Shoppers can delete their account and data at any time.</p></div>
+    <div class="card"><h3>Paper on request</h3><p>A customer who prefers paper can still get it. SCANLY simply makes printing the exception, not the default.</p></div>
+  </div>
+</div></div>
+</section>
+
+<!-- ═════════════ PRO ═════════════ -->
+<section class="page" id="p-pro">
+<style>
+.pro{display:grid;gap:34px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+.sheet{background:#fff;color:#0F1E3A;border-radius:18px;padding:22px;box-shadow:0 0 0 1px var(--line);display:grid;gap:12px;font-size:13.5px}
+.sheet .tt{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid var(--teal);padding-bottom:10px}
+.sheet table{width:100%;border-collapse:collapse}
+.sheet th{text-align:left;font-size:11.5px;color:#5B6678;font-weight:700;border-bottom:1.5px solid #0F1E3A;padding:5px 3px}
+.sheet td{padding:6px 3px;border-bottom:1px solid #E5E9F0}
+.sheet .n{text-align:right;white-space:nowrap}
+.sheet tfoot td{font-weight:800;border-bottom:0;border-top:1.5px solid #0F1E3A}
+@media(max-width:760px){.pro{grid-template-columns:1fr}}
+</style>
+<div class="band"><div class="in pro">
+  <div style="display:grid;gap:18px">
+    <h2>Pro mode, for the self-employed.</h2>
+    <p class="lead">Flag a receipt as a business expense, pick a category, add a note. At the end of the month, send your accountant a clean file in two taps.</p>
+    <ul class="list">
+      <li><div><b>VAT split by rate</b><span>6 %, 12 % and 21 %, excl. and incl. VAT, per month, quarter or year.</span></div></li>
+      <li><div><b>CSV for your accountant</b><span>Opens straight in Excel, one line per VAT rate.</span></div></li>
+      <li><div><b>Expense report as PDF</b><span>Your company name and VAT number, every receipt, totals by rate, a space to sign.</span></div></li>
+      <li><div><b>Categories and notes</b><span>Meals, travel, supplies, equipment: write "Lunch with client" once and it stays with the receipt.</span></div></li>
+    </ul>
+    <p class="note" style="margin:0">A simplified till receipt is not always a valid VAT invoice. To recover VAT, your accountant may still ask for an invoice in your company's name.</p>
+  </div>
+  <div class="sheet" aria-label="Example expense report">
+    <div class="tt"><b style="font-size:18px">Expense report</b><b style="color:#0F766E;letter-spacing:.06em">SCANLY</b></div>
+    <span style="color:#5B6678">Period: December 2026 · example</span>
+    <table><thead><tr><th>Date</th><th>Supplier</th><th>Category</th><th class="n">VAT</th><th class="n">Total</th></tr></thead>
+      <tbody>
+        <tr><td>03/12</td><td>Delhaize</td><td>Meals</td><td class="n">€1.95</td><td class="n">€20.15</td></tr>
+        <tr><td>05/12</td><td>Proxy Delhaize</td><td>Supplies</td><td class="n">€1.83</td><td class="n">€32.37</td></tr>
+        <tr><td>09/12</td><td>Carrefour Express</td><td>Meals</td><td class="n">€1.10</td><td class="n">€13.16</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="3">Total</td><td class="n">€4.88</td><td class="n">€65.68</td></tr></tfoot></table>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><span class="ok">6 % · €2.57</span><span class="ok">21 % · €1.21</span><span class="ok">Mixed · €1.10</span></div>
+  </div>
+</div></div>
+</section>
+
+<!-- ═════════════ STORY ═════════════ -->
+<section class="page" id="p-story">
+<style>
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0;position:relative}
+.tl li{display:grid;grid-template-columns:150px 28px minmax(0,1fr);gap:16px;padding-bottom:30px;position:relative}
+.tl li::after{content:"";position:absolute;left:177px;top:22px;bottom:0;width:2px;background:var(--line)}
+.tl li:last-child::after{display:none}
+.tl time{font-weight:800;color:var(--tealT);white-space:nowrap;padding-top:1px}
+.tl .dot{width:16px;height:16px;border-radius:50%;background:var(--teal);margin:5px 0 0 6px;box-shadow:0 0 0 5px color-mix(in srgb,var(--teal) 20%,transparent)}
+.tl .dot.next{background:var(--bg);box-shadow:inset 0 0 0 2.5px var(--teal)}
+.tl div{display:grid;gap:6px}.tl p{color:var(--mut)}
+@media(max-width:600px){.tl li{grid-template-columns:24px minmax(0,1fr)}.tl time{grid-column:2}.tl .dot{grid-row:1;margin-left:0}.tl div{grid-column:2}.tl li::after{left:7px}}
+.quote{background:var(--navy);color:#fff;border-radius:24px;padding:clamp(24px,4vw,44px);font-size:clamp(20px,2.6vw,28px);font-weight:700;letter-spacing:-.01em;line-height:1.3}
+.quote small{display:block;margin-top:14px;font-size:15px;color:#c9d4e6;font-weight:500}
+</style>
+<div class="band"><div class="in" style="display:grid;gap:44px">
+  <div class="sec-h" style="margin:0"><h2>It started with a receipt nobody wanted.</h2><p class="lead">A Saturday checkout in Brussels. The receipt prints, gets a two-second glance, and lands in the bin by the door. A week later, the item needs to go back, and the proof of purchase is gone. Jules and Arthur had both lived that moment too many times, and started asking why, in a city where everyone pays by phone, the receipt was still made of paper.</p></div>
+  <div class="quote">"What if the QR code was at the till, linked to the cashier's screen, and changed for every customer?"<small>The question we wrote down on day one. It is still exactly how SCANLY works today.</small></div>
+  <ol class="tl">
+    <li><time>Early 2026</time><span class="dot"></span><div><h3>The idea</h3><p>Store apps only show their own receipts, emails get lost, bank statements show no items. We wanted the opposite: one QR code at the till, renewed for every customer, and one app that keeps receipts from every store.</p></div></li>
+    <li><time>Feb 2026</time><span class="dot"></span><div><h3>Listening first</h3><p>Before writing a line of code, we surveyed 52 young people in Brussels, ran a focus group and sat down with a supermarket manager. 76.9% threw their receipts away immediately; almost half had lost one they needed. The store side was just as clear: paper costs money every single day.</p></div></li>
+    <li><time>Spring 2026</time><span class="dot"></span><div><h3>The model</h3><p>Free for shoppers, paid by stores. Start in Brussels with independent franchise stores, who decide quickly, then grow to restaurants and retail chains. Every new store makes the app more useful for everyone already using it.</p></div></li>
+    <li><time>Dec 2026</time><span class="dot"></span><div><h3>The app is real</h3><p>SCANLY now runs on iPhone: QR scanning, receipt history, budgets, anti-waste deals by commune, price comparison across stores and a Pro mode for the self-employed. Built in Brussels, in English, French and Dutch.</p></div></li>
+    <li><time>Next</time><span class="dot next"></span><div><h3>First stores, App Store launch</h3><p>Our first pilot stores in Brussels, the public release on the App Store, then the rest of Belgium.</p></div></li>
+  </ol>
+</div></div>
+</section>
+
+<!-- ═════════════ FOUNDERS ═════════════ -->
+<section class="page" id="p-founders">
+<style>
+.people{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr))}
+.person{background:var(--navy);color:#fff;border-radius:24px;overflow:hidden;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr)}
+.person img{width:100%;height:100%;min-height:340px;object-fit:cover;object-position:50% 20%;display:block;background:#E3E9F1}
+.person .txt{display:flex;flex-direction:column;justify-content:center}
+@media(max-width:560px){.person{grid-template-columns:1fr}.person img{aspect-ratio:4/5;height:auto;min-height:0}}
+.person .top{padding:28px 28px 0;display:grid;gap:4px}
+.av{width:84px;height:84px;border-radius:24px;background:var(--teal);color:#06231f;display:grid;place-items:center;font-size:30px;font-weight:800;flex:none}
+.person .top span{color:var(--tealL);font-weight:600}
+.person .body{padding:24px 28px 28px;display:grid;gap:12px}
+.person .body p{color:#c9d4e6}
+.tags{display:flex;gap:8px;flex-wrap:wrap}.tags span{background:var(--navy2);border:1px solid var(--navy2);color:#fff;border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600}
+</style>
+<div class="band"><div class="in">
+  <div class="sec-h"><h2>The founders.</h2><p class="lead">Two founders from Brussels, one shared frustration, and the same idea.</p></div>
+  <div class="people">
+    <article class="person">
+      <img src="jules.jpg" alt="Portrait of Jules Van Campenhoudt" width="900" height="1125" loading="lazy">
+      <div class="txt"><div class="top"><div><h3 style="font-size:24px">Jules Van Campenhoudt</h3><span>Co-founder</span></div></div>
+      <div class="body"><p>Jules leads strategy and product. He designed how the QR code moves from the till to your phone, built the first version of the app and runs the launch with the first stores.</p><div class="tags"><span>Strategy</span><span>Product</span><span>Operations</span></div></div>
+    </div>
+    </article>
+    <article class="person">
+      <img src="arthur.jpg" alt="Portrait of Arthur Van Malder" width="900" height="1125" loading="lazy">
+      <div class="txt"><div class="top"><div><h3 style="font-size:24px">Arthur Van Malder</h3><span>Co-founder</span></div></div>
+      <div class="body"><p>Arthur co-founded SCANLY with Jules and leads partnerships and growth: the conversations with store owners, the pilot programme and getting shoppers to scan their first receipt.</p><div class="tags"><span>Partnerships</span><span>Growth</span></div></div>
+    </div>
+    </article>
+  </div>
+</div></div>
+</section>
+
+<!-- ═════════════ FAQ ═════════════ -->
+<section class="page" id="p-faq">
+<style>
+.faq{display:grid;gap:12px;max-width:860px}
+.faq details{background:var(--navy);color:#fff;border-radius:16px;padding:0 20px}
+.faq summary{cursor:pointer;font-weight:700;font-size:17px;min-height:60px;display:flex;align-items:center;list-style:none;gap:12px}
+.faq summary::after{content:"+";margin-left:auto;font-size:24px;color:var(--tealL);font-weight:600}
+.faq details[open] summary::after{content:"–"}
+.faq p{color:#c9d4e6;padding-bottom:18px}
+</style>
+<div class="band"><div class="in">
+  <div class="sec-h"><h2>Questions we often get.</h2></div>
+  <div class="faq" id="faqList"></div>
+</div></div>
+</section>
+
+<!-- ═════════════ PRIVACY ═════════════ -->
+<section class="page" id="p-privacy">
+<style>.legal{max-width:760px;display:grid;gap:22px}.legal h3{margin-top:8px}.legal p,.legal li{color:var(--mut)}.legal ul{margin:0;padding-left:20px;display:grid;gap:6px}</style>
+<div class="band"><div class="in legal">
+  <h2>Privacy policy</h2>
+  <p>Last updated: 8 December 2026. This policy covers the SCANLY app and this website.</p>
+  <h3>What we collect</h3>
+  <ul><li>Your email address and password (stored encrypted) to run your account.</li><li>The receipts you choose to save: store, date, items, prices, VAT, payment method and return deadline.</li><li>Settings you choose: language, commune, monthly budget, and Pro mode details (company name and VAT number) if you turn it on.</li></ul>
+  <h3>What we do with it</h3>
+  <ul><li>Show your receipts, budgets and insights to you, and nobody else.</li><li>Build anonymous price comparisons: item prices from saved receipts are stored without any link to your account.</li><li>We do not sell your data, and stores never see who you are.</li></ul>
+  <h3>Camera</h3>
+  <p>The camera is only used to read QR codes. No photo or video is stored.</p>
+  <h3>Your rights</h3>
+  <p>Under the GDPR you can access, correct or delete your data. Delete your account from Account → Delete account in the app: your receipts are erased permanently. For any request, write to us at the address on the Contact page.</p>
+</div></div>
+</section>
+
+<!-- ═════════════ CONTACT ═════════════ -->
+<section class="page" id="p-contact">
+<style>
+.form{display:grid;gap:14px;background:var(--navy);color:#fff;border-radius:22px;padding:clamp(20px,3vw,32px)}
+.form label{font-weight:600;font-size:15px;display:grid;gap:6px}
+.form input,.form textarea,.form select{font:inherit;font-size:16px;color:#0F1E3A;background:#fff;border:1.5px solid #fff;border-radius:12px;padding:12px 14px;min-height:48px}
+.form textarea{min-height:130px;resize:vertical}
+.sent{display:none;background:color-mix(in srgb,var(--teal) 18%,var(--bg));border-radius:14px;padding:14px;font-weight:600}
+</style>
+<div class="band"><div class="in split">
+  <div style="display:grid;gap:18px">
+    <h2>Let's talk.</h2>
+    <p class="lead">A store that wants a free pilot, a shopper with an idea, a journalist or an investor: we read everything.</p>
+    <div class="card"><b>Email</b><a id="mail" href="mailto:hello@scanly.be" style="font-size:20px;font-weight:700;color:var(--tealL)">hello@scanly.be</a><p>Based in Brussels, Belgium.</p></div>
+  </div>
+  <form class="form" id="form">
+    <label for="f-who">I am
+      <select id="f-who"><option>A store or restaurant</option><option>A shopper</option><option>Self-employed (Pro mode)</option><option>Press or investor</option><option>Other</option></select></label>
+    <label for="f-name">Name<input id="f-name" required autocomplete="name"></label>
+    <label for="f-msg">Message<textarea id="f-msg" required></textarea></label>
+    <button class="btn t" type="submit" style="justify-self:start">Write the email</button>
+    <p class="sent" id="sent">Your email app should open with the message ready. If it doesn't, write to hello@scanly.be.</p>
+  </form>
+</div></div>
+</section>
+</main>
+
+<style>
+.foot{background:#fff;border-top:1px solid var(--line);color:var(--mut);padding:44px max(5vw,16px) 30px}
+.foot .in{display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.foot a{color:var(--ink);text-decoration:none;display:block;padding:4px 0}
+.foot b{color:var(--ink);display:block;margin-bottom:6px}
+.cta-band{background:#E0F7F4;color:var(--ink);padding:clamp(30px,4vw,52px) max(5vw,16px)}
+.cta-band .in{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.cta-band .btn{background:var(--teal);color:#06231f}
+</style>
+<div class="cta-band"><div class="in"><h2 style="font-size:clamp(24px,3vw,34px)">Ready to print less?</h2><a class="btn" href="#contact">Get in touch</a></div></div>
+<footer class="foot">
+  <div class="in">
+    <div><b>SCANLY</b>Digital receipts by QR code.<br>Made in Brussels.</div>
+    <div><b>Product</b><a href="#impact">Our impact</a><a href="#how">How it works</a><a href="#shoppers">For shoppers</a><a href="#stores">For stores</a><a href="#pro">Pro mode</a></div>
+    <div><b>Company</b><a href="#story">Our story</a><a href="#founders">Founders</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+    <div><b>Legal</b><a href="#privacy">Privacy policy</a><a href="#contact">Support</a></div>
+  </div>
+  <p class="in" style="margin-top:28px;font-size:13px">© 2026 SCANLY</p>
+</footer>
+
+<script>
+{
+const ICONS = {
+  receipt:'M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z M9 8h6 M9 12h6',
+  scan:'M4 8V5a1 1 0 0 1 1-1h3 M16 4h3a1 1 0 0 1 1 1v3 M20 16v3a1 1 0 0 1-1 1h-3 M8 20H5a1 1 0 0 1-1-1v-3 M8 12h8',
+  store:'M3 9l2-5h14l2 5 M4 9v11h16V9 M9 20v-6h6v6',
+  clock:'M12 7v5l3 2 M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z',
+  chart:'M4 20V10 M10 20V4 M16 20v-7 M22 20H2',
+  tag:'M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z M8 8h.01',
+  compare:'M7 4L3 8l4 4 M3 8h14 M17 12l4 4-4 4 M21 16H7',
+  chat:'M4 5h16v11H9l-5 4z M8 10h8',
+  shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M9 12l2 2 4-4',
+  leaf:'M5 19c0-9 6-14 15-14 0 9-5 15-14 15 M5 19l7-7',
+  pin:'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z M12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+  brief:'M3 8h18v12H3z M8 8V5h8v3 M3 13h18'
+};
+const ic = (k) => `<div class="ic"><svg viewBox="0 0 24 24"><path d="${ICONS[k]}"/></svg></div>`;
+const card = ([k, t, p]) => `<div class="card">${ic(k)}<h3>${t}</h3><p>${p}</p></div>`;
+
+const HOME = [
+  ['scan','Scan at the till','A new QR code for every customer. Point your camera, the receipt is saved in a second.'],
+  ['store','Every store, one app','Supermarkets, bakeries, shops: all your receipts together, searchable by store or product.'],
+  ['leaf','Zero paper','Each scan is one receipt not printed, and one less thing in your pocket or your bin.']
+];
+const SHOP = [
+  ['receipt','All your receipts','Itemised, verified by the store, searchable by product or shop. Share one in a tap.'],
+  ['clock','Return reminders','Each receipt shows how many days you have left to return an item.'],
+  ['chart','Budget and insights','Set a monthly budget and see where your money goes, store by store.'],
+  ['tag','Anti-waste deals','Near-expiry discounts and promotions from stores in your commune, with distance and stock.'],
+  ['pin','Your commune','Pick one of Brussels\' 19 communes and see what is good around you, within 2 or 5 km.'],
+  ['compare','Compare prices','Real prices from SCANLY receipts, chain by chain, and how much your basket would cost elsewhere.'],
+  ['chat','Ask your receipts','"How much did I spend at Delhaize this month?" Get the answer without scrolling.'],
+  ['brief','Pro mode','Business expenses, VAT by rate and an export for your accountant.'],
+  ['shield','Private by design','Your receipts are visible to you only. Delete your account and everything goes.']
+];
+const FAQ = [
+  ['Is SCANLY free?','Yes, for shoppers. Stores pay a monthly subscription after a free pilot.'],
+  ['Do I need to give my email at the till?','No. You only scan the QR code. Your SCANLY account stays on your phone.'],
+  ['Can someone else scan my QR code?','Each code works once and expires after a few minutes. Once you scan it, the receipt belongs to your account only.'],
+  ['What if my phone is dead or offline?','Ask for a paper receipt, as you always could. If you are only offline, type the short code shown under the QR code once you are back online.'],
+  ['Which stores use SCANLY?','We are starting with pilot stores in Brussels. Stores that join will show the SCANLY QR at checkout.'],
+  ['Does it work with my store\'s loyalty card?','Yes, the two are independent. SCANLY keeps your receipts; your loyalty card keeps working as usual.'],
+  ['Is a SCANLY receipt valid for returns?','It is the digital copy of the store\'s own receipt, verified by the store, with every item and the purchase date.'],
+  ['Where do the compared prices come from?','From item prices on saved receipts, stored anonymously. Nobody can see who bought what.'],
+  ['Is there an Android app?','iPhone comes first. Android is planned after the Brussels launch.'],
+  ['How do I delete my data?','In the app: Account → Delete account. Everything is erased permanently.']
+];
+document.getElementById('homeFeat').innerHTML = HOME.map(card).join('');
+document.getElementById('shopFeat').innerHTML = SHOP.map(card).join('');
+document.getElementById('faqList').innerHTML = FAQ.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+// QR-like pattern with finder squares (decorative)
+const qr = document.getElementById('qrHero');
+let seed = 20260308;
+const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+const finder = (x, y) => `<rect x="${x}" y="${y}" width="7" height="7" fill="#0F1E3A"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#0F1E3A"/>`;
+let cells = '';
+for (let y = 0; y < 29; y++) for (let x = 0; x < 29; x++) {
+  const inF = (x < 8 && y < 8) || (x > 20 && y < 8) || (x < 8 && y > 20);
+  if (!inF && rnd() > 0.52) cells += `<rect x="${x}" y="${y}" width="1.02" height="1.02"/>`;
+}
+qr.innerHTML = `<rect width="29" height="29" fill="#fff"/><g fill="#0F1E3A">${cells}</g>${finder(0,0)}${finder(22,0)}${finder(0,22)}`;
+
+// Impact calculator
+const rc = document.getElementById('rc');
+const fmt = (n) => Math.round(n).toLocaleString('en-GB');
+const calc = () => {
+  const n = Number(rc.value), year = n * 365, kg = year * 12.5 / 1000;
+  document.getElementById('rcN').textContent = fmt(n);
+  document.getElementById('rKg').textContent = fmt(kg) + ' kg';
+  document.getElementById('rTr').textContent = fmt(kg / 1000 * 167);
+  document.getElementById('rRec').textContent = fmt(year);
+};
+rc.addEventListener('input', calc); calc();
+
+// Hash routing between tabs
+const PAGES = ['home','impact','how','shoppers','stores','pro','story','founders','faq','privacy','contact'];
+const links = document.getElementById('links');
+const show = () => {
+  const h = location.hash.slice(1);
+  const id = PAGES.includes(h) ? h : 'home';
+  document.querySelectorAll('.page').forEach((p) => p.classList.toggle('on', p.id === 'p-' + id));
+  links.querySelectorAll('a').forEach((a) => {
+    if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+  links.classList.remove('open');
+  document.getElementById('menuBtn').setAttribute('aria-expanded', 'false');
+  window.scrollTo(0, 0);
+  document.title = 'SCANLY' + (id === 'home' ? '' : ' · ' + (links.querySelector(`a[href="#${id}"]`)?.textContent || 'Privacy'));
+};
+window.addEventListener('hashchange', show);
+show();
+
+document.getElementById('menuBtn').addEventListener('click', (e) => {
+  const open = links.classList.toggle('open');
+  e.currentTarget.setAttribute('aria-expanded', String(open));
+});
+
+document.getElementById('form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const who = document.getElementById('f-who').value;
+  const name = document.getElementById('f-name').value;
+  const msg = document.getElementById('f-msg').value;
+  const href = document.getElementById('mail').getAttribute('href') + '?subject=' + encodeURIComponent('SCANLY · ' + who) + '&body=' + encodeURIComponent(msg + '\n\n' + name);
+  document.getElementById('sent').style.display = 'block';
+  location.href = href;
+});
+}
+</script>
+</body>
+</html>
