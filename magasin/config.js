@@ -2,5 +2,5 @@
 // (never put the secret / service_role key here).
 window.SCANLY_CONFIG = {
   url: 'https://iabhzhsdyfvcbkwegpae.supabase.co',
-  key: '',
+  key: 'sb_publishable__plKnHsDtjPc-zCbuunjIg_TQyIMFTO',
 };
