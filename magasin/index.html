@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCANLY Espace magasin</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%230F1E3A' stroke-width='10' stroke-linecap='round'%3E%3Cpath d='M14 34V18a4 4 0 0 1 4-4h16'/%3E%3Cpath d='M62 14h16a4 4 0 0 1 4 4v16'/%3E%3Cpath d='M82 62v16a4 4 0 0 1-4 4H62'/%3E%3Cpath d='M34 82H18a4 4 0 0 1-4-4V62'/%3E%3C/g%3E%3Crect x='24' y='43' width='48' height='10' rx='5' fill='%2314B8A6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#0F1E3A;--navy:#0F1E3A;--navy2:#1B2D50;--teal:#14B8A6;--tealL:#2DD4BF;--tealT:#0F766E;--mut:#4F5B70;--line:#E3E8EF;--soft:#F5F7FA;--waste:#C2410C}
+*{box-sizing:border-box;min-width:0}
+html,body{background:#fff}
+body{margin:0;color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif}
+.top{border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+.top .in{max-width:980px;margin:0 auto;min-height:64px;display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:23px;letter-spacing:-.03em;text-decoration:none;color:var(--ink)}
+.tag{font-size:13px;font-weight:600;color:var(--tealT);background:#E0F7F4;border-radius:99px;padding:3px 10px}
+main{max-width:980px;margin:0 auto;padding:32px max(5vw,16px) 64px;display:grid;gap:22px}
+h1{font-size:clamp(28px,4vw,38px);line-height:1.1;letter-spacing:-.02em;margin:0}
+h2{font-size:20px;margin:0;letter-spacing:-.01em}
+p{margin:0}
+.mut{color:var(--mut)}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;gap:14px}
+.dark{background:var(--navy);color:#fff;border:0}
+.dark .mut{color:#c9d4e6}
+label{font-weight:600;font-size:14px;display:grid;gap:6px}
+input,select{font:inherit;font-size:16px;height:48px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;color:var(--ink);background:#fff;width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--tealL);outline-offset:2px}
+.btn{font:inherit;font-weight:700;min-height:48px;padding:0 20px;border-radius:14px;border:0;cursor:pointer;background:var(--teal);color:#06231f}
+.btn.o{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.d{background:#fff;color:#B42318;box-shadow:inset 0 0 0 1.5px #F3C9C4}
+.btn:disabled{opacity:.6;cursor:default}
+.grid2{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.stat{background:var(--navy);color:#fff;border-radius:18px;padding:18px;display:grid;gap:2px}
+.stat b{font-size:32px;font-weight:800;letter-spacing:-.03em;color:var(--tealL);line-height:1.1}
+.stat span{color:#c9d4e6;font-size:14px}
+.seg{display:flex;background:#E9EDF2;border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1;height:42px;border:0;border-radius:10px;background:transparent;font:inherit;font-weight:600;color:var(--mut);cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.pv{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:14px;padding:12px}
+.badge{width:56px;height:56px;border-radius:14px;color:#fff;font-weight:800;display:grid;place-items:center;flex:none}
+.offer{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.offer:first-of-type{border-top:0}
+.offer .ctl{grid-column:2;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.qty button{width:40px;height:40px;border:0;background:#fff;font-size:20px;cursor:pointer;color:var(--ink)}
+.qty span{min-width:34px;text-align:center;font-weight:700}
+.ended{opacity:.55}
+.msg{border-radius:12px;padding:12px 14px;font-weight:600;display:none}
+.msg.ok{display:block;background:#E0F7F4;color:var(--tealT)}
+.msg.err{display:block;background:#FDECEA;color:#B42318}
+.hide{display:none!important}
+
+.logo svg{flex:none}
+#logout{white-space:nowrap}
+@media(max-width:480px){.tag{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="/" aria-label="SCANLY">
+    <svg width="34" height="34" viewBox="0 0 96 96" aria-hidden="true"><g fill="none" stroke="#0F1E3A" stroke-width="9" stroke-linecap="round"><path d="M14 34V18a4 4 0 0 1 4-4h16"/><path d="M62 14h16a4 4 0 0 1 4 4v16"/><path d="M82 62v16a4 4 0 0 1-4 4H62"/><path d="M34 82H18a4 4 0 0 1-4-4V62"/></g><rect x="24" y="43.5" width="48" height="9" rx="4.5" fill="#14B8A6"/></svg>
+    scanly</a>
+  <span class="tag">Espace magasin</span>
+  <button class="btn o hide" id="logout" style="margin-left:auto;min-height:40px">Se déconnecter</button>
+</div></header>
+
+<main>
+  <!-- Sign in -->
+  <section id="login" class="grid2" style="align-items:start">
+    <div style="display:grid;gap:14px">
+      <h1>Publiez vos offres anti-gaspi en 30 secondes.</h1>
+      <p class="mut">Vos promotions et produits à date courte apparaissent tout de suite dans l'app SCANLY, chez les clients de votre commune.</p>
+    </div>
+    <form class="card" id="loginForm">
+      <h2>Connexion</h2>
+      <label for="key">Clé du magasin<input id="key" autocomplete="off" spellcheck="false" placeholder="Votre clé SCANLY" required></label>
+      <label style="display:flex;align-items:center;gap:10px;font-weight:500"><input type="checkbox" id="remember" checked style="width:20px;height:20px"> Rester connecté sur cet appareil</label>
+      <button class="btn" type="submit">Se connecter</button>
+      <div class="msg" id="loginMsg"></div>
+      <p class="mut" style="font-size:14px">Pas encore de clé ? Écrivez-nous depuis <a href="/#contact">la page contact</a> pour rejoindre le pilote gratuit.</p>
+    </form>
+  </section>
+
+  <!-- Dashboard -->
+  <section id="app" class="hide" style="display:grid;gap:22px">
+    <div>
+      <p class="mut" id="storeCity"></p>
+      <h1 id="storeName">Magasin</h1>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="sMonth">0</b><span>tickets SCANLY ce mois-ci</span></div>
+      <div class="stat"><b id="sPaper">0 kg</b><span>de papier évité au total</span></div>
+      <div class="stat"><b id="sOffers">0</b><span>offres en ligne</span></div>
+    </div>
+
+    <div class="grid2" style="align-items:start">
+      <form class="card" id="offerForm">
+        <h2>Nouvelle offre</h2>
+        <div class="seg" role="group" aria-label="Type d'offre">
+          <button type="button" data-kind="expiring" aria-pressed="true">Anti-gaspi</button>
+          <button type="button" data-kind="promo" aria-pressed="false">Promotion</button>
+        </div>
+        <label for="title">Produit<input id="title" required maxlength="80" placeholder="Ex. Yaourt grec 500 g"></label>
+        <div class="grid2">
+          <label for="price">Prix normal (€)<input id="price" inputmode="decimal" required placeholder="2,79"></label>
+          <label for="pct">Réduction<select id="pct"><option>10</option><option>20</option><option selected>30</option><option>40</option><option>50</option><option>60</option><option>70</option></select></label>
+        </div>
+        <div class="grid2">
+          <label for="bb" id="bbBox">À consommer avant<input id="bb" type="date"></label>
+          <label for="hours" id="hoursBox" class="hide">Durée<select id="hours"><option value="6">6 heures</option><option value="24" selected>1 jour</option><option value="72">3 jours</option><option value="168">1 semaine</option></select></label>
+          <label for="stock">Quantité (facultatif)<input id="stock" inputmode="numeric" placeholder="5"></label>
+        </div>
+        <div class="pv" aria-live="polite">
+          <div class="badge" id="pvBadge" style="background:var(--waste)">-30%</div>
+          <div><b id="pvTitle">Produit</b><div class="mut" id="pvPrice">—</div></div>
+        </div>
+        <button class="btn" type="submit" id="publish">Publier l'offre</button>
+        <div class="msg" id="offerMsg"></div>
+      </form>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+          <h2>Vos offres</h2>
+          <button class="btn o" id="reload" style="min-height:40px">Actualiser</button>
+        </div>
+        <div id="list"><p class="mut">Chargement…</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+{
+const cfg = window.SCANLY_CONFIG || {};
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const euro = (n) => Number(n).toLocaleString('fr-BE', { style: 'currency', currency: 'EUR' });
+const ERR = {
+  invalid_api_key: 'Cette clé n\'est pas reconnue.', not_found: 'Offre introuvable ou déjà terminée.',
+  missing_title: 'Indiquez le nom du produit.', invalid_stock: 'Quantité invalide.',
+};
+const errText = (e) => { const m = e?.message || String(e); return Object.entries(ERR).find(([k]) => m.includes(k))?.[1] || m; };
+
+let sb = null, key = null, kind = 'expiring';
+try { if (cfg.url && cfg.key) sb = window.supabase.createClient(cfg.url, cfg.key, { auth: { persistSession: false } }); } catch {}
+const rpc = async (fn, args) => {
+  if (!sb) throw new Error('Configuration manquante (config.js).');
+  const { data, error } = await sb.rpc(fn, args);
+  if (error) throw error;
+  return data;
+};
+const show = (el, text, ok) => { el.textContent = text; el.className = 'msg ' + (ok ? 'ok' : 'err'); };
+
+async function signIn(k, remember) {
+  const rows = await rpc('store_me', { p_api_key: k });
+  if (!rows || !rows.length) throw new Error('invalid_api_key');
+  key = k;
+  try { remember ? localStorage.setItem('scanly_store_key', k) : localStorage.removeItem('scanly_store_key'); } catch {}
+  $('storeName').textContent = rows[0].name;
+  $('storeCity').textContent = rows[0].city || '';
+  $('login').classList.add('hide');
+  $('app').classList.remove('hide');
+  $('logout').classList.remove('hide');
+  refresh();
+}
+
+async function refresh() {
+  try {
+    const [stats] = await rpc('store_stats', { p_api_key: key });
+    if (stats) {
+      $('sMonth').textContent = stats.receipts_month;
+      $('sPaper').textContent = String(stats.paper_kg).replace('.', ',') + ' kg';
+      $('sOffers').textContent = stats.offers_active;
+    }
+  } catch {}
+  try {
+    const rows = await rpc('store_offers', { p_api_key: key });
+    $('list').innerHTML = rows.length ? rows.map(row).join('') : '<p class="mut">Aucune offre pour l\'instant. Publiez la première à gauche.</p>';
+  } catch (e) { $('list').innerHTML = '<p class="mut">' + esc(errText(e)) + '</p>'; }
+}
+
+function row(o) {
+  const price = Number(o.original_price), now = price * (1 - o.discount_pct / 100);
+  const waste = o.kind === 'expiring';
+  const when = o.active
+    ? (waste && o.best_before ? 'À consommer avant le ' + new Date(o.best_before + 'T12:00').toLocaleDateString('fr-BE') : 'Jusqu\'au ' + new Date(o.ends_at).toLocaleString('fr-BE', { dateStyle: 'short', timeStyle: 'short' }))
+    : 'Terminée';
+  const ctl = o.active ? `<div class="ctl">
+      ${o.stock != null ? `<div class="qty" aria-label="Quantité restante"><button data-act="minus" data-id="${esc(o.id)}" data-stock="${o.stock}" aria-label="Un de moins">−</button><span>${o.stock}</span><button data-act="plus" data-id="${esc(o.id)}" data-stock="${o.stock}" aria-label="Un de plus">+</button></div>` : ''}
+      <button class="btn d" data-act="end" data-id="${esc(o.id)}" style="min-height:40px">Terminer</button></div>` : '';
+  return `<div class="offer ${o.active ? '' : 'ended'}">
+    <div class="badge" style="background:${waste ? 'var(--waste)' : 'var(--navy)'}">-${o.discount_pct}%</div>
+    <div><b>${esc(o.title)}</b><div class="mut" style="font-size:14px">${euro(now)} <s>${euro(price)}</s> · ${esc(when)}</div></div>
+    ${ctl}</div>`;
+}
+
+$('list').addEventListener('click', async (e) => {
+  const b = e.target.closest('button[data-act]');
+  if (!b) return;
+  b.disabled = true;
+  try {
+    if (b.dataset.act === 'end') {
+      await rpc('end_offer', { p_api_key: key, p_id: b.dataset.id });
+    } else {
+      const s = Number(b.dataset.stock) + (b.dataset.act === 'plus' ? 1 : -1);
+      await rpc('set_offer_stock', { p_api_key: key, p_id: b.dataset.id, p_stock: Math.max(0, s) });
+    }
+    refresh();
+  } catch (err) { alertBox(errText(err)); b.disabled = false; }
+});
+const alertBox = (t) => show($('offerMsg'), t, false);
+
+// Offer form
+document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => {
+  kind = b.dataset.kind;
+  document.querySelectorAll('.seg button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  $('bbBox').classList.toggle('hide', kind !== 'expiring');
+  $('hoursBox').classList.toggle('hide', kind === 'expiring');
+  preview();
+}));
+const priceVal = () => Number(String($('price').value).replace(',', '.'));
+function preview() {
+  const p = priceVal(), pct = Number($('pct').value);
+  $('pvBadge').textContent = '-' + pct + '%';
+  $('pvBadge').style.background = kind === 'expiring' ? 'var(--waste)' : 'var(--navy)';
+  $('pvTitle').textContent = $('title').value.trim() || 'Produit';
+  $('pvPrice').innerHTML = p > 0 ? `${euro(p * (1 - pct / 100))} <s>${euro(p)}</s>` : '—';
+}
+['title', 'price', 'pct'].forEach((id) => $(id).addEventListener('input', preview));
+{ const d = new Date(); d.setDate(d.getDate() + 1); $('bb').value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+preview();
+
+$('offerForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const p = priceVal();
+  if (!(p > 0)) return show($('offerMsg'), 'Indiquez un prix valide, par exemple 2,79.', false);
+  if (kind === 'expiring' && !$('bb').value) return show($('offerMsg'), 'Indiquez la date de consommation.', false);
+  const st = $('stock').value.trim();
+  $('publish').disabled = true;
+  try {
+    await rpc('create_offer', {
+      p_api_key: key, p_title: $('title').value.trim(), p_kind: kind, p_price: p, p_discount: Number($('pct').value),
+      p_best_before: kind === 'expiring' ? $('bb').value : null, p_hours: Number($('hours').value),
+      p_stock: st ? Math.max(0, parseInt(st, 10) || 0) : null,
+    });
+    show($('offerMsg'), 'Offre publiée ✓ Elle est visible dans l\'app.', true);
+    $('title').value = ''; $('price').value = ''; $('stock').value = ''; preview();
+    refresh();
+  } catch (err) { show($('offerMsg'), errText(err), false); }
+  finally { $('publish').disabled = false; }
+});
+
+// Sign in / out
+$('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  try { await signIn($('key').value.trim(), $('remember').checked); }
+  catch (err) { show($('loginMsg'), errText(err), false); }
+});
+$('logout').addEventListener('click', () => {
+  try { localStorage.removeItem('scanly_store_key'); } catch {}
+  location.reload();
+});
+$('reload').addEventListener('click', refresh);
+
+if (!sb) show($('loginMsg'), 'Espace magasin bientôt disponible.', false);
+let saved = null;
+try { saved = localStorage.getItem('scanly_store_key'); } catch {}
+if (saved && sb) signIn(saved, true).catch(() => { try { localStorage.removeItem('scanly_store_key'); } catch {} });
+}
+</script>
+</body>
+</html>
