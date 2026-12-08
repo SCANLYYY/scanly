@@ -136,7 +136,8 @@ $('add').onclick = () => addLine(true);
 async function signIn(k) {
   if (!sb) throw new Error('config');
   const { data, error } = await sb.rpc('store_me', { p_api_key: k });
-  if (error || !data || !data.length) throw new Error('bad');
+  if (error) throw new Error('srv:' + (error.message || error.code || 'erreur'));
+  if (!data || !data.length) throw new Error('bad');
   key = k;
   try { localStorage.setItem('scanly_store_key', k); } catch {}
   $('storeName').textContent = data[0].name + (data[0].city ? ' · ' + data[0].city : '');
@@ -152,7 +153,7 @@ function resetSale() {
 $('login').addEventListener('submit', async (e) => {
   e.preventDefault(); $('loginErr').textContent = '';
   try { await signIn($('keyIn').value.trim()); }
-  catch (err) { $('loginErr').textContent = err.message === 'config' ? 'Caisse pas encore configurée (clé Supabase manquante).' : 'Cette clé caisse n\'est pas valide.'; }
+  catch (err) { $('loginErr').textContent = err.message === 'config' ? 'Caisse pas encore configurée (clé Supabase manquante).' : err.message.startsWith('srv:') ? 'Erreur serveur : ' + err.message.slice(4) : 'Cette clé caisse n\'est pas valide (aucun magasin trouvé).'; }
 });
 
 $('sale').addEventListener('submit', async (e) => {
