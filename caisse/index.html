@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Caisse SCANLY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#0F1E3A;--teal:#14B8A6;--tealL:#2DD4BF;--tealT:#0F766E;--mut:#4F5B70;--line:#E3E8EF;--soft:#F5F7FA}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;background:var(--soft)}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:0 max(4vw,16px);height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.03em}
+.logo svg{width:28px;height:28px}
+.tag{font-size:13px;font-weight:600;color:var(--tealT);background:#E0F7F4;border-radius:99px;padding:3px 10px}
+main{max-width:760px;margin:0 auto;padding:24px max(4vw,16px) 48px;display:grid;gap:18px}
+h1{font-size:28px;margin:0;letter-spacing:-.02em}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;gap:14px}
+label{font-weight:600;font-size:14px;display:grid;gap:6px}
+input,select{font:inherit;font-size:16px;height:48px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;color:var(--ink);background:#fff;width:100%;min-width:0}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--tealL);outline-offset:2px}
+.btn{font:inherit;font-weight:700;min-height:52px;padding:0 20px;border-radius:14px;border:0;cursor:pointer;background:var(--teal);color:#06231f;font-size:17px}
+.btn.o{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);font-size:15px;min-height:44px}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 64px 100px 84px 44px;gap:8px;align-items:end}
+.row .x{height:48px;border:0;background:none;color:var(--mut);cursor:pointer;font-size:22px;border-radius:10px}
+.hd{font-size:13px;color:var(--mut);font-weight:600}
+.sum{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:14px}
+.sum b{font-size:34px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.mut{color:var(--mut)}
+.err{color:#B42318;font-weight:600;font-size:14px}
+.status{text-align:center;display:grid;gap:10px;justify-items:center;padding:30px 22px}
+.big{font-size:26px;font-weight:800}
+.pill{display:inline-flex;align-items:center;gap:8px;font-weight:700;padding:8px 14px;border-radius:99px;background:#E0F7F4;color:var(--tealT)}
+.pill.wait{background:#FFF4E5;color:#9A3412}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+[hidden]{display:none!important}
+@media (max-width:560px){.row{grid-template-columns:minmax(0,1fr) 56px 88px 40px}.row .rate{display:none}.hd.rate{display:none}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo"><svg viewBox="0 0 34 34" aria-hidden="true" fill="none" stroke-width="3.5" stroke-linecap="round"><path stroke="#0F1E3A" d="M2 11V5a3 3 0 0 1 3-3h6M23 2h6a3 3 0 0 1 3 3v6M32 23v6a3 3 0 0 1-3 3h-6M11 32H5a3 3 0 0 1-3-3v-6"/><path d="M8 17h18" stroke="#14B8A6"/></svg>scanly <span class="tag">Caisse</span></div>
+  <button class="btn o" id="logout" hidden>Changer de magasin</button>
+</header>
+
+<main>
+  <!-- login -->
+  <form class="card" id="login" hidden>
+    <h1>Caisse SCANLY</h1>
+    <p class="mut">Entre la clé caisse de ton magasin. Elle reste enregistrée sur cet appareil.</p>
+    <label>Clé caisse<input id="keyIn" autocomplete="off" autocapitalize="off" spellcheck="false" required></label>
+    <button class="btn" type="submit">Ouvrir la caisse</button>
+    <p class="err" id="loginErr" role="alert"></p>
+  </form>
+
+  <!-- new ticket -->
+  <form class="card" id="sale" hidden>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><h1>Nouveau ticket</h1><span class="mut" id="storeName"></span></div>
+    <div class="row" aria-hidden="true"><span class="hd">Article</span><span class="hd">Qté</span><span class="hd">Prix unit.</span><span class="hd rate">TVA</span><span></span></div>
+    <div id="lines" style="display:grid;gap:8px"></div>
+    <button class="btn o" type="button" id="add">+ Ajouter un article</button>
+    <div class="two">
+      <label>Paiement<select id="pay"><option>Carte</option><option>Bancontact</option><option>Espèces</option><option>Payconiq</option></select></label>
+      <label>Total TVA comprise<input id="totalIn" inputmode="decimal" placeholder="calculé automatiquement"></label>
+    </div>
+    <div class="sum"><span class="mut" id="vatTxt">TVA : 0,00 €</span><b id="totalTxt">0,00 €</b></div>
+    <button class="btn" type="submit" id="send">Envoyer sur l'écran</button>
+    <p class="err" id="saleErr" role="alert"></p>
+  </form>
+
+  <!-- status -->
+  <section class="card status" id="sent" hidden aria-live="polite">
+    <span class="pill wait" id="pill">En attente du scan…</span>
+    <p class="big" id="sentTotal"></p>
+    <p class="mut" id="sentHelp">Le QR est affiché sur l'écran client. Il expire dans 5 minutes.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+      <button class="btn o" type="button" id="cancel">Annuler (ticket papier)</button>
+      <button class="btn" type="button" id="next">Client suivant</button>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script src="../magasin/config.js"></script>
+<script>
+(() => {
+const cfg = window.SCANLY_CONFIG || {};
+let sb = null;
+try { if (cfg.url && cfg.key) sb = window.supabase.createClient(cfg.url, cfg.key, { auth: { persistSession: false } }); } catch {}
+const $ = (id) => document.getElementById(id);
+const num = (v) => { const n = parseFloat(String(v ?? '').replace(/\s/g, '').replace(',', '.')); return isFinite(n) ? n : 0; };
+const eur = (n) => (Number(n) || 0).toLocaleString('fr-BE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+const r2 = (n) => Math.round(n * 100) / 100;
+let key = null, token = null, statusTimer = null;
+
+function view(id) { ['login', 'sale', 'sent'].forEach((v) => { $(v).hidden = v !== id; }); $('logout').hidden = id === 'login'; }
+
+function addLine(focus) {
+  const d = document.createElement('div');
+  d.className = 'row';
+  d.innerHTML = '<input aria-label="Article" class="n" placeholder="Article" autocomplete="off">' +
+    '<input aria-label="Quantité" class="q" inputmode="numeric" value="1">' +
+    '<input aria-label="Prix unitaire" class="p" inputmode="decimal" placeholder="0,00">' +
+    '<select aria-label="Taux de TVA" class="rate"><option value="6">6 %</option><option value="12">12 %</option><option value="21">21 %</option><option value="0">0 %</option></select>' +
+    '<button type="button" class="x" aria-label="Retirer l\'article">×</button>';
+  d.querySelector('.x').onclick = () => { d.remove(); if (!$('lines').children.length) addLine(); calc(); };
+  d.addEventListener('input', calc);
+  $('lines').appendChild(d);
+  if (focus) d.querySelector('.n').focus();
+}
+
+function readLines() {
+  return [...$('lines').children].map((d) => {
+    const qty = Math.max(1, Math.round(num(d.querySelector('.q').value)) || 1);
+    const unit = num(d.querySelector('.p').value);
+    const rate = num(d.querySelector('.rate').value);
+    return { name: d.querySelector('.n').value.trim(), qty, price: r2(unit * qty), vat_rate: rate };
+  }).filter((l) => l.name && l.price > 0);
+}
+
+function calc() {
+  const lines = readLines();
+  const sum = r2(lines.reduce((a, l) => a + l.price, 0));
+  const vat = r2(lines.reduce((a, l) => a + l.price * l.vat_rate / (100 + l.vat_rate), 0));
+  const manual = num($('totalIn').value);
+  $('totalTxt').textContent = eur(lines.length ? sum : manual);
+  $('vatTxt').textContent = lines.length ? 'TVA : ' + eur(vat) : 'Total seul, sans détail';
+  return { lines, total: lines.length ? sum : manual, vat: lines.length ? vat : null };
+}
+$('totalIn').addEventListener('input', calc);
+$('add').onclick = () => addLine(true);
+
+async function signIn(k) {
+  if (!sb) throw new Error('config');
+  const { data, error } = await sb.rpc('store_me', { p_api_key: k });
+  if (error || !data || !data.length) throw new Error('bad');
+  key = k;
+  try { localStorage.setItem('scanly_store_key', k); } catch {}
+  $('storeName').textContent = data[0].name + (data[0].city ? ' · ' + data[0].city : '');
+  resetSale();
+}
+
+function resetSale() {
+  clearInterval(statusTimer); token = null;
+  $('lines').innerHTML = ''; addLine(); $('totalIn').value = ''; $('saleErr').textContent = '';
+  calc(); view('sale');
+}
+
+$('login').addEventListener('submit', async (e) => {
+  e.preventDefault(); $('loginErr').textContent = '';
+  try { await signIn($('keyIn').value.trim()); }
+  catch (err) { $('loginErr').textContent = err.message === 'config' ? 'Caisse pas encore configurée (clé Supabase manquante).' : 'Cette clé caisse n\'est pas valide.'; }
+});
+
+$('sale').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const { lines, total, vat } = calc();
+  if (!(total > 0)) { $('saleErr').textContent = 'Ajoute au moins un article avec un prix, ou un total.'; return; }
+  $('send').disabled = true; $('saleErr').textContent = '';
+  const { data, error } = await sb.rpc('create_receipt', { p_api_key: key, p_total: total, p_items: lines, p_payment_method: $('pay').value, p_vat: vat });
+  $('send').disabled = false;
+  if (error || !data || !data.length) { $('saleErr').textContent = 'Envoi impossible. Vérifie la connexion et réessaie.'; return; }
+  token = data[0].token;
+  $('sentTotal').textContent = eur(total);
+  $('pill').className = 'pill wait'; $('pill').textContent = 'En attente du scan…';
+  $('sentHelp').textContent = "Le QR est affiché sur l'écran client. Il expire dans 5 minutes.";
+  $('cancel').hidden = false;
+  view('sent');
+  clearInterval(statusTimer);
+  statusTimer = setInterval(checkStatus, 1500);
+});
+
+async function checkStatus() {
+  if (!token) return;
+  const { data } = await sb.rpc('receipt_status', { p_token: token });
+  if (data === 'claimed') {
+    clearInterval(statusTimer);
+    $('pill').className = 'pill'; $('pill').textContent = '✓ Ticket reçu par le client';
+    $('sentHelp').textContent = 'Pas besoin d\'imprimer.'; $('cancel').hidden = true;
+    setTimeout(() => { if (!$('sent').hidden && $('pill').className === 'pill') resetSale(); }, 4000);
+  } else if (data === 'expired') {
+    clearInterval(statusTimer);
+    $('pill').className = 'pill wait'; $('pill').textContent = 'Code expiré';
+    $('sentHelp').textContent = 'Le client n\'a pas scanné. Donne-lui le ticket papier si besoin.'; $('cancel').hidden = true;
+  }
+}
+
+$('cancel').onclick = async () => { if (token) await sb.rpc('cancel_receipt', { p_api_key: key, p_token: token }); resetSale(); };
+$('next').onclick = resetSale;
+$('logout').onclick = () => { try { localStorage.removeItem('scanly_store_key'); } catch {} key = null; clearInterval(statusTimer); view('login'); };
+
+let saved = null;
+try { saved = localStorage.getItem('scanly_store_key'); } catch {}
+view('login');
+if (!sb) $('loginErr').textContent = 'Caisse pas encore configurée (clé Supabase manquante).';
+else if (saved) signIn(saved).catch(() => { try { localStorage.removeItem('scanly_store_key'); } catch {} });
+})();
+</script>
+</body>
+</html>

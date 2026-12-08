@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F1E3A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Écran SCANLY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#0F1E3A;--navy2:#1B2D50;--teal:#14B8A6;--tealT:#0F766E;--mut:#4F5B70;--sub:#B9C4D6;--line:#E3E8EF;--soft:#F3F6FA}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#fff;color:var(--ink);font-family:Inter,system-ui,-apple-system,sans-serif;-webkit-user-select:none;user-select:none}
+.view{position:fixed;inset:0;display:none}
+.view.on{display:flex;animation:in .35s ease}
+@keyframes in{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.view.on{animation:none}}
+.logo{display:flex;align-items:center;gap:12px;font-size:clamp(20px,2.2vw,28px);font-weight:800;letter-spacing:-.5px}
+.logo svg{width:1.3em;height:1.3em}
+h1{margin:0;font-weight:800;letter-spacing:-.03em;line-height:1.05}
+p{margin:0}
+/* setup */
+#setup{align-items:center;justify-content:center;padding:24px;background:var(--soft)}
+.box{background:#fff;border:1px solid var(--line);border-radius:24px;padding:32px;max-width:460px;width:100%;display:grid;gap:16px}
+label{font-weight:600;font-size:14px;display:grid;gap:6px}
+input{font:inherit;font-size:16px;height:50px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;width:100%;color:var(--ink)}
+.btn{font:inherit;font-weight:700;min-height:50px;border:0;border-radius:14px;background:var(--teal);color:#06231f;cursor:pointer;font-size:16px}
+.err{color:#B42318;font-weight:600;font-size:14px;min-height:1em}
+/* waiting */
+#waiting{flex-direction:row}
+.rc{flex:1 1 0;min-width:0;background:var(--soft);padding:clamp(24px,4vw,48px) clamp(24px,4.5vw,56px);display:flex;flex-direction:column;gap:clamp(16px,2.4vh,28px)}
+.ticket{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(20px,2.6vw,32px) clamp(20px,2.8vw,36px);display:flex;flex-direction:column;min-height:0;flex:1 1 auto}
+.th{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+.th b{font-size:clamp(18px,1.8vw,22px)}
+.th span{color:var(--mut);font-size:15px;white-space:nowrap}
+.lines{overflow:hidden;flex:1 1 auto;min-height:0;position:relative}
+.line{display:flex;justify-content:space-between;gap:16px;font-size:clamp(15px,1.35vw,17px);padding:8px 0;border-bottom:1px dashed var(--line)}
+.line .q{color:var(--mut)}
+.line .p{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.more{color:var(--mut);font-size:15px;padding-top:8px}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding-top:16px}
+.tot span{font-size:20px;font-weight:700}
+.tot b{font-size:clamp(30px,3.2vw,42px);font-weight:800;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.vat{font-size:14px;color:var(--mut);padding-top:4px}
+.qr{width:clamp(340px,42vw,560px);flex:none;background:var(--ink);color:#fff;padding:clamp(24px,4vw,56px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(16px,3vh,28px);text-align:center}
+.qr h1{font-size:clamp(28px,3.2vw,42px)}
+.qr .nl{font-size:18px;color:var(--sub);margin-top:6px}
+.code{background:#fff;border-radius:24px;padding:clamp(14px,2vw,26px)}
+.code svg{display:block;width:clamp(200px,min(24vw,40vh),320px);height:auto}
+.timer{display:flex;align-items:center;gap:10px;font-size:17px;color:var(--sub);font-variant-numeric:tabular-nums}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--teal)}
+.help{font-size:16px;color:var(--sub);max-width:380px}
+/* claimed */
+#claimed{background:var(--ink);color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:32px;text-align:center;padding:40px}
+.ok{width:clamp(120px,14vw,168px);aspect-ratio:1;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.4)}to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.ok{animation:none}}
+.ok svg{width:52%;height:52%}
+#claimed h1{font-size:clamp(40px,5vw,60px)}
+.stats{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
+.stat{background:var(--navy2);border-radius:18px;padding:20px 32px;display:grid;gap:4px;min-width:220px}
+.stat b{font-size:36px;font-weight:800}
+.stat span{font-size:16px;color:var(--sub)}
+/* idle */
+#idle{flex-direction:column;gap:clamp(20px,4vh,36px);padding:clamp(24px,5vh,52px) clamp(24px,5vw,64px)}
+.ih{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.ih span{color:var(--mut);font-size:17px}
+#idle h1{font-size:clamp(36px,4.2vw,54px)}
+.deals{display:flex;gap:24px;flex:1;min-height:0}
+.deal{flex:1 1 0;min-width:0;background:var(--ink);color:#fff;border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.chip{align-self:flex-start;font-size:14px;font-weight:700;color:var(--ink);padding:6px 12px;border-radius:99px;background:#fff}
+.chip.w{background:var(--teal)}
+.deal .t{font-size:clamp(20px,2vw,26px);font-weight:700;line-height:1.2}
+.deal .pr{display:flex;align-items:baseline;gap:12px;margin-top:auto;flex-wrap:wrap}
+.deal .pr b{font-size:clamp(32px,3.2vw,42px);font-weight:800;letter-spacing:-1px}
+.deal .pr s{color:var(--sub);font-size:18px}
+.deal .pr i{font-style:normal;font-weight:700;color:var(--teal);font-size:20px}
+.deal .w2{font-size:15px;color:var(--sub)}
+.empty{flex:1;display:flex;align-items:center;justify-content:center;background:var(--soft);border-radius:22px;text-align:center;padding:32px}
+.empty p{font-size:clamp(22px,2.4vw,30px);font-weight:700;max-width:640px;line-height:1.3}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:var(--soft);border-radius:18px;padding:18px 28px;font-size:18px}
+.bar .m{color:var(--mut)}
+.bar .h{font-weight:700;color:var(--tealT)}
+.off{position:fixed;right:14px;bottom:10px;font-size:12px;color:var(--mut);opacity:0;transition:opacity .3s}
+.off.on{opacity:1}
+@media (max-width:820px){#waiting{flex-direction:column}.qr{width:auto}.rc{display:none}.deals{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg" viewBox="0 0 34 34"><g fill="none" stroke-width="3.5" stroke-linecap="round"><path stroke="currentColor" d="M2 11V5a3 3 0 0 1 3-3h6M23 2h6a3 3 0 0 1 3 3v6M32 23v6a3 3 0 0 1-3 3h-6M11 32H5a3 3 0 0 1-3-3v-6"/><path d="M8 17h18" stroke="#14B8A6"/></g></symbol></svg>
+
+<section id="setup" class="view">
+  <form class="box" id="setupForm">
+    <div class="logo"><svg aria-hidden="true"><use href="#lg"/></svg>scanly</div>
+    <h1 style="font-size:28px">Écran du magasin</h1>
+    <p style="color:var(--mut)">Entre le code écran que SCANLY t'a donné. Il reste enregistré sur cette tablette.</p>
+    <label>Code écran<input id="keyIn" autocomplete="off" autocapitalize="off" spellcheck="false" required></label>
+    <button class="btn" type="submit">Démarrer l'écran</button>
+    <p class="err" id="setupErr" role="alert"></p>
+  </form>
+</section>
+
+<section id="waiting" class="view" aria-live="polite">
+  <div class="rc">
+    <div class="logo"><svg aria-hidden="true"><use href="#lg"/></svg>scanly</div>
+    <div class="ticket">
+      <div class="th"><b id="wStore"></b><span id="wDate"></span></div>
+      <div class="lines" id="wLines"></div>
+      <div class="tot"><span>Total</span><b id="wTotal"></b></div>
+      <div class="vat" id="wVat"></div>
+    </div>
+  </div>
+  <div class="qr">
+    <div><h1>Scanne ton ticket</h1><p class="nl">Scan je kassaticket</p></div>
+    <div class="code" id="wQr" role="img" aria-label="QR code du ticket"></div>
+    <div class="timer"><span class="dot"></span><span id="wTimer">Code unique</span></div>
+    <p class="help">Pas l'app ? Ouvre l'appareil photo, ou demande le ticket papier en caisse.</p>
+  </div>
+</section>
+
+<section id="claimed" class="view" aria-live="polite">
+  <div class="ok"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0F1E3A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <div style="display:grid;gap:12px"><h1>Ticket envoyé !</h1><p style="font-size:22px;color:var(--sub)">Il est dans ton app SCANLY · Staat in je SCANLY-app</p></div>
+  <div class="stats">
+    <div class="stat"><b style="color:var(--teal)">12,5 g</b><span>de papier évité</span></div>
+    <div class="stat"><b id="cCount">—</b><span>tickets sans papier ici</span></div>
+  </div>
+  <p style="font-size:18px;color:var(--sub)">Merci et bonne journée</p>
+</section>
+
+<section id="idle" class="view">
+  <div class="ih"><div class="logo"><svg aria-hidden="true"><use href="#lg"/></svg>scanly</div><span id="iStore"></span></div>
+  <div style="display:grid;gap:10px"><h1 id="iTitle">Les bons plans du jour</h1><p style="font-size:20px;color:var(--mut)">Retrouve-les aussi dans l'app SCANLY · Ook in de SCANLY-app</p></div>
+  <div class="deals" id="iDeals"></div>
+  <div class="bar"><span><strong id="iPaper">0 g</strong> <span class="m">de papier évités dans ce magasin grâce à SCANLY</span></span><span class="h">Ton ticket s'affiche ici à la caisse</span></div>
+</section>
+
+<div class="off" id="off">Connexion…</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="../magasin/config.js"></script>
+<script>
+(() => {
+const cfg = window.SCANLY_CONFIG || {};
+let sb = null;
+try { if (cfg.url && cfg.key) sb = window.supabase.createClient(cfg.url, cfg.key, { auth: { persistSession: false } }); } catch {}
+
+const $ = (id) => document.getElementById(id);
+const eur = (n) => (Number(n) || 0).toLocaleString('fr-BE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const QR_BASE = 'https://scanly.be/r/#';
+
+let key = null, current = 'none', shownToken = null, expiresAt = null, lastOffers = 0, offersHtml = null, failures = 0;
+
+function show(id) {
+  if (current === id) return;
+  document.querySelectorAll('.view').forEach((v) => v.classList.toggle('on', v.id === id));
+  current = id;
+}
+
+function qrSvg(text) {
+  if (!window.qrcode) return '<p style="color:#0F1E3A;font-weight:700;padding:40px;font-size:22px">' + esc(text.split('#')[1]) + '</p>';
+  const q = window.qrcode(0, 'M'); q.addData(text); q.make();
+  const n = q.getModuleCount(); let d = '';
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) d += 'M' + x + ' ' + y + 'h1v1h-1z';
+  return '<svg viewBox="0 0 ' + n + ' ' + n + '" shape-rendering="crispEdges" aria-hidden="true"><path d="' + d + '" fill="#0F1E3A"/></svg>';
+}
+
+function renderWaiting(r) {
+  $('wStore').textContent = r.store_name || '';
+  const dt = new Date(r.purchased_at);
+  $('wDate').textContent = dt.toLocaleDateString('fr-BE', { day: '2-digit', month: '2-digit' }) + ' · ' + dt.toLocaleTimeString('fr-BE', { hour: '2-digit', minute: '2-digit' });
+  const items = Array.isArray(r.items) ? r.items : [];
+  const max = innerHeight < 700 ? 5 : 8;
+  let html = items.slice(0, max).map((it) =>
+    '<div class="line"><span>' + esc(it.name) + (it.qty > 1 ? '<span class="q"> × ' + esc(it.qty) + '</span>' : '') + '</span><span class="p">' + eur(it.price) + '</span></div>').join('');
+  if (items.length > max) html += '<div class="more">+ ' + (items.length - max) + ' autres articles, tous dans ton ticket SCANLY</div>';
+  if (!items.length) html = '<div class="more">Le détail sera dans ton ticket SCANLY.</div>';
+  $('wLines').innerHTML = html;
+  $('wTotal').textContent = eur(r.total);
+  const vatTxt = r.vat != null ? 'dont TVA : ' + eur(r.vat) : '';
+  const pay = r.payment_method ? 'payé par ' + r.payment_method.toLowerCase() : '';
+  $('wVat').textContent = [vatTxt, pay].filter(Boolean).join(' · ');
+  $('wQr').innerHTML = qrSvg(QR_BASE + r.token);
+  expiresAt = new Date(r.expires_at).getTime();
+  tick();
+}
+
+function tick() {
+  if (current !== 'waiting' || !expiresAt) return;
+  const s = Math.max(0, Math.round((expiresAt - Date.now()) / 1000));
+  $('wTimer').textContent = 'Code unique · valable ' + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+}
+setInterval(tick, 1000);
+
+function renderIdle(r) {
+  $('iStore').textContent = r.store_name || '';
+  const g = Number(r.paper_g) || 0;
+  $('iPaper').textContent = g >= 1000 ? (g / 1000).toLocaleString('fr-BE', { maximumFractionDigits: 1 }) + ' kg' : Math.round(g) + ' g';
+  if (offersHtml !== null) $('iDeals').innerHTML = offersHtml;
+}
+
+async function loadOffers() {
+  lastOffers = Date.now();
+  const { data, error } = await sb.rpc('screen_offers', { p_screen_key: key });
+  if (error) return;
+  if (!data || !data.length) {
+    $('iTitle').textContent = 'Ton ticket, sans papier';
+    offersHtml = '<div class="empty"><p>Paie, scanne le QR qui s\'affiche ici, et ton ticket arrive dans l\'app SCANLY. Zéro papier.</p></div>';
+  } else {
+    $('iTitle').textContent = 'Les bons plans du jour';
+    offersHtml = data.map((o) => {
+      const waste = o.kind === 'expiring';
+      const end = new Date(o.ends_at);
+      const sameDay = end.toDateString() === new Date().toDateString();
+      const when = o.stock != null && o.stock <= 5 ? 'plus que ' + o.stock
+        : sameDay ? "jusqu'à " + end.toLocaleTimeString('fr-BE', { hour: '2-digit', minute: '2-digit' })
+        : "jusqu'au " + end.toLocaleDateString('fr-BE', { day: 'numeric', month: 'long' });
+      return '<div class="deal"><span class="chip' + (waste ? ' w' : '') + '">' + (waste ? 'Anti-gaspi' : 'Promo') + '</span>' +
+        '<span class="t">' + esc(o.title) + '</span>' +
+        '<div class="pr"><b>' + eur(o.price) + '</b><s>' + eur(o.original_price) + '</s><i>-' + esc(o.discount_pct) + ' %</i></div>' +
+        '<span class="w2">' + esc(when) + '</span></div>';
+    }).join('');
+  }
+  if (current === 'idle') $('iDeals').innerHTML = offersHtml;
+}
+
+async function poll() {
+  if (!key || !sb) return;
+  try {
+    const { data, error } = await sb.rpc('screen_current', { p_screen_key: key });
+    if (error) {
+      if (String(error.message).includes('invalid_screen_key')) { stop('Ce code écran n\'est pas valide.'); return; }
+      throw error;
+    }
+    failures = 0; $('off').classList.remove('on');
+    const r = data && data[0];
+    if (!r) return;
+    if (r.state === 'waiting') {
+      if (r.token !== shownToken) { shownToken = r.token; show('waiting'); renderWaiting(r); }
+      else show('waiting');
+    } else if (r.state === 'claimed') {
+      shownToken = null;
+      $('cCount').textContent = Number(r.receipts_total || 0).toLocaleString('fr-BE');
+      show('claimed');
+    } else {
+      shownToken = null;
+      if (Date.now() - lastOffers > 60000) await loadOffers();
+      renderIdle(r); show('idle');
+    }
+  } catch {
+    failures++;
+    if (failures > 3) $('off').classList.add('on');
+  }
+}
+
+let timer = null;
+function start(k) {
+  key = k;
+  try { localStorage.setItem('scanly_screen_key', k); } catch {}
+  show('idle');
+  loadOffers();
+  poll();
+  clearInterval(timer);
+  timer = setInterval(poll, 1500);
+  keepAwake();
+}
+function stop(msg) {
+  clearInterval(timer); key = null;
+  try { localStorage.removeItem('scanly_screen_key'); } catch {}
+  $('setupErr').textContent = msg || '';
+  show('setup');
+}
+
+// keep the tablet screen on
+let lock = null;
+async function keepAwake() {
+  try { if ('wakeLock' in navigator && !lock) { lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => { lock = null; }); } } catch {}
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { keepAwake(); poll(); } });
+// first tap goes full screen
+document.addEventListener('click', () => { const el = document.documentElement; if (key && !document.fullscreenElement && el.requestFullscreen) el.requestFullscreen().catch(() => {}); });
+
+$('setupForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const k = $('keyIn').value.trim();
+  if (!sb) { $('setupErr').textContent = 'Écran pas encore configuré (clé Supabase manquante).'; return; }
+  const { error } = await sb.rpc('screen_current', { p_screen_key: k });
+  if (error) { $('setupErr').textContent = 'Ce code écran n\'est pas valide.'; return; }
+  start(k);
+});
+
+// ?k=CODE in the link sets up the screen in one tap, then the code is removed from the address bar
+const params = new URLSearchParams(location.search);
+let k = params.get('k');
+if (k) history.replaceState(null, '', location.pathname);
+if (!k) { try { k = localStorage.getItem('scanly_screen_key'); } catch {} }
+if (k && sb) start(k); else { show('setup'); if (!sb) $('setupErr').textContent = 'Écran pas encore configuré (clé Supabase manquante).'; }
+})();
+</script>
+</body>
+</html>
