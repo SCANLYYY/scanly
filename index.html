@@ -64,7 +64,7 @@ a{color:inherit}
     </a>
     <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="links">Menu</button>
     <nav class="links" id="links" aria-label="Main">
-      <a href="#impact" class="imp">Impact</a><a href="#how">How it works</a><a href="#shoppers">Shoppers</a><a href="#stores">Stores</a><a href="#pro">Pro</a>
+      <a href="#impact" class="imp">Impact</a><a href="#how">How it works</a><a href="#features">Features</a><a href="#shoppers">Shoppers</a><a href="#stores">Stores</a><a href="#pro">Pro</a>
       <a href="#story">Our story</a><a href="#founders">Founders</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
     </nav>
   </div>
@@ -148,7 +148,7 @@ a{color:inherit}
 <div class="band"><div class="in">
   <div class="sec-h"><h2>One app for every store.</h2><p class="lead">Store apps only show receipts from their own chain. SCANLY works across all of them, so your receipts finally live in one place.</p></div>
   <div class="grid" id="homeFeat"></div>
-  <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn t" href="#how">See how it works</a><a class="btn o" href="#story">Read our story</a></div>
+  <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn t" href="#features">See every feature</a><a class="btn o" href="#how">How it works</a></div>
 </div></div>
 </section>
 
@@ -303,6 +303,31 @@ a{color:inherit}
 </div></div>
 </section>
 
+<!-- ═════════════ FEATURES ═════════════ -->
+<section class="page" id="p-features">
+<style>
+.fg{display:grid;gap:18px;margin-top:46px}
+.fg:first-of-type{margin-top:0}
+.fg .k{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fg .k span{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--tealT);background:#E0F7F4;border-radius:99px;padding:5px 12px}
+.fg > h3{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.02em}
+.fg .card .new{justify-self:start;font-size:11px;font-weight:800;letter-spacing:.06em;color:#06231f;background:var(--tealL);border-radius:99px;padding:3px 9px}
+.fjump{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.fjump a{font-weight:700;font-size:14px;color:var(--navy);background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);border-radius:99px;padding:9px 14px;text-decoration:none}
+.fjump a:hover{box-shadow:inset 0 0 0 1.5px var(--navy)}
+</style>
+<div class="band"><div class="in">
+  <div class="sec-h">
+    <h2>Everything SCANLY does.</h2>
+    <p class="lead">One free app for your receipts, your loyalty cards and your shared bills, plus the tools stores need to stop printing.</p>
+    <div class="fjump" aria-label="Jump to"><a href="#features" data-go="fg-till">At the till</a><a href="#features" data-go="fg-life">After you pay</a><a href="#features" data-go="fg-save">Save money</a><a href="#features" data-go="fg-pro">Pro mode</a><a href="#features" data-go="fg-stores">For stores</a></div>
+  </div>
+  <div id="featGroups"></div>
+  <p class="note">Available in English, French and Dutch. iPhone first, Android after the Brussels launch.</p>
+  <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn t" href="#stores">Bring SCANLY to your store</a><a class="btn o" href="#faq">Questions</a></div>
+</div></div>
+</section>
+
 <!-- ═════════════ SHOPPERS ═════════════ -->
 <section class="page" id="p-shoppers">
 <div class="band"><div class="in">
@@ -334,6 +359,8 @@ a{color:inherit}
       <li><div><b>Lower printing costs</b><span>A store printing 2,000 receipts a day spends roughly €600 a month on paper and ink (our estimate). Every scan is one receipt less.</span></div></li>
       <li><div><b>No new hardware</b><span>SCANLY connects to your existing till software through a simple API. We handle the integration during the pilot.</span></div></li>
       <li><div><b>Anti-waste and promotions</b><span>Post near-expiry discounts and offers from a simple web page. Shoppers nearby see them in the Deals tab, by commune.</span></div></li>
+      <li><div><b>A counter screen</b><span>Any tablet shows the receipt and its QR at checkout, and your deals between customers.</span></div></li>
+      <li><div><b>Your loyalty card, built in</b><span>Pick the reward and the number of visits. Each SCANLY receipt is a stamp; you check the reward code at the till.</span></div></li>
       <li><div><b>Returns without arguments</b><span>Every receipt is verified and shows the return deadline. No more "I lost the ticket".</span></div></li>
       <li><div><b>Measurable ESG impact</b><span>See how many paper receipts your store avoided each month, ready for your sustainability report.</span></div></li>
       <li><div><b>Anonymous insights</b><span>Understand baskets and visit patterns in aggregate. We never sell personal data.</span></div></li>
@@ -383,6 +410,9 @@ a{color:inherit}
       <li><div><b>CSV for your accountant</b><span>Opens straight in Excel, one line per VAT rate.</span></div></li>
       <li><div><b>Expense report as PDF</b><span>Your company name and VAT number, every receipt, totals by rate, a space to sign.</span></div></li>
       <li><div><b>Categories and notes</b><span>Meals, travel, supplies, equipment: write "Lunch with client" once and it stays with the receipt.</span></div></li>
+      <li><div><b>Paper receipts and invoices</b><span>Take a photo: the AI fills in the expense, and the photo stays attached as proof.</span></div></li>
+      <li><div><b>Sorted automatically</b><span>A "to sort" list for new receipts, and stores you mark "always business" are filed on their own.</span></div></li>
+      <li><div><b>Recoverable VAT estimate</b><span>The VAT you can probably reclaim, with restaurant meals left out as Belgian rules require.</span></div></li>
     </ul>
     <p class="note" style="margin:0">A simplified till receipt is not always a valid VAT invoice. To recover VAT, your accountant may still ask for an invoice in your company's name.</p>
   </div>
@@ -536,7 +566,7 @@ a{color:inherit}
 <footer class="foot">
   <div class="in">
     <div><b>SCANLY</b>Digital receipts by QR code.<br>Made in Brussels.</div>
-    <div><b>Product</b><a href="#impact">Our impact</a><a href="#how">How it works</a><a href="#shoppers">For shoppers</a><a href="#stores">For stores</a><a href="#pro">Pro mode</a></div>
+    <div><b>Product</b><a href="#impact">Our impact</a><a href="#how">How it works</a><a href="#features">All features</a><a href="#shoppers">For shoppers</a><a href="#stores">For stores</a><a href="#pro">Pro mode</a></div>
     <div><b>Company</b><a href="#story">Our story</a><a href="#founders">Founders</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
     <div><b>Legal</b><a href="#privacy">Privacy policy</a><a href="#contact">Support</a><a href="/magasin/">Store space</a></div>
   </div>
@@ -557,7 +587,16 @@ const ICONS = {
   shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M9 12l2 2 4-4',
   leaf:'M5 19c0-9 6-14 15-14 0 9-5 15-14 15 M5 19l7-7',
   pin:'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z M12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
-  brief:'M3 8h18v12H3z M8 8V5h8v3 M3 13h18'
+  brief:'M3 8h18v12H3z M8 8V5h8v3 M3 13h18',
+  camera:'M4 8h3l2-3h6l2 3h3v11H4z M12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z',
+  gift:'M4 11h16v10H4z M3 7h18v4H3z M12 7v14 M12 7c-1.5-3-5-3.5-5-1.5S10 7 12 7z M12 7c1.5-3 5-3.5 5-1.5S14 7 12 7z',
+  users:'M2 20c.8-3 3.3-5 6-5s5.2 2 6 5 M8 12.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4z M15 15.3c2.3.4 4.2 2.1 4.9 4.7 M16 11.1a2.6 2.6 0 1 0 0-5.2',
+  card:'M3 6h18v12H3z M3 10h18 M7 15h4',
+  bell:'M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8 M10 20a2 2 0 0 0 4 0',
+  screen:'M3 4h18v12H3z M8 20h8 M12 16v4',
+  sort:'M4 7h10 M4 12h7 M4 17h4 M17 6v12 M14 15l3 3 3-3',
+  file:'M6 3h9l4 4v14H6z M14 3v5h5 M9 13h7 M9 17h5',
+  bars:'M4 20V14 M9 20V9 M14 20V12 M19 20V5'
 };
 const ic = (k) => `<div class="ic"><svg viewBox="0 0 24 24"><path d="${ICONS[k]}"/></svg></div>`;
 const card = ([k, t, p]) => `<div class="card">${ic(k)}<h3>${t}</h3><p>${p}</p></div>`;
@@ -569,11 +608,14 @@ const HOME = [
 ];
 const SHOP = [
   ['receipt','All your receipts','Itemised, verified by the store, searchable by product or shop. Share one in a tap.'],
-  ['clock','Return reminders','Each receipt shows how many days you have left to return an item.'],
-  ['chart','Budget and insights','Set a monthly budget and see where your money goes, store by store.'],
+  ['camera','Paper receipts read by AI','Photograph any paper receipt: the shop, total, VAT and items are filled in for you.'],
+  ['card','Your store cards','Keep your Delhaize, Carrefour, Colruyt… cards in SCANLY and show the barcode at the till.'],
+  ['gift','Loyalty stamps','In partner stores, every receipt is a stamp. Rewards appear on their own.'],
+  ['users','Split a receipt','Who had what, to the cent: each person pays only their items. Send it on WhatsApp.'],
+  ['bell','Return and warranty reminders','A notification before the return deadline and before a warranty ends.'],
   ['tag','Anti-waste deals','Near-expiry discounts and promotions from stores in your commune, with distance and stock.'],
-  ['pin','Your commune','Pick one of Brussels\' 19 communes and see what is good around you, within 2 or 5 km.'],
   ['compare','Compare prices','Real prices from SCANLY receipts, chain by chain, and how much your basket would cost elsewhere.'],
+  ['chart','Budget and insights','Set a monthly budget and see where your money goes, store by store.'],
   ['chat','Ask your receipts','"How much did I spend at Delhaize this month?" Get the answer without scrolling.'],
   ['brief','Pro mode','Business expenses, VAT by rate and an export for your accountant.'],
   ['shield','Private by design','Your receipts are visible to you only. Delete your account and everything goes.']
@@ -584,12 +626,57 @@ const FAQ = [
   ['Can someone else scan my QR code?','Each code works once and expires after a few minutes. Once you scan it, the receipt belongs to your account only.'],
   ['What if my phone is dead or offline?','Ask for a paper receipt, as you always could. If you are only offline, type the short code shown under the QR code once you are back online.'],
   ['Which stores use SCANLY?','We are starting with pilot stores in Brussels. Stores that join will show the SCANLY QR at checkout.'],
-  ['Does it work with my store\'s loyalty card?','Yes, the two are independent. SCANLY keeps your receipts; your loyalty card keeps working as usual.'],
+  ['Does it work with my store\'s loyalty card?','Yes. Add your store cards to the Cards tab: scan the barcode once, then show it at the till. Partner stores can also run a SCANLY stamp card, filled automatically by your receipts.'],
+  ['Can I add a paper receipt?','Yes. Take a photo and the AI fills in the shop, total, VAT, date and items. You check it and save.'],
+  ['How does splitting a receipt work?','Open a receipt, add who was there and tap who had each item (or how many, for 3 coffees). SCANLY works out each share to the cent.'],
   ['Is a SCANLY receipt valid for returns?','It is the digital copy of the store\'s own receipt, verified by the store, with every item and the purchase date.'],
   ['Where do the compared prices come from?','From item prices on saved receipts, stored anonymously. Nobody can see who bought what.'],
   ['Is there an Android app?','iPhone comes first. Android is planned after the Brussels launch.'],
   ['How do I delete my data?','In the app: Account → Delete account. Everything is erased permanently.']
 ];
+const FEAT = [
+  ['fg-till','At the till','Your receipt in two seconds.', [
+    ['scan','Scan the QR code','Pay as usual, then scan the code on the till screen. A new code for every customer, valid once.'],
+    ['screen','Customer screen','A tablet on the counter shows your receipt and its QR, then the store\'s deals between customers.',1],
+    ['camera','Paper receipts too','Got a paper receipt somewhere else? Take a photo: the AI reads the shop, total, VAT, date and items for you.',1],
+    ['card','Your store cards','Delhaize, Carrefour, Colruyt… Scan your loyalty cards once, then show the barcode at the till, screen at full brightness.',1]
+  ]],
+  ['fg-life','After you pay','Your receipts, finally organised.', [
+    ['receipt','Every receipt, one app','Itemised and verified by the store, from every shop. Search by product, store or amount.'],
+    ['users','Split a receipt','Pick who was there, then who had what: 3 coffees for Jules, 3 baguettes for Arthur. Exact to the cent, sent on WhatsApp.',1],
+    ['bell','Return and warranty reminders','A reminder 3 days before the return deadline, and one month before a warranty ends.',1],
+    ['chart','Budget and insights','A monthly budget and where your money goes, store by store.'],
+    ['chat','Ask your receipts','"How much did I spend on coffee this month?" The AI answers from your own receipts.']
+  ]],
+  ['fg-save','Save money','Spend less, waste less.', [
+    ['tag','Anti-waste deals','Near-expiry discounts and promotions from stores in your commune, with distance and stock left.'],
+    ['gift','Loyalty without the card','Every SCANLY receipt is a stamp. 5 visits, one free coffee: the reward shows up on its own.',1],
+    ['compare','Compare prices','Real prices from SCANLY receipts, chain by chain, and what your basket would cost elsewhere.'],
+    ['pin','Your commune','Pick one of Brussels\' 19 communes and see what is good within 2 or 5 km.']
+  ]],
+  ['fg-pro','Pro mode','For the self-employed.', [
+    ['brief','Business or personal','Flag a receipt as a business expense, with a category and a note.'],
+    ['sort','Sorted in one tap','New receipts land in a "to sort" list: Business or Personal. Set a store to "always business" and it files itself.',1],
+    ['camera','Proof attached','Photograph paper receipts and invoices: the photo stays with the expense for your accountant.',1],
+    ['bars','VAT by rate','6, 12 and 21 %, excl. and incl. VAT, plus an estimate of the VAT you can recover.',1],
+    ['file','Accountant-ready exports','CSV that opens in Excel and a signed PDF expense report, per month, quarter or year.']
+  ]],
+  ['fg-stores','For stores','Stop printing, keep customers coming back.', [
+    ['screen','Counter screen','Any tablet becomes the SCANLY screen: receipt and QR at checkout, your deals the rest of the time.',1],
+    ['store','Store space','Post anti-waste offers and promotions, adjust stock, end an offer, see your numbers, from any browser.'],
+    ['gift','Your own loyalty card','Choose the reward and the number of visits. Customers collect stamps automatically and show a live code at the till.',1],
+    ['leaf','Paper and ESG figures','Receipts avoided and paper saved each month, ready for your sustainability report.'],
+    ['shield','Private by design','Stores only see anonymous totals. Each receipt belongs to the shopper who scanned it.']
+  ]]
+];
+const fcard = ([k, t, p, isNew]) => `<div class="card">${isNew ? '<span class="new">NEW</span>' : ''}${ic(k)}<h3>${t}</h3><p>${p}</p></div>`;
+document.getElementById('featGroups').innerHTML = FEAT.map(([id, k, h, items]) =>
+  `<div class="fg" id="${id}"><div class="k"><span>${k}</span></div><h3>${h}</h3><div class="grid">${items.map(fcard).join('')}</div></div>`).join('');
+document.querySelectorAll('.fjump a').forEach((a) => a.addEventListener('click', (e) => {
+  e.preventDefault();
+  if (location.hash !== '#features') location.hash = 'features';
+  setTimeout(() => document.getElementById(a.dataset.go)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
+}));
 document.getElementById('homeFeat').innerHTML = HOME.map(card).join('');
 document.getElementById('shopFeat').innerHTML = SHOP.map(card).join('');
 document.getElementById('faqList').innerHTML = FAQ.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
@@ -619,7 +706,7 @@ const calc = () => {
 rc.addEventListener('input', calc); calc();
 
 // Hash routing between tabs
-const PAGES = ['home','impact','how','shoppers','stores','pro','story','founders','faq','privacy','contact'];
+const PAGES = ['home','impact','how','features','shoppers','stores','pro','story','founders','faq','privacy','contact'];
 const links = document.getElementById('links');
 const show = () => {
   const h = location.hash.slice(1);
