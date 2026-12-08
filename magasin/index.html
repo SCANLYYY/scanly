@@ -130,6 +130,32 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
         <div id="list"><p class="mut">Chargement…</p></div>
       </div>
     </div>
+    <div class="grid2" style="align-items:start">
+      <form class="card" id="loyForm">
+        <h2>Carte de fidélité</h2>
+        <p class="mut" style="margin:0">Chaque ticket SCANLY compte comme un passage. Vos clients voient leur carte dans l'app.</p>
+        <label for="loyReward">Récompense<input id="loyReward" maxlength="80" required placeholder="Ex. Un café offert"></label>
+        <div class="grid2" style="gap:12px">
+          <label for="loyStamps">Nombre de passages<select id="loyStamps"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>8</option><option>10</option><option>12</option><option>15</option><option>20</option></select></label>
+          <label for="loyMin">Achat minimum (€)<input id="loyMin" inputmode="decimal" placeholder="0"></label>
+        </div>
+        <label style="display:flex;align-items:center;gap:10px;font-weight:500"><input type="checkbox" id="loyActive" checked style="width:20px;height:20px"> Carte active</label>
+        <button class="btn" type="submit">Enregistrer la carte</button>
+        <div class="msg" id="loyMsg"></div>
+      </form>
+      <div class="card" style="display:grid;gap:14px">
+        <h2>Récompenses</h2>
+        <div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+          <div class="stat"><b id="lyMonth">0</b><span>récompenses données ce mois-ci</span></div>
+          <div class="stat"><b id="lyMembers">0</b><span>clients SCANLY du magasin</span></div>
+        </div>
+        <form id="codeForm" style="display:grid;gap:10px">
+          <label for="code">Vérifier le code d'un client<input id="code" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="Ex. 3F9A2C"></label>
+          <button class="btn o" type="submit">Vérifier</button>
+          <div class="msg" id="codeMsg"></div>
+        </form>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -170,6 +196,43 @@ async function signIn(k, remember) {
   refresh();
 }
 
+
+async function loadLoyalty() {
+  try {
+    const [l] = await rpc('store_loyalty', { p_api_key: key });
+    if (!l) return;
+    $('lyMonth').textContent = l.redeemed_month ?? 0;
+    $('lyMembers').textContent = l.members ?? 0;
+    if (l.reward) {
+      $('loyReward').value = l.reward;
+      $('loyStamps').value = String(l.stamps_needed);
+      $('loyMin').value = Number(l.min_amount) > 0 ? String(l.min_amount).replace('.', ',') : '';
+      $('loyActive').checked = !!l.active;
+    }
+  } catch {}
+}
+$('loyForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const min = parseFloat(($('loyMin').value || '0').replace(',', '.'));
+  try {
+    await rpc('set_store_loyalty', { p_api_key: key, p_stamps: Number($('loyStamps').value), p_min: isFinite(min) ? min : 0,
+      p_reward: $('loyReward').value.trim(), p_active: $('loyActive').checked });
+    show($('loyMsg'), 'Carte enregistrée. Vos clients la voient dans l\'app.', true);
+  } catch (err) { show($('loyMsg'), errText(err), false); }
+});
+$('codeForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const c = $('code').value.trim().toUpperCase();
+  if (!c) return;
+  try {
+    const rows = await rpc('check_loyalty_code', { p_api_key: key, p_code: c });
+    if (rows && rows.length) {
+      const t = new Date(rows[0].redeemed_at).toLocaleTimeString('fr-BE', { hour: '2-digit', minute: '2-digit' });
+      show($('codeMsg'), '✓ Code valable : ' + rows[0].reward + ' (utilisé à ' + t + ')', true);
+    } else show($('codeMsg'), 'Code inconnu ou trop ancien (plus de 15 minutes).', false);
+  } catch (err) { show($('codeMsg'), errText(err), false); }
+});
+
 async function refresh() {
   try {
     const [stats] = await rpc('store_stats', { p_api_key: key });
@@ -183,6 +246,7 @@ async function refresh() {
     const rows = await rpc('store_offers', { p_api_key: key });
     $('list').innerHTML = rows.length ? rows.map(row).join('') : '<p class="mut">Aucune offre pour l\'instant. Publiez la première à gauche.</p>';
   } catch (e) { $('list').innerHTML = '<p class="mut">' + esc(errText(e)) + '</p>'; }
+  loadLoyalty();
 }
 
 function row(o) {
