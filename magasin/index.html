@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SCANLY Espace magasin</title>
+<title>SCAVELY Espace magasin</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%230F1E3A' stroke-width='10' stroke-linecap='round'%3E%3Cpath d='M14 34V18a4 4 0 0 1 4-4h16'/%3E%3Cpath d='M62 14h16a4 4 0 0 1 4 4v16'/%3E%3Cpath d='M82 62v16a4 4 0 0 1-4 4H62'/%3E%3Cpath d='M34 82H18a4 4 0 0 1-4-4V62'/%3E%3C/g%3E%3Crect x='24' y='43' width='48' height='10' rx='5' fill='%2314B8A6'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
@@ -61,9 +61,9 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
 </head>
 <body>
 <header class="top"><div class="in">
-  <a class="logo" href="/" aria-label="SCANLY">
+  <a class="logo" href="/" aria-label="SCAVELY">
     <svg width="34" height="34" viewBox="0 0 96 96" aria-hidden="true"><g fill="none" stroke="#0F1E3A" stroke-width="9" stroke-linecap="round"><path d="M14 34V18a4 4 0 0 1 4-4h16"/><path d="M62 14h16a4 4 0 0 1 4 4v16"/><path d="M82 62v16a4 4 0 0 1-4 4H62"/><path d="M34 82H18a4 4 0 0 1-4-4V62"/></g><rect x="24" y="43.5" width="48" height="9" rx="4.5" fill="#14B8A6"/></svg>
-    scanly</a>
+    scavely</a>
   <span class="tag">Espace magasin</span>
   <button class="btn o hide" id="logout" style="margin-left:auto;min-height:40px">Se déconnecter</button>
 </div></header>
@@ -73,11 +73,11 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
   <section id="login" class="grid2" style="align-items:start">
     <div style="display:grid;gap:14px">
       <h1>Publiez vos offres anti-gaspi en 30 secondes.</h1>
-      <p class="mut">Vos promotions et produits à date courte apparaissent tout de suite dans l'app SCANLY, chez les clients de votre commune.</p>
+      <p class="mut">Vos promotions et produits à date courte apparaissent tout de suite dans l'app SCAVELY, chez les clients de votre commune.</p>
     </div>
     <form class="card" id="loginForm">
       <h2>Connexion</h2>
-      <label for="key">Clé du magasin<input id="key" autocomplete="off" spellcheck="false" placeholder="Votre clé SCANLY" required></label>
+      <label for="key">Clé du magasin<input id="key" autocomplete="off" spellcheck="false" placeholder="Votre clé SCAVELY" required></label>
       <label style="display:flex;align-items:center;gap:10px;font-weight:500"><input type="checkbox" id="remember" checked style="width:20px;height:20px"> Rester connecté sur cet appareil</label>
       <button class="btn" type="submit">Se connecter</button>
       <div class="msg" id="loginMsg"></div>
@@ -92,7 +92,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
       <h1 id="storeName">Magasin</h1>
     </div>
     <div class="stats">
-      <div class="stat"><b id="sMonth">0</b><span>tickets SCANLY ce mois-ci</span></div>
+      <div class="stat"><b id="sMonth">0</b><span>tickets SCAVELY ce mois-ci</span></div>
       <div class="stat"><b id="sPaper">0 kg</b><span>de papier évité au total</span></div>
       <div class="stat"><b id="sOffers">0</b><span>offres en ligne</span></div>
     </div>
@@ -133,7 +133,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
     <div class="grid2" style="align-items:start">
       <form class="card" id="loyForm">
         <h2>Carte de fidélité</h2>
-        <p class="mut" style="margin:0">Chaque ticket SCANLY compte comme un passage. Vos clients voient leur carte dans l'app.</p>
+        <p class="mut" style="margin:0">Chaque ticket SCAVELY compte comme un passage. Vos clients voient leur carte dans l'app.</p>
         <label for="loyReward">Récompense<input id="loyReward" maxlength="80" required placeholder="Ex. Un café offert"></label>
         <div class="grid2" style="gap:12px">
           <label for="loyStamps">Nombre de passages<select id="loyStamps"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>8</option><option>10</option><option>12</option><option>15</option><option>20</option></select></label>
@@ -147,7 +147,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
         <h2>Récompenses</h2>
         <div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))">
           <div class="stat"><b id="lyMonth">0</b><span>récompenses données ce mois-ci</span></div>
-          <div class="stat"><b id="lyMembers">0</b><span>clients SCANLY du magasin</span></div>
+          <div class="stat"><b id="lyMembers">0</b><span>clients SCAVELY du magasin</span></div>
         </div>
         <form id="codeForm" style="display:grid;gap:10px">
           <label for="code">Vérifier le code d'un client<input id="code" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="Ex. 3F9A2C"></label>
