@@ -153,7 +153,7 @@ try { if (cfg.url && cfg.key) sb = window.supabase.createClient(cfg.url, cfg.key
 const $ = (id) => document.getElementById(id);
 const eur = (n) => (Number(n) || 0).toLocaleString('fr-BE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const QR_BASE = 'https://scanly.be/r/#';
+const QR_BASE = 'https://scavely.com/r/#';
 
 let key = null, current = 'none', shownToken = null, expiresAt = null, lastOffers = 0, offersHtml = null, failures = 0;
 
