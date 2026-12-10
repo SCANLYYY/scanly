@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pay back · SCAVELY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#0F1E3A;--teal:#14B8A6;--tealText:#0F766E;--muted:#5B6577;--line:#E6EAF0}
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{margin:0;font-family:Poppins,system-ui,sans-serif;color:var(--navy);min-height:100vh;
+    background:linear-gradient(180deg,#BFE3F5 0%,#DDF1F8 45%,#F5F7FA 100%);display:flex;justify-content:center;padding:28px 16px 40px}
+  .wrap{width:100%;max-width:420px;display:flex;flex-direction:column;gap:14px}
+  .logo{font-weight:700;letter-spacing:2px;text-align:center;font-size:15px}
+  .logo i{color:var(--teal);font-style:normal}
+  .card{background:#fff;border-radius:24px;padding:22px;box-shadow:0 10px 30px rgba(15,30,58,.08);display:flex;flex-direction:column;gap:12px}
+  .who{color:var(--muted);font-size:14px;margin:0}
+  .amt{font-size:44px;font-weight:700;letter-spacing:-1.5px;margin:0;line-height:1.1}
+  .for{margin:0;font-size:14px;color:var(--muted)}
+  .row{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:10px 10px 10px 14px}
+  .row div{flex:1;min-width:0}
+  .row small{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+  .row b{display:block;font-weight:600;font-size:15px;overflow-wrap:anywhere}
+  button{font:inherit;cursor:pointer;border:0;border-radius:12px}
+  .cp{background:#E0F7F4;color:var(--tealText);font-weight:600;font-size:13px;padding:9px 12px;flex:none}
+  .cp.ok{background:var(--teal);color:#fff}
+  .main{background:var(--navy);color:#fff;font-weight:600;font-size:16px;height:52px;width:100%}
+  ol{margin:0;padding-left:20px;color:#3D4759;font-size:14px;line-height:1.6}
+  .qr{display:flex;gap:14px;align-items:center}
+  .qr svg{width:120px;height:120px;flex:none}
+  .qr p{margin:0;font-size:13px;color:var(--muted);line-height:1.5}
+  .note{font-size:12px;color:var(--muted);text-align:center;margin:0;line-height:1.5}
+  h2{margin:0;font-size:16px}
+  .err{text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo">SCAVELY<i>.</i></div>
+
+  <div class="card" id="ok" hidden>
+    <p class="who" id="who"></p>
+    <p class="amt" id="amt"></p>
+    <p class="for" id="for"></p>
+    <div class="row"><div><small data-t="ben"></small><b id="vName"></b></div><button class="cp" data-copy="name"></button></div>
+    <div class="row"><div><small>IBAN</small><b id="vIban"></b></div><button class="cp" data-copy="iban"></button></div>
+    <div class="row"><div><small data-t="amount"></small><b id="vAmt"></b></div><button class="cp" data-copy="amount"></button></div>
+    <div class="row"><div><small data-t="memo"></small><b id="vMemo"></b></div><button class="cp" data-copy="memo"></button></div>
+    <button class="main" id="all"></button>
+  </div>
+
+  <div class="card" id="how" hidden>
+    <h2 data-t="howT"></h2>
+    <ol><li data-t="s1"></li><li data-t="s2"></li><li data-t="s3"></li></ol>
+    <div class="qr" id="qrBox" hidden><span id="qr"></span><p data-t="qrTxt"></p></div>
+  </div>
+
+  <div class="card err" id="bad" hidden><h2 data-t="badT"></h2><p class="for" data-t="bad"></p></div>
+
+  <p class="note" data-t="note"></p>
+</div>
+
+<script src="qrcode.js"></script>
+<script>
+const T = {
+  en: { who: '{f}, you owe {to}', for: 'For {m}, split with SCAVELY.', ben: 'Beneficiary', amount: 'Amount', memo: 'Message',
+    copy: 'Copy', copied: 'Copied', all: 'Copy all details', allOk: 'Details copied ✓',
+    howT: 'Pay in 30 seconds', s1: 'Open your banking app and start a new transfer.', s2: 'Paste the IBAN, the amount and the message (tap Copy on each line).', s3: 'Confirm. Done!',
+    qrTxt: 'On a computer or another phone? Scan this code with your banking app: everything is filled in for you.',
+    badT: 'This link is incomplete', bad: 'Ask your friend to send the split again from the SCAVELY app.',
+    note: 'The transfer goes straight from your bank to your friend’s. SCAVELY never handles the money, and the details stay in this link.' },
+  fr: { who: '{f}, tu dois à {to}', for: 'Pour {m}, partagé avec SCAVELY.', ben: 'Bénéficiaire', amount: 'Montant', memo: 'Communication',
+    copy: 'Copier', copied: 'Copié', all: 'Copier toutes les infos', allOk: 'Infos copiées ✓',
+    howT: 'Rembourse en 30 secondes', s1: 'Ouvre ton app bancaire et fais un nouveau virement.', s2: 'Colle l’IBAN, le montant et la communication (touche Copier sur chaque ligne).', s3: 'Confirme. C’est fait !',
+    qrTxt: 'Sur un ordinateur ou un autre téléphone ? Scanne ce code avec ton app bancaire : tout est rempli pour toi.',
+    badT: 'Ce lien est incomplet', bad: 'Demande à ton ami de renvoyer la répartition depuis l’app SCAVELY.',
+    note: 'Le virement va directement de ta banque à celle de ton ami. SCAVELY ne touche jamais l’argent, et les infos restent dans ce lien.' },
+  nl: { who: '{f}, je bent {to} verschuldigd', for: 'Voor {m}, verdeeld met SCAVELY.', ben: 'Begunstigde', amount: 'Bedrag', memo: 'Mededeling',
+    copy: 'Kopieer', copied: 'Gekopieerd', all: 'Alle gegevens kopiëren', allOk: 'Gegevens gekopieerd ✓',
+    howT: 'Terugbetalen in 30 seconden', s1: 'Open je bankapp en start een nieuwe overschrijving.', s2: 'Plak de IBAN, het bedrag en de mededeling (tik op Kopieer bij elke regel).', s3: 'Bevestig. Klaar!',
+    qrTxt: 'Op een computer of een andere telefoon? Scan deze code met je bankapp: alles wordt ingevuld.',
+    badT: 'Deze link is onvolledig', bad: 'Vraag je vriend om de verdeling opnieuw te sturen vanuit de SCAVELY-app.',
+    note: 'De overschrijving gaat rechtstreeks van jouw bank naar die van je vriend. SCAVELY raakt het geld nooit aan, en de gegevens blijven in deze link.' },
+};
+const P = Object.fromEntries(location.hash.slice(1).split('&').filter(Boolean).map(kv => {
+  const i = kv.indexOf('='); return [kv.slice(0, i), decodeURIComponent(kv.slice(i + 1))];
+}));
+const nav = (navigator.language || 'en').slice(0, 2);
+const lang = T[P.l] ? P.l : T[nav] ? nav : 'en';
+const L = T[lang];
+document.documentElement.lang = lang;
+const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? '');
+document.querySelectorAll('[data-t]').forEach(el => { el.textContent = L[el.dataset.t]; });
+
+const iban = (P.iban || '').replace(/\s+/g, '').toUpperCase();
+const cents = parseInt(P.a, 10);
+function validIban(v) {
+  if (!/^[A-Z]{2}\d{2}[A-Z0-9]{10,30}$/.test(v)) return false;
+  const m = (v.slice(4) + v.slice(0, 4)).replace(/[A-Z]/g, c => String(c.charCodeAt(0) - 55));
+  let r = 0; for (const ch of m) r = (r * 10 + Number(ch)) % 97; return r === 1;
+}
+
+if (!P.to || !validIban(iban) || !(cents > 0)) {
+  document.getElementById('bad').hidden = false;
+} else {
+  const fmt = new Intl.NumberFormat(lang === 'en' ? 'en-IE' : lang + '-BE', { style: 'currency', currency: 'EUR' });
+  const plain = (cents / 100).toFixed(2).replace('.', lang === 'en' ? '.' : ',');
+  const memo = (P.m ? P.m + ' – ' : '') + (P.f || '');
+  const pretty = iban.replace(/(.{4})/g, '$1 ').trim();
+  const vals = { name: P.to, iban, amount: plain, memo };
+  document.getElementById('who').textContent = fill(L.who, { f: P.f || '', to: P.to }).replace(/^, /, '');
+  document.getElementById('amt').textContent = fmt.format(cents / 100);
+  document.getElementById('for').textContent = fill(L.for, { m: P.m || '—' });
+  document.getElementById('vName').textContent = P.to;
+  document.getElementById('vIban').textContent = pretty;
+  document.getElementById('vAmt').textContent = fmt.format(cents / 100);
+  document.getElementById('vMemo').textContent = memo;
+  document.getElementById('ok').hidden = false;
+  document.getElementById('how').hidden = false;
+
+  const copy = async (text, btn, okLabel, label) => {
+    try { await navigator.clipboard.writeText(text); }
+    catch { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+    btn.textContent = okLabel; btn.classList.add('ok');
+    setTimeout(() => { btn.textContent = label; btn.classList.remove('ok'); }, 1800);
+  };
+  document.querySelectorAll('[data-copy]').forEach(b => {
+    b.textContent = L.copy;
+    b.onclick = () => copy(vals[b.dataset.copy], b, L.copied, L.copy);
+  });
+  const all = document.getElementById('all');
+  all.textContent = L.all;
+  all.onclick = () => copy(`${L.ben}: ${P.to}\nIBAN: ${pretty}\n${L.amount}: ${plain} EUR\n${L.memo}: ${memo}`, all, L.allOk, L.all);
+
+  // EPC QR (SEPA credit transfer), read by Belgian and most European banking apps.
+  try {
+    const epc = ['BCD', '002', '1', 'SCT', '', P.to.slice(0, 70), iban, 'EUR' + (cents / 100).toFixed(2), '', '', memo.slice(0, 140)].join('\n');
+    qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+    const q = qrcode(0, 'M'); q.addData(epc, 'Byte'); q.make();
+    document.getElementById('qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+    document.getElementById('qrBox').hidden = false;
+  } catch (e) { /* QR is a bonus: the copy buttons still work */ }
+}
+</script>
+</body>
+</html>
