@@ -1315,5 +1315,80 @@ h3{font-weight:600;letter-spacing:-.02em}
   addEventListener('scroll', () => requestAnimationFrame(par), { passive: true }); par();
 })();
 </script>
+
+<!-- ═════════════ INNER PAGES: sky page headers + light, quiet components ═════════════ -->
+<style>
+.phero{position:relative;overflow:hidden;margin-top:-80px;padding:150px 20px calc(max(100vw,1100px)*.21 + 40px);text-align:center;background:linear-gradient(180deg,#8CC0E6 0%,#B3D7EE 45%,#DCEEF3 75%,#fff 100%)}
+.phero .forest{height:100%;-webkit-mask:linear-gradient(180deg,#000 70%,transparent 100%);mask:linear-gradient(180deg,#000 70%,transparent 100%)}
+.phero .forest .fl{width:max(100%,1100px)}
+.phero .forest .fl[data-l="2"]{display:none}
+.phero .in{position:relative;z-index:2;display:grid;justify-items:center;gap:18px}
+.phero .pk{background:rgba(255,255,255,.7);backdrop-filter:blur(8px);border-radius:99px;padding:6px 14px;font-size:13.5px;font-weight:600;color:var(--tealT)}
+.phero h2{font-size:clamp(38px,6vw,76px)!important;line-height:1.02;max-width:17ch;color:var(--navy)}
+.phero .lead{color:#30425f;max-width:58ch;font-size:clamp(16px,1.4vw,19px)}
+.phero .btn{margin-top:4px}
+.phero > .in > div{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.sec-h:empty{display:none}
+.phero .in::before{content:"";position:absolute;inset:-30px -60px;background:radial-gradient(closest-side,rgba(255,255,255,.55),transparent);z-index:-1;pointer-events:none}
+#p-impact .ihero{grid-template-columns:1fr;justify-items:center}#p-impact .ihero>div:empty{display:none}#p-impact .roll{max-width:560px;width:100%}
+.phero + .band{padding-top:clamp(10px,2vw,30px)}
+
+/* light components */
+.roll,.fact,.step,.flow,.plan,.person,.form,.faq details{background:#fff!important;color:var(--ink)!important;box-shadow:0 0 0 1px #EDF0F4,0 26px 46px -34px rgba(15,30,58,.35)}
+.roll p,.step p,.flow p,.plan p,.person .body p,.faq p,.chain span,.res span{color:var(--mut)!important}
+.roll p[style]{color:var(--ink)!important}
+.roll .big,.fact b,.calc .n{color:var(--navy)!important;font-weight:500!important;letter-spacing:-.04em}
+.roll .big{background:linear-gradient(90deg,var(--navy),var(--tealT));-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.fact span{color:var(--ink)!important;font-weight:500}.fact small{color:#7d889b!important}
+.step .n{background:var(--soft)!important;color:var(--teal)!important;font-weight:500!important;width:auto;height:auto;border-radius:99px;padding:6px 12px;justify-self:start}
+.step .n::before{content:"0"}
+.chain div,.res div{background:var(--soft)!important}
+.chain b{color:var(--tealT)!important}
+.res b{font-weight:500!important}
+.phase i{color:var(--tealT)!important;font-weight:600!important}
+.quote{background:none!important;color:var(--navy)!important;padding:0 0 0 clamp(18px,3vw,34px)!important;border-left:3px solid var(--teal);border-radius:0!important;font-weight:500!important;font-size:clamp(24px,3.4vw,40px)!important;letter-spacing:-.03em;line-height:1.2}
+.quote small{color:var(--mut)!important;font-weight:400!important;letter-spacing:0}
+.person .top span{color:var(--tealT)!important}
+.tags span{background:var(--soft)!important;border-color:var(--soft)!important;color:var(--ink)!important;font-weight:500!important}
+.faq details{padding:0 22px!important;border-radius:20px!important}
+.faq summary{font-weight:500!important}
+.faq summary::after{color:var(--teal)!important;font-weight:400!important}
+.form{background:#F3F5F8!important;box-shadow:none}
+.form input,.form textarea,.form select{border-color:#E3E8EF!important}
+.fg .card:first-child,#shopFeat .card:nth-child(5n+1){background:linear-gradient(160deg,#8CC0E6,#CFE7F2 75%,#E8F4EE)!important;color:var(--navy)!important;position:relative;overflow:hidden}
+.fg .card:first-child p,#shopFeat .card:nth-child(5n+1) p{color:#30425f!important}
+.fg .card:first-child .ic,#shopFeat .card:nth-child(5n+1) .ic{background:#fff!important;box-shadow:0 10px 20px -12px rgba(15,30,58,.4)}
+.fg .card:first-child .ic svg,#shopFeat .card:nth-child(5n+1) .ic svg{stroke:var(--tealT)!important}
+.fg .card:nth-child(4n+3){background:#EAF6F3!important}
+.fg .card h3,#shopFeat .card h3,.card h3,.step h3,.fact h3{font-weight:600}
+.fg .k span{font-weight:600!important}
+.fjump a{font-weight:500!important}
+.tl time{font-weight:600!important}
+.vs th{border-bottom-color:#D5DBE4!important}
+.vs td:first-child{font-weight:600!important}
+.contact-card,.split .card{background:#F3F5F8}
+#p-contact .card a{color:var(--tealT)!important;font-weight:500!important}
+.legal h3{font-weight:600}
+</style>
+<script>
+(() => {
+  // Each inner page opens with a sky header, like the home page
+  const forest = () => '<i class="sun"></i><div class="forest" aria-hidden="true"><img src="img/forest-far.webp" alt="" class="fl" data-l="0" decoding="async" loading="lazy"><img src="img/forest-mid.webp" alt="" class="fl" data-l="1" decoding="async" loading="lazy"><img src="img/forest-near.webp" alt="" class="fl" data-l="2" decoding="async" loading="lazy"></div>';
+  const label = (id) => document.querySelector(`#links a[href="#${id}"]`)?.textContent || (id === 'privacy' ? 'Privacy' : '');
+  document.querySelectorAll('.page:not(#p-home)').forEach((pg) => {
+    const h2 = pg.querySelector('h2'); if (!h2) return;
+    const head = document.createElement('header'); head.className = 'phero';
+    head.innerHTML = forest() + '<div class="in"></div>';
+    const box = head.querySelector('.in');
+    const k = label(pg.id.slice(2)); if (k) box.insertAdjacentHTML('beforeend', `<span class="pk">${k}</span>`);
+    let lead = h2.nextElementSibling; box.appendChild(h2);
+    if (lead && lead.classList.contains('lead')) {
+      const after = lead.nextElementSibling; box.appendChild(lead);
+      if (after && after.tagName === 'DIV' && after.querySelector('.btn') && after.children.length === after.querySelectorAll('.btn').length) box.appendChild(after);
+    }
+    pg.insertBefore(head, pg.querySelector('.band') || pg.firstChild);
+  });
+})();
+</script>
 </body>
 </html>
