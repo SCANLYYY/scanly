@@ -142,7 +142,7 @@ a{color:inherit}
 .built span{display:flex;align-items:center;gap:7px;font-weight:600;font-size:clamp(13px,1.2vw,16px);color:rgba(15,30,58,.55);letter-spacing:-.01em}
 .built svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:700px){.skyt{padding-top:104px}.tokw{top:calc(50% + 13vh)}.built span:nth-child(n+4){display:none}}
-@media (prefers-reduced-motion:reduce){.skyw{height:auto}.skys{position:relative}.token,.forest .sw,.token .bar,.token::after{animation:none}.skyt .w{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.skyw{height:auto}.skys{position:relative}.token,.token .bar,.token::after{animation:none}.skyt .w{opacity:1;transform:none}}
 
 /* three-card proof row */
 .save{text-align:center;display:grid;justify-items:center;gap:16px}
@@ -168,7 +168,7 @@ a{color:inherit}
 </style>
 <div class="skyw" id="skyw">
   <div class="skys">
-    <div class="sky" aria-hidden="true"><svg class="forest" data-seed="11" data-n="1"></svg></div>
+    <div class="sky" aria-hidden="true"><i class="sun"></i><div class="forest" aria-hidden="true"><img src="img/forest-far.webp" alt="" class="fl" data-l="0" decoding="async"><img src="img/forest-mid.webp" alt="" class="fl" data-l="1" decoding="async"><img src="img/forest-near.webp" alt="" class="fl" data-l="2" decoding="async"></div></div>
     <div class="skyt">
       <h1>Your receipt, without the paper.</h1>
       <p>Pay, scan the QR code on the till screen, done. Every receipt from every store, in one free app.</p>
@@ -198,7 +198,7 @@ a{color:inherit}
   <div class="trio">
     <div class="tc"><div><small>You pay</small><div class="num" style="margin-top:34px">€23.92</div><p class="sub">Delhaize Ixelles · today, 18:42</p></div>
       <div class="box"><div class="r1"><span class="bc"></span>Bancontact •••• 3005<span class="tag">Paid</span></div><span>The till shows a QR code made for you</span></div></div>
-    <div class="tc skyc" aria-hidden="true"><svg class="forest sm" data-seed="5" data-n="0.6"></svg>
+    <div class="tc skyc" aria-hidden="true"><i class="sun"></i><div class="forest sm" aria-hidden="true"><img src="img/forest-far.webp" alt="" class="fl" data-l="0" decoding="async"><img src="img/forest-mid.webp" alt="" class="fl" data-l="1" decoding="async"><img src="img/forest-near.webp" alt="" class="fl" data-l="2" decoding="async"></div>
       <div class="token"><svg class="qrCopy" viewBox="0 0 29 29"></svg><i class="bar"></i></div><span class="tp">+1 receipt saved</span></div>
     <div class="tc"><span class="mk"><svg width="24" height="24" viewBox="0 0 96 96"><g fill="none" stroke="#0F1E3A" stroke-width="10" stroke-linecap="round"><path d="M14 34V18a4 4 0 0 1 4-4h16"/><path d="M62 14h16a4 4 0 0 1 4 4v16"/><path d="M82 62v16a4 4 0 0 1-4 4H62"/><path d="M34 82H18a4 4 0 0 1-4-4V62"/></g><rect x="24" y="43" width="48" height="10" rx="5" fill="#14B8A6"/></svg></span>
       <div><small>You keep</small><div class="num" style="margin-top:34px">4 items</div><p class="sub">Itemised, verified by the store, searchable</p></div>
@@ -840,7 +840,7 @@ a{color:inherit}
 .cta-band .btn{background:var(--teal);color:#06231f}
 </style>
 <section class="skycta" aria-labelledby="ctaH">
-  <svg class="forest" data-seed="23" data-n="1"></svg>
+  <i class="sun"></i><div class="forest" aria-hidden="true"><img src="img/forest-far.webp" alt="" class="fl" data-l="0" decoding="async"><img src="img/forest-mid.webp" alt="" class="fl" data-l="1" decoding="async"><img src="img/forest-near.webp" alt="" class="fl" data-l="2" decoding="async"></div>
   <div class="in"><h2 id="ctaH">Start keeping receipts with SCAVELY today.</h2><a class="btn t" href="#contact">Get early access</a></div>
 </section>
 <footer class="foot">
@@ -1290,57 +1290,28 @@ h3{font-weight:600;letter-spacing:-.02em}
 })();
 </script>
 <style>
-/* forest instead of clouds: paper starts as trees */
-.forest{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%;display:block;pointer-events:none}
-.forest.sm{height:52%}
-.skycta .forest{height:62%}
-.forest .ly{transition:transform .1s linear}
-.forest .sw{transform-box:fill-box;transform-origin:50% 100%;animation:sway var(--sd,7s) ease-in-out infinite alternate;animation-delay:var(--sl,0s)}
-@keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
-.built small,.built span{color:rgba(255,255,255,.92)!important;text-shadow:0 1px 8px rgba(10,40,30,.35)}
-.skycta{padding-bottom:clamp(180px,22vw,300px)}
-@media (prefers-reduced-motion:reduce){.forest .sw{animation:none}}
+/* painted forest, lit from the upper left: paper starts as trees */
+.forest{position:absolute;left:0;right:0;bottom:0;height:100%;pointer-events:none;overflow:hidden}
+.forest .fl{position:absolute;bottom:0;left:50%;translate:-50% 0;width:max(100%,1000px);height:auto;display:block;will-change:transform}
+.forest.sm .fl{width:max(100%,620px)}
+.skycta .forest .fl{width:max(100%,900px)}
+.sun{position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(60vw 46vw at 12% -6%,rgba(255,240,196,.75),rgba(255,236,190,.25) 40%,transparent 70%),
+  repeating-conic-gradient(from 100deg at 12% -6%,rgba(255,246,220,.09) 0deg 4deg,transparent 4deg 11deg);
+  -webkit-mask:linear-gradient(180deg,#000 10%,transparent 85%);mask:linear-gradient(180deg,#000 10%,transparent 85%);mix-blend-mode:screen;animation:rays 18s ease-in-out infinite alternate}
+@keyframes rays{to{opacity:.7}}
+.tc.skyc .sun{background:radial-gradient(90% 70% at 10% -5%,rgba(255,240,196,.8),transparent 70%)}
+.built small,.built span{color:#fff!important;text-shadow:0 1px 10px rgba(10,40,20,.55)}
+.skycta{padding-bottom:clamp(200px,24vw,330px)}
+.sky{background:linear-gradient(180deg,#8CC0E6 0%,#B3D7EE 42%,#D3E9F0 70%,#E3F1EA 100%)!important}
+@media (prefers-reduced-motion:reduce){.sun{animation:none}}
 </style>
 <script>
 (() => {
-  // Draws layered tree lines: far = pale and small, near = dark and tall
-  const NS = 'http://www.w3.org/2000/svg';
-  const LAY = [
-    { c: ['#A9D3BF', '#B7DBC9'], h: [70, 110], step: [26, 40], y: 215, o: .95 },
-    { c: ['#6DB894', '#7CC3A0', '#5EAD88'], h: [100, 160], step: [38, 60], y: 245, o: 1 },
-    { c: ['#2F8467', '#3A9474', '#26745A'], h: [130, 210], step: [52, 84], y: 272, o: 1 },
-  ];
-  const tree = (x, base, h, col, conifer, r) => {
-    const w = h * (conifer ? .42 : .62), t = `<rect x="${(x - h * .03).toFixed(1)}" y="${(base - h * .3).toFixed(1)}" width="${(h * .06).toFixed(1)}" height="${(h * .32).toFixed(1)}" fill="#5B4636" opacity=".55"/>`;
-    if (conifer) {
-      let p = '';
-      for (let k = 0; k < 3; k++) { const top = base - h + k * h * .24, bw = w * (.55 + k * .25), by = base - h * .18 - (2 - k) * h * .2; p += `<path d="M${x} ${top.toFixed(1)}L${(x + bw / 2).toFixed(1)} ${by.toFixed(1)}L${(x - bw / 2).toFixed(1)} ${by.toFixed(1)}Z"/>`; }
-      return `${t}<g fill="${col}">${p}</g>`;
-    }
-    const cy = base - h * .62, R = w / 2;
-    return `${t}<g fill="${col}"><circle cx="${x}" cy="${cy.toFixed(1)}" r="${(R * .78).toFixed(1)}"/><circle cx="${(x - R * .45).toFixed(1)}" cy="${(cy + R * .32).toFixed(1)}" r="${(R * .6).toFixed(1)}"/><circle cx="${(x + R * .48).toFixed(1)}" cy="${(cy + R * .28).toFixed(1)}" r="${(R * .62).toFixed(1)}"/><circle cx="${x}" cy="${(cy - R * .45).toFixed(1)}" r="${(R * .55).toFixed(1)}"/></g>`;
-  };
-  document.querySelectorAll('svg.forest').forEach((svg) => {
-    let seed = +svg.dataset.seed || 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-    const sc = +svg.dataset.n || 1, W = 1440;
-    svg.setAttribute('viewBox', `0 0 ${W} 320`); svg.setAttribute('preserveAspectRatio', 'xMidYMax slice');
-    let out = '';
-    LAY.forEach((L, li) => {
-      let g = '';
-      for (let x = -40; x < W + 60; x += (L.step[0] + rnd() * (L.step[1] - L.step[0])) / sc) {
-        const h = (L.h[0] + rnd() * (L.h[1] - L.h[0])) * (sc < 1 ? 1.25 : 1), base = L.y - rnd() * 14, conifer = rnd() < .42, col = L.c[Math.floor(rnd() * L.c.length)];
-        g += `<g class="sw" style="--sd:${(5 + rnd() * 5).toFixed(1)}s;--sl:${(-rnd() * 6).toFixed(1)}s">${tree(Math.round(x), base, h, col, conifer)}</g>`;
-      }
-      const ground = li === 0 ? '' : `<rect x="-10" y="${L.y - (li === 1 ? 22 : 12)}" width="${W + 20}" height="${li === 2 ? 90 : 60}" fill="${li === 2 ? '#2A7A5E' : L.c[0]}"/>`;
-      out += `<g class="ly" data-l="${li}" opacity="${L.o}">${g}${ground}</g>`;
-    });
-    svg.innerHTML = out;
-  });
-  // Light parallax on the hero forest while the sky folds
-  const hero = document.querySelector('.sky .forest'), wrap = document.getElementById('skyw');
-  if (!hero || !wrap || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const ls = hero.querySelectorAll('.ly');
-  const par = () => { const r = wrap.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))); ls.forEach((l, i) => l.setAttribute('transform', `translate(0 ${(p * (14 - i * 7)).toFixed(1)})`)); };
+  // Layers drift at different speeds while the sky folds
+  const wrap = document.getElementById('skyw'); if (!wrap || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ls = wrap.querySelectorAll('.forest .fl');
+  const par = () => { const r = wrap.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))); ls.forEach((l) => { l.style.transform = `translateY(${(p * [10, 22, 40][+l.dataset.l]).toFixed(1)}px) scale(${(1 + p * [0, .02, .05][+l.dataset.l]).toFixed(3)})`; l.style.transformOrigin = '50% 100%'; }); };
   addEventListener('scroll', () => requestAnimationFrame(par), { passive: true }); par();
 })();
 </script>
