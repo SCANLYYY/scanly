@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Multi-page website for SCAVELY, a Brussels app that replaces paper receipts with a QR code at the till. Tabs explain how it works, features for shoppers, the offer for stores, Pro mode for self-employed people, the founders' story, FAQ, privacy policy and contact. Navy and teal brand with drawn phone and till mock-ups, like a startup landing site.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%230F1E3A' stroke-width='10' stroke-linecap='round'%3E%3Cpath d='M14 34V18a4 4 0 0 1 4-4h16'/%3E%3Cpath d='M62 14h16a4 4 0 0 1 4 4v16'/%3E%3Cpath d='M82 62v16a4 4 0 0 1-4 4H62'/%3E%3Cpath d='M34 82H18a4 4 0 0 1-4-4V62'/%3E%3C/g%3E%3Crect x='24' y='43' width='48' height='10' rx='5' fill='%2314B8A6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
 <style>
 /* VOICE confident consumer-tech startup, warm and plain-spoken
    IDEA the till receipt: perforated edges, dashed rules, totals; it turns into a QR code
@@ -55,7 +55,7 @@ a{color:inherit}
 .links a[aria-current=page]{color:var(--ink);background:var(--soft);box-shadow:inset 0 -2px 0 var(--teal)}
 .links a.imp{color:#0F766E;font-weight:700}
 .menu{display:none;margin-left:auto;background:var(--soft);color:var(--ink);border:0;border-radius:12px;min-height:44px;padding:0 14px;font:inherit;font-weight:700}
-@media(max-width:900px){.menu{display:block}.links{display:none;width:100%;margin:0 0 12px}.links.open{display:grid;grid-template-columns:1fr 1fr}}
+@media(max-width:1180px){.menu{display:block}.links{display:none;width:100%;margin:0 0 12px}.links.open{display:grid;grid-template-columns:1fr 1fr}}
 </style>
 <header class="nav">
   <div class="in">
@@ -111,39 +111,107 @@ a{color:inherit}
 @media(max-width:760px){.scene{grid-template-columns:1fr 1fr}.arrow{display:none}.till{padding:14px 14px 0}.qr{width:110px;height:110px}.phone .sc{height:330px}}
 @media(max-width:420px){.scene{grid-template-columns:1fr}.till{display:none}.phone{justify-self:center}}
 </style>
-<div class="hero">
-  <div class="in">
-    <div class="top">
+<!-- ── SKY HERO: full-screen sky that folds into a card as you scroll ── -->
+<style>
+.skyw{position:relative;height:190svh;margin-top:-80px}
+.skys{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
+.sky{position:absolute;inset:var(--iy,0px) var(--ix,0px);border-radius:var(--ir,0px);overflow:hidden;background:linear-gradient(180deg,#8FC2E6 0%,#B4D8EF 38%,#D7ECF4 70%,#EEF8F6 100%);will-change:inset}
+.sky .cl{position:absolute;border-radius:50%;background:radial-gradient(closest-side,#fff 0%,rgba(255,255,255,.92) 45%,rgba(255,255,255,0) 100%);filter:blur(6px);animation:drift 38s ease-in-out infinite alternate}
+.sky .cl.a{width:62vw;height:30vw;left:-14vw;bottom:-9vw}
+.sky .cl.b{width:52vw;height:26vw;right:-12vw;bottom:-8vw;animation-duration:46s;animation-delay:-12s}
+.sky .cl.c{width:34vw;height:16vw;left:26vw;bottom:-6vw;animation-duration:30s;opacity:.9}
+.sky .cl.d{width:22vw;height:9vw;left:6vw;top:18%;opacity:.55;animation-duration:52s}
+.sky .cl.e{width:18vw;height:7vw;right:9vw;top:26%;opacity:.45;animation-duration:44s;animation-delay:-20s}
+.sky .cl.f{width:40vw;height:14vw;left:38vw;bottom:4vw;opacity:.6;animation-duration:58s}
+@keyframes drift{to{transform:translateX(5vw)}}
+.skyt{position:relative;z-index:2;text-align:center;display:grid;justify-items:center;gap:16px;padding:120px 20px 0;align-self:start;opacity:var(--to,1);transform:translateY(var(--ty,0px))}
+.skyt h1{font-size:clamp(42px,6.4vw,90px);font-weight:500;letter-spacing:-.045em;line-height:1.02;color:var(--navy);max-width:17ch}
+.skyt p{font-size:clamp(16px,1.5vw,19px);color:#30425f;max-width:40ch;line-height:1.5}
+.skyt .w{display:inline-block;opacity:0;transform:translateY(.5em);animation:wIn .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*80ms + .1s)}
+.tokw{position:absolute;z-index:3;left:50%;top:calc(50% + 15vh);translate:-50% -50%;scale:var(--ts,1);perspective:900px}
+.token{width:clamp(140px,16vw,220px);aspect-ratio:1;border-radius:30%;position:relative;transform-style:preserve-3d;animation:tok 7s ease-in-out infinite;
+  background:linear-gradient(145deg,#ffffff 0%,#dfe5ec 22%,#f7f9fb 46%,#b9c3cf 72%,#eef1f5 100%);
+  box-shadow:inset 0 3px 2px rgba(255,255,255,.95),inset 0 -8px 16px rgba(30,45,70,.22),inset 0 0 0 1.5px rgba(255,255,255,.6),0 50px 70px -36px rgba(15,30,58,.55),0 14px 24px -14px rgba(15,30,58,.35)}
+.token::before{content:"";position:absolute;inset:11%;border-radius:24%;background:linear-gradient(160deg,#e9edf2,#cfd7e1);box-shadow:inset 0 3px 6px rgba(30,45,70,.25),inset 0 -2px 1px rgba(255,255,255,.9)}
+.token svg{position:absolute;inset:21%;width:58%;height:58%;filter:drop-shadow(0 1px 0 rgba(255,255,255,.9)) drop-shadow(0 -1px 0 rgba(15,30,58,.25))}
+.token svg>rect:first-child{fill:transparent}
+.token svg rect[fill="#fff"]{fill:#dbe2ea}
+.token svg g,.token svg rect[fill="#0F1E3A"]{fill:#33445f}
+.token::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.75) 48%,transparent 60%);background-size:260% 100%;animation:shine 5.5s ease-in-out infinite;mix-blend-mode:soft-light;pointer-events:none}
+.token .bar{position:absolute;left:16%;right:16%;height:3px;border-radius:3px;background:#2DD4BF;box-shadow:0 0 14px 3px rgba(45,212,191,.75);animation:scanl 2.8s ease-in-out infinite;z-index:2}
+@keyframes tok{0%,100%{transform:translateY(0) rotateX(10deg) rotateY(-14deg)}50%{transform:translateY(-14px) rotateX(-4deg) rotateY(14deg)}}
+@keyframes shine{0%{background-position:120% 0}60%,100%{background-position:-60% 0}}
+.tokpill{position:absolute;left:50%;bottom:-54px;translate:-50% 0;white-space:nowrap;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);border-radius:99px;padding:8px 16px;font-size:14px;font-weight:600;color:var(--navy);box-shadow:0 10px 24px -14px rgba(15,30,58,.4);opacity:var(--po,0);transition:opacity .2s}
+.tokpill i{font-style:normal;color:var(--tealT);margin-right:4px}
+.built{position:absolute;z-index:2;bottom:4.5vh;left:0;right:0;display:grid;justify-items:center;gap:12px;opacity:var(--to,1)}
+.built small{font-size:13px;color:#3d5170}
+.built div{display:flex;gap:clamp(16px,3.4vw,46px);flex-wrap:wrap;justify-content:center;padding:0 16px}
+.built span{display:flex;align-items:center;gap:7px;font-weight:600;font-size:clamp(13px,1.2vw,16px);color:rgba(15,30,58,.55);letter-spacing:-.01em}
+.built svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:700px){.skyt{padding-top:104px}.tokw{top:calc(50% + 13vh)}.built span:nth-child(n+4){display:none}}
+@media (prefers-reduced-motion:reduce){.skyw{height:auto}.skys{position:relative}.token,.sky .cl,.token .bar,.token::after{animation:none}.skyt .w{opacity:1;transform:none}}
+
+/* three-card proof row */
+.save{text-align:center;display:grid;justify-items:center;gap:16px}
+.save h2{font-size:clamp(34px,5.4vw,68px)}
+.pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.pills span{background:var(--soft);border-radius:99px;padding:8px 15px;font-size:14px;color:var(--ink)}
+.pills b{color:var(--teal);font-weight:500;margin-right:6px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:clamp(36px,5vw,64px);text-align:left}
+.tc{background:#fff;border-radius:28px;padding:26px;box-shadow:0 0 0 1px #EDF0F4,0 30px 50px -34px rgba(15,30,58,.35);display:grid;align-content:space-between;gap:22px;min-height:330px;position:relative}
+.tc small{color:#7d889b;font-size:14px}
+.tc .num{font-size:clamp(46px,5vw,68px);font-weight:500;letter-spacing:-.04em;line-height:1;color:var(--navy)}
+.tc .sub{color:var(--mut);font-size:14.5px;margin-top:8px}
+.tc .box{background:var(--soft);border-radius:16px;padding:13px 15px;font-size:13.5px;color:var(--mut);display:grid;gap:5px}
+.tc .box .r1{display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:500}
+.tc .box .tag{margin-left:auto;background:#DCFCE7;color:#15803D;border-radius:8px;padding:2px 9px;font-size:12.5px;font-weight:600}
+.tc .bc{width:30px;height:20px;border-radius:5px;background:linear-gradient(135deg,#1e3a8a,#2563eb);display:inline-block}
+.tc .ck{width:24px;height:24px;border-radius:50%;background:#22C55E;color:#fff;display:grid;place-items:center;font-size:13px}
+.tc.skyc{padding:0;overflow:hidden;background:linear-gradient(180deg,#8FC2E6,#CFE7F2 70%,#EEF8F6);box-shadow:0 30px 50px -34px rgba(15,30,58,.45)}
+.tc.skyc .cl{position:absolute;border-radius:50%;background:radial-gradient(closest-side,#fff,rgba(255,255,255,0));filter:blur(4px)}
+.tc.skyc .token{width:150px;position:absolute;left:50%;top:46%;translate:-50% -50%}
+.tc.skyc .tp{position:absolute;left:50%;bottom:24px;translate:-50% 0;white-space:nowrap;background:rgba(255,255,255,.8);backdrop-filter:blur(6px);border-radius:99px;padding:7px 15px;font-size:14px;font-weight:600;color:var(--navy)}
+.tc .mk{position:absolute;top:22px;right:22px;width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--navy);display:grid;place-items:center}
+@media(max-width:900px){.trio{grid-template-columns:1fr;max-width:440px;margin-inline:auto}.tc{min-height:280px}}
+</style>
+<div class="skyw" id="skyw">
+  <div class="skys">
+    <div class="sky" aria-hidden="true"><i class="cl a"></i><i class="cl b"></i><i class="cl c"></i><i class="cl d"></i><i class="cl e"></i><i class="cl f"></i></div>
+    <div class="skyt">
       <h1>Your receipt, without the paper.</h1>
-      <p class="lead">Pay, scan the QR code on the till screen, done. SCAVELY™ keeps every receipt from every store in one free app, and helps stores stop printing.</p>
-      <div class="cta"><a class="btn t" href="#stores">For stores</a><a class="btn o" href="#shoppers">For shoppers</a></div>
-      <p class="soon">iPhone app in beta. Launching in Brussels.</p>
+      <p>Pay, scan the QR code on the till screen, done. Every receipt from every store, in one free app.</p>
     </div>
-    <div class="scene" aria-label="A till screen shows a QR code; the phone shows the saved receipt">
-      <div class="till"><div class="scr"><b>Scan for your receipt</b><svg class="qr" id="qrHero" viewBox="0 0 29 29" role="img" aria-label="QR code"></svg><small>New code for every customer</small></div><div class="base"></div></div>
-      <div class="arrow"><svg viewBox="0 0 64 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 6"><path d="M2 12h56"/><path d="M50 4l8 8-8 8" stroke-dasharray="0"/></svg>2 seconds</div>
-      <span class="chip c1"><i>✓</i>Saved in 2 s</span><span class="chip c2"><i>🌱</i>−1 paper receipt</span>
-      <div class="phone"><div class="sc">
-        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
-        <div class="rc">
-          <div class="h"><i>D</i><div><b>Delhaize Ixelles</b><br><span style="color:#5B6577">Today, 18:42</span></div></div>
-          <span class="ok">✓ Verified</span><hr>
-          <div class="row"><span>Sourdough</span><b>€2.95</b></div>
-          <div class="row"><span>Eggs x6</span><b>€3.49</b></div>
-          <div class="row"><span>Coffee beans</span><b>€7.49</b></div>
-          <div class="row"><span>Olive oil 750 ml</span><b>€9.99</b></div><hr>
-          <div class="tot"><span style="font-size:15px">Total</span><span>€23.92</span></div>
-        </div>
-      </div></div>
+    <div class="tokw"><div class="token" role="img" aria-label="A silver SCAVELY token with a QR code"><svg id="qrHero" viewBox="0 0 29 29" aria-hidden="true"></svg><i class="bar"></i></div><span class="tokpill"><i>✓</i>Receipt saved in 2 s</span></div>
+    <div class="built">
+      <small>Built for every till in Brussels</small>
+      <div>
+        <span><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h11L21 7H6.2 M9 20h.01 M18 20h.01"/></svg>Supermarkets</span>
+        <span><svg viewBox="0 0 24 24"><path d="M4 15c0-5 3.6-9 8-9s8 4 8 9z M4 15h16v3H4z"/></svg>Bakeries</span>
+        <span><svg viewBox="0 0 24 24"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></svg>Pharmacies</span>
+        <span><svg viewBox="0 0 24 24"><path d="M8 4l4 3 4-3 4 4-3 3v9H7v-9L4 8z"/></svg>Fashion</span>
+        <span><svg viewBox="0 0 24 24"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z M17 10h1.5a2.5 2.5 0 0 1 0 5H17 M8 3v3 M12 3v3"/></svg>Cafés</span>
+        <span><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z M9 8h6 M9 12h6 M9 16h3"/></svg>Bookshops</span>
+      </div>
     </div>
   </div>
 </div>
 
-
-
-<div class="mq" aria-hidden="true"><div class="mq-t">
-  <span>No paper</span><i></i><span>Every store, one app</span><i></i><span>2-second scan</span><i></i><span>No BPA on your fingers</span><i></i><span>Free for shoppers</span><i></i><span>Made in Brussels</span><i></i>
-  <span>No paper</span><i></i><span>Every store, one app</span><i></i><span>2-second scan</span><i></i><span>No BPA on your fingers</span><i></i><span>Free for shoppers</span><i></i><span>Made in Brussels</span><i></i>
+<div class="band"><div class="in">
+  <div class="save sec-h">
+    <h2>Every receipt, kept by SCAVELY.</h2>
+    <p class="lead">Each purchase at a SCAVELY store lands in your app in two seconds. Nothing gets printed.</p>
+    <div class="pills"><span><b data-counted="1">01</b>Pay as usual</span><span><b data-counted="1">02</b>Scan the QR on the screen</span><span><b data-counted="1">03</b>It's in your app</span></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px"><a class="btn t" href="#shoppers">Start saving</a><a class="btn o" href="#stores">For stores</a></div>
+  </div>
+  <div class="trio">
+    <div class="tc"><div><small>You pay</small><div class="num" style="margin-top:34px">€23.92</div><p class="sub">Delhaize Ixelles · today, 18:42</p></div>
+      <div class="box"><div class="r1"><span class="bc"></span>Bancontact •••• 3005<span class="tag">Paid</span></div><span>The till shows a QR code made for you</span></div></div>
+    <div class="tc skyc" aria-hidden="true"><i class="cl" style="width:120%;height:45%;left:-30%;bottom:-18%"></i><i class="cl" style="width:90%;height:38%;right:-35%;bottom:-14%"></i>
+      <div class="token"><svg class="qrCopy" viewBox="0 0 29 29"></svg><i class="bar"></i></div><span class="tp">+1 receipt saved</span></div>
+    <div class="tc"><span class="mk"><svg width="24" height="24" viewBox="0 0 96 96"><g fill="none" stroke="#0F1E3A" stroke-width="10" stroke-linecap="round"><path d="M14 34V18a4 4 0 0 1 4-4h16"/><path d="M62 14h16a4 4 0 0 1 4 4v16"/><path d="M82 62v16a4 4 0 0 1-4 4H62"/><path d="M34 82H18a4 4 0 0 1-4-4V62"/></g><rect x="24" y="43" width="48" height="10" rx="5" fill="#14B8A6"/></svg></span>
+      <div><small>You keep</small><div class="num" style="margin-top:34px">4 items</div><p class="sub">Itemised, verified by the store, searchable</p></div>
+      <div class="box"><div class="r1"><span class="ck">✓</span>Return reminder set · 9 Jan</div></div></div>
+  </div>
 </div></div>
 
 <div class="band" style="padding-bottom:0"><div class="in">
@@ -779,7 +847,10 @@ a{color:inherit}
 .cta-band .in{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
 .cta-band .btn{background:var(--teal);color:#06231f}
 </style>
-<div class="cta-band"><div class="in"><h2 style="font-size:clamp(24px,3vw,34px)">Ready to print less?</h2><a class="btn" href="#contact">Get in touch</a></div></div>
+<section class="skycta" aria-labelledby="ctaH">
+  <i class="cl a"></i><i class="cl b"></i><i class="cl c"></i>
+  <div class="in"><h2 id="ctaH">Start keeping receipts with SCAVELY today.</h2><a class="btn t" href="#contact">Get early access</a></div>
+</section>
 <footer class="foot">
   <div class="in">
     <div><b>SCAVELY™</b>Digital receipts by QR code.<br>Made in Brussels.</div>
@@ -1136,6 +1207,96 @@ document.getElementById('form').addEventListener('submit', (e) => {
     if (!e.isIntersecting) return; o.disconnect();
     setTimeout(() => { ca.innerHTML = '<b>€38.40</b> across 16 receipts. Mostly at the bakery on your street.'; }, reduce ? 0 : 1400);
   }), { threshold: 0.6 }).observe(ca);
+})();
+</script>
+
+<!-- ═════════════ AIRY SKIN (Poppins, floating nav, pill buttons, light cards, sky CTA) ═════════════ -->
+<style>
+body{font-family:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2{font-weight:500!important;letter-spacing:-.04em}
+h2{font-size:clamp(32px,4.6vw,56px)}
+h3{font-weight:600;letter-spacing:-.02em}
+.st-step h3,.st-step .no,.big2,.stat b,.lcenter b{font-weight:500!important}
+.dot{color:var(--teal)}
+.kick{font-weight:600}
+.nav{top:12px;margin:12px auto 0;width:min(1240px,calc(100% - 24px));background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:0;border-radius:22px;box-shadow:0 12px 34px -20px rgba(15,30,58,.4);padding:0 20px;transition:background .35s,box-shadow .35s}
+.nav.clear{background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.nav.clear .links a{color:#1d3150}
+.nav .in{max-width:none}
+.logo{font-weight:600}
+.links a{font-weight:500}
+.links a[aria-current=page]{background:transparent;box-shadow:none;color:var(--tealT)}
+.links a:hover{background:rgba(15,30,58,.05)}
+.menu{border-radius:99px;font-weight:600}
+.btn{border-radius:999px;font-weight:600;min-height:46px;padding:0 24px;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.t{background:var(--navy);color:#fff;box-shadow:0 10px 22px -12px rgba(15,30,58,.6)}
+.btn.t::after{content:"→";font-weight:500;transition:transform .2s}
+.btn.t:hover::after{transform:translateX(3px)}
+.btn.o{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.calc .btn.t,.loopsec .btn.t,.bt.dk .btn.t{background:var(--teal);color:#06231f}
+.card{background:#F3F5F8;color:var(--ink);border-radius:24px;padding:28px}
+.card p{color:var(--mut)}
+.ic{background:var(--navy)}
+.calc,.bt,.dev,.tc{border-radius:28px}
+.foot{background:#F5F7F9;border-top:0}
+.skycta{position:relative;overflow:hidden;padding:clamp(90px,13vw,180px) 20px clamp(110px,15vw,210px);text-align:center;background:linear-gradient(180deg,#8FC2E6 0%,#B4D8EF 45%,#DDEFF5 80%,#F5F7F9 100%)}
+.skycta .in{position:relative;z-index:2;display:grid;justify-items:center;gap:26px}
+.skycta h2{max-width:16ch;color:var(--navy)}
+.skycta .cl{position:absolute;border-radius:50%;background:radial-gradient(closest-side,#fff 0%,rgba(255,255,255,.9) 45%,rgba(255,255,255,0));filter:blur(6px);animation:drift 40s ease-in-out infinite alternate}
+.skycta .cl.a{width:60vw;height:26vw;left:-16vw;bottom:-6vw}.skycta .cl.b{width:56vw;height:24vw;right:-16vw;bottom:-7vw;animation-delay:-15s}.skycta .cl.c{width:36vw;height:12vw;left:30vw;bottom:-3vw;opacity:.8}
+.js .tc{opacity:0;transform:translateY(40px) scale(.96);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .tc.vis{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .tc{opacity:1;transform:none}}
+</style>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Teal full stop at the end of headings
+  document.querySelectorAll('h1, h2').forEach((h) => {
+    const w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT); let last = null, n;
+    while ((n = w.nextNode())) if (n.nodeValue.trim()) last = n;
+    if (last && /\.\s*$/.test(last.nodeValue)) {
+      last.nodeValue = last.nodeValue.replace(/\.\s*$/, '');
+      const d = document.createElement('span'); d.className = 'dot'; d.textContent = '.'; last.after(d);
+    }
+  });
+  // Hero title: words rise
+  const h1 = document.querySelector('.skyt h1');
+  if (h1 && !reduce) {
+    const dot = h1.querySelector('.dot'); dot?.remove();
+    h1.innerHTML = h1.textContent.trim().split(' ').map((w, i, a) => `<span class="w" style="--i:${i}">${w}${i === a.length - 1 ? '<span class="dot">.</span>' : ''}</span>`).join(' ');
+  }
+  // Token copies of the QR
+  const src = document.getElementById('qrHero');
+  document.querySelectorAll('.qrCopy').forEach((s) => { s.innerHTML = src ? src.innerHTML : ''; });
+
+  // Sky folds into a card as you scroll
+  const wrap = document.getElementById('skyw'), nav = document.querySelector('.nav');
+  const sky = wrap?.querySelector('.sky'), sk = wrap?.querySelector('.skys'), tok = wrap?.querySelector('.tokw');
+  const fold = () => {
+    const home = document.getElementById('p-home')?.classList.contains('on');
+    nav.classList.toggle('clear', !!home && scrollY < 30);
+    if (!wrap || !home || reduce) return;
+    const r = wrap.getBoundingClientRect(), range = r.height - innerHeight;
+    const p = Math.min(1, Math.max(0, -r.top / range)), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+    const W = innerWidth, H = innerHeight, cw = Math.min(W * .9, 620), ch = Math.min(H * .62, 430);
+    sk.style.setProperty('--ix', (e * (W - cw) / 2).toFixed(1) + 'px');
+    sk.style.setProperty('--iy', (e * (H - ch) / 2).toFixed(1) + 'px');
+    sk.style.setProperty('--ir', (e * 34).toFixed(1) + 'px');
+    sk.style.setProperty('--to', Math.max(0, 1 - p * 2.4).toFixed(3));
+    sk.style.setProperty('--ty', (-p * 140).toFixed(1) + 'px');
+    sk.style.setProperty('--ts', (1 - e * .28).toFixed(3));
+    sk.style.setProperty('--po', Math.max(0, (p - .72) / .28).toFixed(3));
+    tok.style.top = `calc(50% + ${((1 - e) * (W < 700 ? 13 : 15)).toFixed(2)}vh)`;
+  };
+  let t = false;
+  addEventListener('scroll', () => { if (!t) { t = true; requestAnimationFrame(() => { t = false; fold(); }); } }, { passive: true });
+  addEventListener('resize', fold); addEventListener('hashchange', () => setTimeout(fold, 40)); fold();
+
+  // Proof cards rise one after another
+  const io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('vis'); io.unobserve(x.target); } }), { threshold: .2 });
+  document.querySelectorAll('.tc').forEach((c, i) => { c.style.setProperty('--d', i * .12 + 's'); if (reduce) c.classList.add('vis'); else io.observe(c); });
 })();
 </script>
 </body>
