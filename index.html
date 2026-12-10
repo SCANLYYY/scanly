@@ -100,6 +100,13 @@ a{color:inherit}
 .rc hr{border:0;border-top:1.5px dashed #D5DBE4;margin:2px 0;width:100%}
 .rc .tot{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:20px}
 .ok{justify-self:start;background:#E0F7F4;color:#0F766E;border-radius:99px;padding:3px 10px;font-weight:700;font-size:12px}
+.scene::before{content:"";position:absolute;width:560px;height:560px;right:-120px;bottom:-200px;background:radial-gradient(closest-side,rgba(45,212,191,.28),transparent);z-index:0;pointer-events:none}
+.scene>*{position:relative;z-index:1}
+.chip{position:absolute;z-index:2;background:#fff;border-radius:14px;padding:9px 13px;font-size:13px;font-weight:700;color:var(--navy);box-shadow:0 18px 40px -18px rgba(15,30,58,.45);display:flex;gap:8px;align-items:center;animation:bob 5s ease-in-out infinite;white-space:nowrap}
+.chip i{font-style:normal;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:#E0F7F4;color:#0F766E}
+.chip.c1{right:150px;top:-14px;animation-delay:-1.5s}.chip.c2{right:200px;bottom:30px}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@media(max-width:760px){.chip{display:none}}
 @media(max-width:980px){.hero .in{grid-template-columns:1fr}.hero .top{padding-bottom:0}.scene{max-width:640px}}
 @media(max-width:760px){.scene{grid-template-columns:1fr 1fr}.arrow{display:none}.till{padding:14px 14px 0}.qr{width:110px;height:110px}.phone .sc{height:330px}}
 @media(max-width:420px){.scene{grid-template-columns:1fr}.till{display:none}.phone{justify-self:center}}
@@ -115,6 +122,7 @@ a{color:inherit}
     <div class="scene" aria-label="A till screen shows a QR code; the phone shows the saved receipt">
       <div class="till"><div class="scr"><b>Scan for your receipt</b><svg class="qr" id="qrHero" viewBox="0 0 29 29" role="img" aria-label="QR code"></svg><small>New code for every customer</small></div><div class="base"></div></div>
       <div class="arrow"><svg viewBox="0 0 64 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 6"><path d="M2 12h56"/><path d="M50 4l8 8-8 8" stroke-dasharray="0"/></svg>2 seconds</div>
+      <span class="chip c1"><i>✓</i>Saved in 2 s</span><span class="chip c2"><i>🌱</i>−1 paper receipt</span>
       <div class="phone"><div class="sc">
         <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
         <div class="rc">
@@ -152,12 +160,197 @@ a{color:inherit}
 .note{font-size:13px;color:var(--mut);margin-top:18px}
 </style>
 
+<!-- ── STORY: sticky phone, screens change as you scroll ── -->
+<style>
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--tealT)}
+.kick::before{content:"";width:22px;height:2px;background:var(--teal);border-radius:2px}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,6vw,90px);align-items:start}
+.st-sticky{position:sticky;top:96px;display:grid;justify-items:center;padding:20px 0}
+.st-glow{position:absolute;inset:8% 10%;background:radial-gradient(closest-side,rgba(45,212,191,.35),transparent);filter:blur(30px);z-index:-1}
+.dev{position:relative;width:290px;height:580px;border-radius:46px;background:#0F1E3A;padding:11px;box-shadow:0 50px 90px -40px rgba(15,30,58,.55),inset 0 0 0 2px #24365c}
+.dev::before{content:"";position:absolute;top:20px;left:50%;translate:-50% 0;width:92px;height:26px;border-radius:20px;background:#000;z-index:3}
+.dev .scr{position:relative;height:100%;border-radius:36px;overflow:hidden;background:#FAFBFD}
+.sv{position:absolute;inset:0;padding:58px 16px 16px;display:grid;gap:12px;align-content:start;opacity:0;transform:scale(.96) translateY(14px);transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.2,1);color:var(--navy)}
+.sv.on{opacity:1;transform:none}
+.sv h4{margin:0;font-size:17px;letter-spacing:-.01em}
+.cam{background:#0d1626;border-radius:22px;height:330px;position:relative;display:grid;place-items:center;overflow:hidden}
+.cam .ttl{position:absolute;top:14px;left:0;right:0;text-align:center;color:#c9d4e6;font-size:12.5px;font-weight:600}
+.cam .fr{position:relative;width:170px;height:170px;background:#fff;border-radius:14px;padding:12px}
+.cam .fr svg{width:100%;height:100%}
+.cam .cn{position:absolute;inset:-14px;border:3px solid var(--tealL);border-radius:22px;clip-path:polygon(0 0,28% 0,28% 6%,6% 6%,6% 28%,0 28%,0 72%,6% 72%,6% 94%,28% 94%,28% 100%,72% 100%,72% 94%,94% 94%,94% 72%,100% 72%,100% 28%,94% 28%,94% 6%,72% 6%,72% 0,100% 0,100% 100%,0 100%)}
+.cam .line{position:absolute;left:8px;right:8px;height:3px;background:var(--tealL);box-shadow:0 0 18px 4px rgba(45,212,191,.7);border-radius:3px;animation:scanl 2.2s ease-in-out infinite}
+@keyframes scanl{0%,100%{top:14%}50%{top:84%}}
+.hint{background:#E0F7F4;color:#0F766E;border-radius:14px;padding:12px 14px;font-size:13px;font-weight:600}
+.toast{display:flex;gap:10px;align-items:center;background:var(--navy);color:#fff;border-radius:16px;padding:12px 14px;font-size:13px}
+.toast i{width:30px;height:30px;border-radius:9px;background:var(--teal);display:grid;place-items:center;font-style:normal;color:#06231f;font-weight:800}
+.deal{background:#fff;border-radius:16px;padding:12px;display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;font-size:13px;box-shadow:0 1px 0 var(--line)}
+.deal .th{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:#F3F6FA}
+.deal b{display:block}.deal span{color:#5B6577}
+.deal .pr{text-align:right}.deal .pr s{color:#8a94a6;font-size:12px;display:block}.deal .pr b{color:#0F766E}
+.stamps{background:var(--navy);color:#fff;border-radius:18px;padding:14px;display:grid;gap:10px}
+.stamps .row{display:flex;gap:8px}
+.stamps .row i{flex:1;aspect-ratio:1;border-radius:50%;border:2px dashed #3d5584;display:grid;place-items:center;font-style:normal;font-size:14px}
+.stamps .row i.f{background:var(--teal);border:0;color:#06231f;font-weight:800}
+.st-steps{display:grid}
+.st-step{min-height:72vh;display:grid;align-content:center;gap:16px;opacity:.28;transition:opacity .5s}
+.st-step.on{opacity:1}
+.st-step .no{font-size:clamp(64px,9vw,120px);font-weight:800;letter-spacing:-.05em;line-height:.9;background:linear-gradient(180deg,var(--teal),rgba(20,184,166,.15));-webkit-background-clip:text;background-clip:text;color:transparent}
+.st-step h3{font-size:clamp(28px,3.4vw,44px);font-weight:800;letter-spacing:-.03em}
+.st-step p{font-size:18px;color:var(--mut);max-width:42ch}
+@media(max-width:860px){.story{grid-template-columns:1fr}.st-sticky{position:relative;top:0}.st-step{min-height:auto;opacity:1;padding:18px 0}.dev{width:250px;height:500px}.cam{height:270px}}
+</style>
+<div class="band" id="story"><div class="in">
+  <div class="sec-h" style="margin-bottom:10px"><span class="kick">How it feels</span><h2>Pay. Scan. Done.</h2></div>
+  <div class="story">
+    <div class="st-sticky">
+      <div class="st-glow"></div>
+      <div class="dev"><div class="scr">
+        <div class="sv on" data-s="0">
+          <h4>Scan</h4>
+          <div class="cam"><span class="ttl">Point at the till screen</span><div class="fr"><svg id="qrStory" viewBox="0 0 29 29" aria-hidden="true"></svg><div class="cn"></div><div class="line"></div></div></div>
+          <div class="hint">New code for every customer. It works once.</div>
+        </div>
+        <div class="sv" data-s="1">
+          <div class="toast"><i>✓</i><div><b>Receipt saved</b><br><span style="color:#9fb0cb">One paper receipt avoided</span></div></div>
+          <div class="rc" style="box-shadow:0 1px 0 var(--line)">
+            <div class="h"><i>D</i><div><b>Delhaize Ixelles</b><br><span style="color:#5B6577">Today, 18:42</span></div></div>
+            <span class="ok">✓ Verified by the store</span><hr>
+            <div class="row"><span>Sourdough</span><b>€2.95</b></div>
+            <div class="row"><span>Eggs x6</span><b>€3.49</b></div>
+            <div class="row"><span>Coffee beans</span><b>€7.49</b></div>
+            <div class="row"><span>Olive oil 750 ml</span><b>€9.99</b></div><hr>
+            <div class="tot"><span style="font-size:15px">Total</span><span>€23.92</span></div>
+          </div>
+          <div class="hint">Return by 9 January · reminder on</div>
+        </div>
+        <div class="sv" data-s="2">
+          <h4>Near you · Ixelles</h4>
+          <div class="deal"><div class="th">🥐</div><div><b>Croissants x4</b><span>Bakery · 300 m</span></div><div class="pr"><s>€4.80</s><b>€2.40</b></div></div>
+          <div class="deal"><div class="th">🥗</div><div><b>Fresh salads</b><span>Supermarket · 650 m</span></div><div class="pr"><s>€3.99</s><b>€1.99</b></div></div>
+          <div class="stamps"><b style="font-size:14px">Coffee card · 4 / 5</b><div class="row"><i class="f">✓</i><i class="f">✓</i><i class="f">✓</i><i class="f">✓</i><i>☕</i></div><span style="color:#9fb0cb;font-size:12.5px">Every receipt is a stamp. One more visit.</span></div>
+        </div>
+      </div></div>
+    </div>
+    <div class="st-steps">
+      <div class="st-step on" data-s="0"><div class="no">01</div><h3>Pay as usual.</h3><p>Card, Bancontact or cash. The till shows a QR code made for you, and only you.</p></div>
+      <div class="st-step" data-s="1"><div class="no">02</div><h3>Scan, and it's yours.</h3><p>Every item, the VAT and the return date land in your app in two seconds. Nothing gets printed.</p></div>
+      <div class="st-step" data-s="2"><div class="no">03</div><h3>It keeps giving.</h3><p>Anti-waste deals around you, stamps that fill themselves, and a nudge before a return deadline.</p></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- ── LOOP: till → screen → phone → deals → back to the store ── -->
+<style>
+.loopsec{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.loopsec::before{content:"";position:absolute;width:900px;height:900px;right:-300px;top:-300px;background:radial-gradient(closest-side,rgba(45,212,191,.18),transparent);pointer-events:none}
+.loopsec .lead{color:#9fb0cb}
+.loopg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,70px);align-items:center;position:relative}
+.ll{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:8px}
+.ll li{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:center;padding:12px 14px;border-radius:16px;cursor:pointer;transition:background .3s,transform .3s}
+.ll li i{width:40px;height:40px;border-radius:12px;background:var(--navy2);display:grid;place-items:center;font-style:normal;font-weight:800;color:#9fb0cb;transition:background .3s,color .3s}
+.ll li b{display:block;font-size:16.5px}.ll li span{color:#9fb0cb;font-size:14px}
+.ll li.on{background:rgba(255,255,255,.06);transform:translateX(6px)}
+.ll li.on i{background:var(--teal);color:#06231f}
+.loopv{position:relative;width:min(100%,520px);aspect-ratio:1;justify-self:center}
+.loopv svg{width:100%;height:100%;overflow:visible}
+.lnode circle{fill:#1B2D50;stroke:#2c4372;stroke-width:2;transition:fill .35s,stroke .35s}
+.lnode path{fill:none;stroke:#9fb0cb;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .35s}
+.lnode text{fill:#c9d4e6;font:700 15px Inter,system-ui,sans-serif;text-anchor:middle;transition:fill .35s}
+.lnode.on circle{fill:#14B8A6;stroke:#2DD4BF}
+.lnode.on path{stroke:#06231f}
+.lnode.on text{fill:#fff}
+.lcenter{position:absolute;inset:27%;border-radius:50%;display:grid;place-items:center;text-align:center;padding:6%;background:radial-gradient(circle,#1B2D50,#0F1E3A 70%);box-shadow:inset 0 0 0 1px #2c4372}
+.lcenter b{display:block;font-size:clamp(17px,2vw,22px);letter-spacing:-.02em;margin-bottom:6px}
+.lcenter span{color:#9fb0cb;font-size:clamp(12.5px,1.3vw,14.5px);line-height:1.45}
+.lcenter .fade{transition:opacity .35s}
+@media(max-width:860px){.loopg{grid-template-columns:1fr}.ll{display:none}}
+</style>
+<section class="band loopsec" aria-labelledby="loopH"><div class="in loopg">
+  <div>
+    <span class="kick" style="color:var(--tealL)">The loop</span>
+    <h2 id="loopH" style="margin-top:12px;color:#fff">One loop. Every purchase.</h2>
+    <p class="lead" style="margin-top:14px">The till, the screen, your phone and the store, connected. Each receipt you scan brings you back with a better reason to return.</p>
+    <ol class="ll" id="loopList"></ol>
+  </div>
+  <div class="loopv">
+    <svg viewBox="0 0 520 520" aria-hidden="true">
+      <defs><linearGradient id="lg2" x1="0" x2="1"><stop offset="0" stop-color="#14B8A6"/><stop offset="1" stop-color="#2DD4BF"/></linearGradient></defs>
+      <circle cx="260" cy="260" r="200" fill="none" stroke="#24365c" stroke-width="3" stroke-dasharray="3 9"/>
+      <circle id="loopArc" cx="260" cy="260" r="200" fill="none" stroke="url(#lg2)" stroke-width="4" stroke-linecap="round" transform="rotate(-90 260 260)" stroke-dasharray="0 1257"/>
+      <g id="loopNodes"></g>
+      <circle id="loopDot" r="9" fill="#2DD4BF" style="filter:drop-shadow(0 0 10px #2DD4BF)"/>
+    </svg>
+    <div class="lcenter"><div class="fade" id="loopC"><b>Pay at the till</b><span>Card, Bancontact or cash.</span></div></div>
+  </div>
+</div></section>
+
+<!-- ── BENTO: what's inside, shown not told ── -->
+<style>
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:minmax(190px,auto);gap:16px}
+.bt{border-radius:26px;padding:26px;display:grid;gap:10px;align-content:start;position:relative;overflow:hidden;background:var(--soft);color:var(--ink)}
+.bt h3{font-size:22px;letter-spacing:-.02em}
+.bt p{color:var(--mut);font-size:15px;max-width:34ch}
+.bt.dk{background:var(--navy);color:#fff}.bt.dk p{color:#9fb0cb}
+.bt.tq{background:linear-gradient(140deg,#14B8A6,#0F766E);color:#fff}.bt.tq p{color:#d8fbf5}
+.b-a{grid-column:span 4;grid-row:span 2}.b-b{grid-column:span 2}.b-c{grid-column:span 2}.b-d{grid-column:span 3}.b-e{grid-column:span 3}
+.fan{position:relative;height:300px;margin-top:10px}
+.fan .r{position:absolute;left:50%;top:70px;width:220px;background:#fff;color:var(--navy);border-radius:16px;padding:14px;box-shadow:0 20px 40px -24px rgba(0,0,0,.6);display:grid;gap:6px;font-size:13px;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.fan .r .h{display:flex;gap:10px;align-items:center}.fan .r .h i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-style:normal}
+.fan .r .t{display:flex;justify-content:space-between;font-weight:800;font-size:16px;border-top:1.5px dashed #D5DBE4;padding-top:8px}
+.fan .r:nth-child(1){transform:translateX(-50%) rotate(-12deg) translate(-150px,30px)}
+.fan .r:nth-child(2){transform:translateX(-50%) rotate(-4deg) translate(-52px,6px)}
+.fan .r:nth-child(3){transform:translateX(-50%) rotate(4deg) translate(52px,6px)}
+.fan .r:nth-child(4){transform:translateX(-50%) rotate(12deg) translate(150px,30px)}
+.b-a:hover .fan .r:nth-child(1){transform:translateX(-50%) rotate(-16deg) translate(-200px,20px)}
+.b-a:hover .fan .r:nth-child(2){transform:translateX(-50%) rotate(-6deg) translate(-72px,-12px)}
+.b-a:hover .fan .r:nth-child(3){transform:translateX(-50%) rotate(6deg) translate(72px,-12px)}
+.b-a:hover .fan .r:nth-child(4){transform:translateX(-50%) rotate(16deg) translate(200px,20px)}
+.big2{font-size:clamp(64px,7vw,96px);font-weight:800;letter-spacing:-.05em;line-height:.9}
+.notif{margin-top:auto;background:#fff;border-radius:18px;padding:12px 14px;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;font-size:13px;box-shadow:0 14px 30px -20px rgba(15,30,58,.5);animation:bob 4s ease-in-out infinite}
+.notif i{width:34px;height:34px;border-radius:10px;background:var(--navy);color:var(--tealL);display:grid;place-items:center;font-style:normal}
+.notif b{display:block}.notif span{color:var(--mut)}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.split2{display:grid;gap:8px;margin-top:8px}
+.split2 div{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:9px 12px;font-size:14px}
+.split2 i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;color:#fff}
+.split2 b{font-size:15px}
+.chat{display:grid;gap:8px;margin-top:8px}
+.chat .q{justify-self:end;background:var(--teal);color:#06231f;border-radius:16px 16px 4px 16px;padding:9px 13px;font-size:14px;font-weight:600;max-width:85%}
+.chat .a{justify-self:start;background:var(--navy2);color:#fff;border-radius:16px 16px 16px 4px;padding:9px 13px;font-size:14px;max-width:90%}
+.chat .a b{color:var(--tealL)}
+.typing{display:inline-flex;gap:4px}.typing i{width:6px;height:6px;border-radius:50%;background:#9fb0cb;animation:tp 1.2s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{30%{transform:translateY(-4px);opacity:1}0%,60%,100%{opacity:.4}}
+@media(max-width:900px){.bento{grid-template-columns:1fr 1fr}.b-a,.b-b,.b-c,.b-d,.b-e{grid-column:span 2;grid-row:auto}.fan{height:240px}.fan .r{width:180px}}
+@media(max-width:520px){.fan .r:nth-child(1),.fan .r:nth-child(4){display:none}.fan{height:170px}.fan .r{top:20px}}
+.b-c{align-content:space-between}
+</style>
 <div class="band"><div class="in">
-  <div class="sec-h"><h2>One app for every store.</h2><p class="lead">Store apps only show receipts from their own chain. SCAVELY works across all of them, so your receipts finally live in one place.</p></div>
-  <div class="grid" id="homeFeat"></div>
-  <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn t" href="#features">See every feature</a><a class="btn o" href="#how">How it works</a></div>
+  <div class="sec-h"><span class="kick">Inside the app</span><h2>One app for every store.</h2><p class="lead">Store apps only show their own chain. SCAVELY keeps all of it together, and makes it useful.</p></div>
+  <div class="bento">
+    <div class="bt dk b-a">
+      <h3>Every receipt, every shop.</h3><p>Supermarket, bakery, pharmacy, bookshop: verified, itemised, searchable.</p>
+      <div class="fan" aria-hidden="true">
+        <div class="r"><div class="h"><i style="background:#FDE7E9">🛒</i><b>Supermarket</b></div><div class="t"><span>Total</span><span>€23.92</span></div></div>
+        <div class="r"><div class="h"><i style="background:#FEF3C7">🥖</i><b>Bakery</b></div><div class="t"><span>Total</span><span>€4.80</span></div></div>
+        <div class="r"><div class="h"><i style="background:#DCFCE7">💊</i><b>Pharmacy</b></div><div class="t"><span>Total</span><span>€12.35</span></div></div>
+        <div class="r"><div class="h"><i style="background:#E0E7FF">📚</i><b>Bookshop</b></div><div class="t"><span>Total</span><span>€18.00</span></div></div>
+      </div>
+    </div>
+    <div class="bt tq b-b"><div class="big2">2s</div><h3>From till to phone.</h3><p>No email, no card to link. Just your camera.</p></div>
+    <div class="bt b-c" style="background:#fff;box-shadow:inset 0 0 0 1.5px var(--line)"><h3>Never miss a return.</h3>
+      <div class="notif"><i>🔔</i><div><b>Return in 3 days</b><span>Sneakers · €89.00</span></div></div>
+    </div>
+    <div class="bt b-d"><h3>Split it, to the cent.</h3><p>Tap who had what. Send it on WhatsApp.</p>
+      <div class="split2"><div><i style="background:#14B8A6">J</i><span>3 coffees</span><b>€7.50</b></div><div><i style="background:#6366F1">A</i><span>3 baguettes</span><b>€4.20</b></div><div><i style="background:#F59E0B">M</i><span>Croissants</span><b>€5.60</b></div></div>
+    </div>
+    <div class="bt dk b-e"><h3>Ask your receipts.</h3>
+      <div class="chat"><div class="q">How much on coffee this month?</div><div class="a" id="chatA"><span class="typing"><i></i><i></i><i></i></span></div></div>
+    </div>
+  </div>
+  <div style="margin-top:30px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn t" href="#features">See every feature</a><a class="btn o" href="#how">How it works</a></div>
 </div></div>
 </section>
+
 
 
 <!-- ═════════════ IMPACT ═════════════ -->
@@ -322,6 +515,23 @@ a{color:inherit}
 .fjump{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .fjump a{font-weight:700;font-size:14px;color:var(--navy);background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);border-radius:99px;padding:9px 14px;text-decoration:none}
 .fjump a:hover{box-shadow:inset 0 0 0 1.5px var(--navy)}
+/* Features & shoppers: lighter, varied tiles instead of identical navy squares */
+.fg .grid,#shopFeat{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fg .card,#shopFeat .card{background:var(--soft);color:var(--ink);transition:transform .3s,box-shadow .3s}
+.fg .card p,#shopFeat .card p{color:var(--mut)}
+.fg .card .ic,#shopFeat .card .ic{background:var(--navy)}
+.fg .card:first-child,#shopFeat .card:nth-child(5n+1){grid-column:span 2;background:var(--navy);color:#fff;padding:30px}
+.fg .card:first-child p,#shopFeat .card:nth-child(5n+1) p{color:#c9d4e6;font-size:16.5px;max-width:44ch}
+.fg .card:first-child h3,#shopFeat .card:nth-child(5n+1) h3{font-size:24px}
+.fg .card:first-child .ic,#shopFeat .card:nth-child(5n+1) .ic{background:var(--teal)}
+.fg .card:first-child .ic svg,#shopFeat .card:nth-child(5n+1) .ic svg{stroke:#06231f}
+.fg .card:nth-child(4n+3){background:#E0F7F4}
+.fg .card:first-child{grid-row:span 2;align-content:center}
+.fg .card:last-child:nth-child(4){grid-column:span 2}
+@media(max-width:900px){.fg .grid,#shopFeat{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.fg .card:first-child{grid-row:auto}}
+@media(max-width:560px){.fg .grid,#shopFeat{grid-template-columns:1fr}.fg .card:first-child,#shopFeat .card:nth-child(5n+1),.fg .card:last-child:nth-child(4){grid-column:auto}}
+
 </style>
 <div class="band"><div class="in">
   <div class="sec-h">
@@ -684,7 +894,6 @@ document.querySelectorAll('.fjump a').forEach((a) => a.addEventListener('click',
   if (location.hash !== '#features') location.hash = 'features';
   setTimeout(() => document.getElementById(a.dataset.go)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
 }));
-document.getElementById('homeFeat').innerHTML = HOME.map(card).join('');
 document.getElementById('shopFeat').innerHTML = SHOP.map(card).join('');
 document.getElementById('faqList').innerHTML = FAQ.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 
@@ -759,7 +968,7 @@ document.getElementById('form').addEventListener('submit', (e) => {
 .js .rv.zoom{transform:scale(.82)}
 .js .rv.left{transform:translateX(-46px)}
 .js .rv.right{transform:translateX(46px)}
-.js .rv.in{opacity:1;transform:none;filter:none}
+.js .rv.vis{opacity:1;transform:none;filter:none}
 .js .hero h1 .w{display:inline-block;opacity:0;transform:translateY(.6em) rotate(4deg);animation:wIn .8s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*90ms + .1s)}
 @keyframes wIn{to{opacity:1;transform:none}}
 .js .hero .phone{animation:rise 1.1s cubic-bezier(.2,.7,.2,1) .35s both}
@@ -789,13 +998,13 @@ document.getElementById('form').addEventListener('submit', (e) => {
   // Reveal on scroll
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (!e.isIntersecting) return;
-    e.target.classList.add('in'); io.unobserve(e.target);
+    e.target.classList.add('vis'); io.unobserve(e.target);
     count(e.target);
   }), { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
 
   const SEL = [
     ['.sec-h, .ihero > *, .quote', ''],
-    ['.card, .fact, .stat, .step, .grid > *, .facts > *, .stats > *', 'stagger'],
+    ['.card, .fact, .stat, .step, .grid > *, .facts > *, .stats > *, .bt', 'stagger'],
     ['.roll, .calc:not(.zoomband), .vs, table, .tl li, .faq details, details', ''],
     ['.page img, .page figure', 'zoom'],
   ];
@@ -809,7 +1018,7 @@ document.getElementById('form').addEventListener('submit', (e) => {
       if (mode === 'stagger') { const i = [...el.parentElement.children].indexOf(el); el.style.setProperty('--d', Math.min(i, 6) * 0.09 + 's'); }
       io.observe(el);
     }));
-    page.querySelectorAll('.card, .fact').forEach(tilt);
+    page.querySelectorAll('.card, .fact, .bt').forEach(tilt);
   };
 
   // Count numbers up when they appear
@@ -860,6 +1069,73 @@ document.getElementById('form').addEventListener('submit', (e) => {
   addEventListener('hashchange', go);
   if (document.readyState === 'complete') go(); else addEventListener('load', go);
   go();
+})();
+</script>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Story QR = same pattern as the hero
+  const qs = document.getElementById('qrStory'), qh = document.getElementById('qrHero');
+  if (qs && qh) qs.innerHTML = qh.innerHTML;
+
+  // Sticky story: the phone screen follows the step in view
+  const screens = [...document.querySelectorAll('.sv')], steps = [...document.querySelectorAll('.st-step')];
+  const setStep = (i) => { screens.forEach((s) => s.classList.toggle('on', +s.dataset.s === i)); steps.forEach((s) => s.classList.toggle('on', +s.dataset.s === i)); };
+  const mobile = matchMedia('(max-width: 860px)');
+  const sio = new IntersectionObserver((es) => { if (mobile.matches) return; es.forEach((e) => { if (e.isIntersecting) setStep(+e.target.dataset.s); }); }, { rootMargin: '-45% 0px -45% 0px' });
+  steps.forEach((s) => sio.observe(s));
+  let mi = 0; setInterval(() => { if (mobile.matches && !reduce) setStep(mi = (mi + 1) % 3); }, 3200);
+
+  // Loop
+  const L = [
+    ['Pay at the till', 'Card, Bancontact or cash. Nothing changes for you.', 'M3 6h18v12H3z M3 10h18 M7 15h4', 'Pay'],
+    ['QR on the screen', 'A code made for one customer, valid once, for 5 minutes.', 'M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h2v2h-2z M18 18h2v2h-2z', 'QR code'],
+    ['Scan with your phone', 'Your camera claims it. The receipt is now yours only.', 'M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z M11 18h2', 'Scan'],
+    ['Receipt saved', 'Items, VAT and the return date. No paper printed.', 'M6 3h12v18l-3-2-3 2-3-2-3 2z M9 8h6 M9 12h6', 'Saved'],
+    ['Deals & stamps', 'Anti-waste offers nearby and loyalty that fills itself.', 'M20 12l-8 8-9-9V3h8z M7.5 7.5h.01', 'Deals'],
+    ['Back to the store', 'A reason to return, and one more receipt not printed.', 'M3 10l9-6 9 6v10H3z M9 20v-6h6v6', 'Return'],
+  ];
+  const N = L.length, R = 200, C = 260, nodes = document.getElementById('loopNodes');
+  if (!nodes) return;
+  const pos = (k) => { const a = -Math.PI / 2 + k * 2 * Math.PI / N; return [C + R * Math.cos(a), C + R * Math.sin(a), a]; };
+  nodes.innerHTML = L.map(([t, , d, sh], k) => {
+    const [x, y, a] = pos(k), lx = C + (R + 62) * Math.cos(a), ly = C + (R + 62) * Math.sin(a) + 5;
+    return `<g class="lnode" data-k="${k}"><circle cx="${x}" cy="${y}" r="34"/><g transform="translate(${x - 12} ${y - 12})"><path d="${d}"/></g><text x="${lx}" y="${ly}">${sh}</text></g>`;
+  }).join('');
+  document.getElementById('loopList').innerHTML = L.map(([t, p], k) => `<li data-k="${k}"><i>${k + 1}</i><div><b>${t}</b><span>${p}</span></div></li>`).join('');
+  const arc = document.getElementById('loopArc'), dot = document.getElementById('loopDot'), cen = document.getElementById('loopC');
+  const circ = 2 * Math.PI * R, period = 12000;
+  let t0 = performance.now(), last = -1, visible = false;
+  const set = (k) => {
+    if (k === last) return; last = k;
+    document.querySelectorAll('.lnode, #loopList li').forEach((n) => n.classList.toggle('on', +n.dataset.k === k));
+    cen.style.opacity = 0;
+    setTimeout(() => { cen.innerHTML = `<b>${L[k][0]}</b><span>${L[k][1]}</span>`; cen.style.opacity = 1; }, 180);
+  };
+  const frame = (t) => {
+    if (visible) {
+      const f = ((t - t0) % period) / period, a = -Math.PI / 2 + f * 2 * Math.PI;
+      dot.setAttribute('cx', C + R * Math.cos(a)); dot.setAttribute('cy', C + R * Math.sin(a));
+      arc.setAttribute('stroke-dasharray', `${f * circ} ${circ}`);
+      set(Math.floor(f * N + 0.0001) % N);
+    }
+    requestAnimationFrame(frame);
+  };
+  if (reduce) { set(0); dot.setAttribute('cx', C); dot.setAttribute('cy', C - R); }
+  else requestAnimationFrame(frame);
+  new IntersectionObserver((es) => es.forEach((e) => { visible = e.isIntersecting; })).observe(document.querySelector('.loopv'));
+  document.getElementById('loopList').addEventListener('click', (e) => {
+    const li = e.target.closest('li'); if (!li) return;
+    t0 = performance.now() - (+li.dataset.k / N) * period - 1;
+  });
+
+  // Chat answer types in when visible
+  const ca = document.getElementById('chatA');
+  if (ca) new IntersectionObserver((es, o) => es.forEach((e) => {
+    if (!e.isIntersecting) return; o.disconnect();
+    setTimeout(() => { ca.innerHTML = '<b>€38.40</b> across 16 receipts. Mostly at the bakery on your street.'; }, reduce ? 0 : 1400);
+  }), { threshold: 0.6 }).observe(ca);
 })();
 </script>
 </body>
