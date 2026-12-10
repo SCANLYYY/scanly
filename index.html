@@ -974,7 +974,7 @@ qr.innerHTML = `<rect width="29" height="29" fill="#fff"/><g fill="#0F1E3A">${ce
 
 // Impact calculator
 const rc = document.getElementById('rc');
-const fmt = (n) => Math.round(n).toLocaleString('en-GB');
+const fmt = (n) => Math.round(n).toLocaleString({ fr: 'fr-BE', nl: 'nl-BE' }[document.documentElement.lang] || 'en-GB');
 const calc = () => {
   const n = Number(rc.value), year = n * 365, kg = year * 12.5 / 1000;
   document.getElementById('rcN').textContent = fmt(n);
@@ -1339,16 +1339,18 @@ h3{font-weight:600;letter-spacing:-.02em}
 
 /* light components */
 .roll,.fact,.step,.flow,.plan,.person,.form,.faq details{background:#fff!important;color:var(--ink)!important;box-shadow:0 0 0 1px #EDF0F4,0 26px 46px -34px rgba(15,30,58,.35)}
-.roll p,.step p,.flow p,.plan p,.person .body p,.faq p,.chain span,.res span{color:var(--mut)!important}
+.roll p,.step p,.flow p,.plan p,.person .body p,.faq p,.chain span{color:var(--mut)!important}
 .roll p[style]{color:var(--ink)!important}
-.roll .big,.fact b,.calc .n{color:var(--navy)!important;font-weight:500!important;letter-spacing:-.04em}
+.roll .big,.fact b{color:var(--navy)!important;font-weight:500!important;letter-spacing:-.04em}
+.calc .n{font-weight:500!important;letter-spacing:-.03em}
 .roll .big{background:linear-gradient(90deg,var(--navy),var(--tealT));-webkit-background-clip:text;background-clip:text;color:transparent!important}
 .fact span{color:var(--ink)!important;font-weight:500}.fact small{color:#7d889b!important}
 .step .n{background:var(--soft)!important;color:var(--teal)!important;font-weight:500!important;width:auto;height:auto;border-radius:99px;padding:6px 12px;justify-self:start}
 .step .n::before{content:"0"}
-.chain div,.res div{background:var(--soft)!important}
+.chain div{background:var(--soft)!important}
 .chain b{color:var(--tealT)!important}
-.res b{font-weight:500!important}
+.res b{font-weight:500!important;color:#fff;letter-spacing:-.02em}
+.res div{background:rgba(255,255,255,.07)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 .phase i{color:var(--tealT)!important;font-weight:600!important}
 .quote{background:none!important;color:var(--navy)!important;padding:0 0 0 clamp(18px,3vw,34px)!important;border-left:3px solid var(--teal);border-radius:0!important;font-weight:500!important;font-size:clamp(24px,3.4vw,40px)!important;letter-spacing:-.03em;line-height:1.2}
 .quote small{color:var(--mut)!important;font-weight:400!important;letter-spacing:0}
@@ -1438,6 +1440,7 @@ h3{font-weight:600;letter-spacing:-.02em}
     attrs.forEach(([e, a, k]) => e.setAttribute(a, l === 'en' ? k : D[k][IX[l]]));
     if (!first || l !== 'en') hero();
     document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
+    document.querySelectorAll('.calc input[type=range]').forEach((r) => r.dispatchEvent(new Event('input')));
     const cur = document.querySelector('#links a[aria-current=page]');
     document.title = 'SCAVELY' + (cur ? ' · ' + cur.textContent : '');
     try { localStorage.setItem('scavely-lang', l); } catch (e) {}
