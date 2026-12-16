@@ -65,7 +65,7 @@ a{color:inherit}
     </a>
     <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="links">Menu</button>
     <nav class="links" id="links" aria-label="Main">
-      <a href="#impact" class="imp">Impact</a><a href="#how">How it works</a><a href="#features">Features</a><a href="#shoppers">Shoppers</a><a href="#stores">Stores</a><a href="#pro">Pro</a>
+      <a href="#impact" class="imp">Impact</a><a href="#how">How it works</a><a href="#features">Features</a><a href="#ai">AI</a><a href="#shoppers">Shoppers</a><a href="#stores">Stores</a><a href="#pro">Pro</a>
       <a href="#story">Our story</a><a href="#founders">Founders</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
     </nav>
   </div>
@@ -429,7 +429,7 @@ a{color:inherit}
       <div class="chat"><div class="q">How much on coffee this month?</div><div class="a" id="chatA"><span class="typing"><i></i><i></i><i></i></span></div></div>
     </div>
   </div>
-  <div style="margin-top:30px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn t" href="#features">See every feature</a><a class="btn o" href="#how">How it works</a></div>
+  <div style="margin-top:30px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn t" href="#features">See every feature</a><a class="btn o" href="#ai">What our AI does</a></div>
 </div></div>
 </section>
 
@@ -634,6 +634,79 @@ a{color:inherit}
   <div id="featGroups"></div>
   <p class="note">Available in English, French and Dutch. iPhone first, Android after the Brussels launch.</p>
   <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn t" href="#stores">Bring SCAVELY to your store</a><a class="btn o" href="#faq">Questions</a></div>
+</div></div>
+</section>
+
+<!-- ═════════════ AI ═════════════ -->
+<section class="page" id="p-ai">
+<style>
+.aih{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.aiv{display:flex;align-items:center;gap:16px;justify-content:center;background:var(--soft);border-radius:24px;padding:26px;max-width:560px;margin:0 auto}
+.aiv .rec{width:120px;flex:none}
+.aiv .rec svg{width:100%;height:auto;display:block}
+.aiv .arr{font-size:26px;color:var(--teal);font-weight:800}
+.aiv .out{background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 8px 24px rgba(15,30,58,.08);display:grid;gap:6px;font-size:13.5px;min-width:170px}
+.aiv .out div{display:flex;justify-content:space-between;gap:12px}
+.aiv .out span{color:var(--mut)}
+.aig{display:grid;gap:16px;margin-top:46px}
+.aig .k span{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--tealT);background:#E0F7F4;border-radius:99px;padding:5px 12px}
+.aig > h3{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.02em}
+.aig .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.aig .card h3{font-size:18px}
+.aiq{display:flex;flex-wrap:wrap;gap:8px}
+.aiq span{background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);border-radius:99px;padding:8px 14px;font-size:14px;font-weight:600}
+@media(max-width:560px){.aiv{gap:10px;padding:18px}.aiv .rec{width:78px}.aiv .out{min-width:0;flex:1}}
+</style>
+<div class="band"><div class="in">
+    <div class="sec-h">
+      <h2>What our AI does.</h2>
+      <p class="lead">SCAVELY uses AI for two things: reading your paper receipts and answering questions about your spending. Here is exactly what it does, and what it doesn't.</p>
+    </div>
+    <div class="aiv" aria-hidden="true">
+      <div class="rec"><svg class="qrCopy" viewBox="0 0 29 29"></svg></div>
+      <div class="arr">→</div>
+      <div class="out">
+        <div><span>Store</span><b>Supermarket</b></div>
+        <div><span>Date</span><b>16/12</b></div>
+        <div><span>Items</span><b>6</b></div>
+        <div><span>VAT</span><b>6%</b></div>
+        <div><span>Total</span><b>€23.92</b></div>
+      </div>
+    </div>
+
+  <div class="aig">
+    <div class="k"><span>Photo</span></div>
+    <h3>It reads your receipts.</h3>
+    <div class="grid">
+      <div class="card"><h3>A photo, about 3 seconds</h3><p>Store, date, total, payment method and every line, as printed on the receipt.</p></div>
+      <div class="card"><h3>Finds the VAT</h3><p>Spots the Belgian VAT rate on the receipt: 21, 12, 6 or 0%.</p></div>
+      <div class="card"><h3>You check before saving</h3><p>Nothing is saved until you confirm. Fix any line in one tap.</p></div>
+      <div class="card"><h3>No guessing</h3><p>If the photo is not a receipt, or a line can't be read, it says so instead of making it up.</p></div>
+    </div>
+  </div>
+
+  <div class="aig">
+    <div class="k"><span>Questions</span></div>
+    <h3>It answers questions about your spending.</h3>
+    <div class="aiq"><span>How much did I spend on coffee this month?</span><span>When did I buy my headphones?</span><span>Where do I spend the most?</span></div>
+    <div class="grid">
+      <div class="card"><h3>From your receipts only</h3><p>Every figure comes from the receipts you saved. If the answer isn't there, it tells you.</p></div>
+      <div class="card"><h3>In your language</h3><p>Write in English, French or Dutch, and it answers in the same language.</p></div>
+      <div class="card"><h3>Short and practical</h3><p>A few sentences or a short list, not an essay.</p></div>
+    </div>
+  </div>
+
+  <div class="aig">
+    <div class="k"><span>Your data</span></div>
+    <h3>It works only when you ask.</h3>
+    <div class="grid">
+      <div class="card"><h3>Only when you tap</h3><p>A photo or a question is sent to the AI only when you use it. Nothing runs in the background.</p></div>
+      <div class="card"><h3>Not used to train AI</h3><p>Our AI provider does not use your receipts to train its models.</p></div>
+      <div class="card"><h3>Fair limits</h3><p>Free: 30 receipt photos a month and 20 questions a day. Pro: unlimited receipt photos.</p></div>
+    </div>
+  </div>
+  <p class="note">The AI can make mistakes: always check what it read before you save. More in our privacy policy.</p>
+  <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn t" href="#" data-wl>Join the waitlist</a><a class="btn o" href="/privacy/">Privacy policy</a></div>
 </div></div>
 </section>
 
@@ -899,7 +972,7 @@ a{color:inherit}
 <footer class="foot">
   <div class="in">
     <div><b>SCAVELY™</b>Your receipts, without the paper.<br>Made in Brussels.</div>
-    <div><b>Product</b><a href="#impact">Our impact</a><a href="#how">How it works</a><a href="#features">All features</a><a href="#shoppers">For shoppers</a><a href="#stores">For stores</a><a href="#pro">Pro mode</a></div>
+    <div><b>Product</b><a href="#impact">Our impact</a><a href="#how">How it works</a><a href="#features">All features</a><a href="#ai">Our AI</a><a href="#shoppers">For shoppers</a><a href="#stores">For stores</a><a href="#pro">Pro mode</a></div>
     <div><b>Company</b><a href="#story">Our story</a><a href="#founders">Founders</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
     <div><b>Legal</b><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="#contact">Support</a><a href="/magasin/">Store space</a></div>
   </div>
@@ -1078,7 +1151,7 @@ document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('clic
 calc();
 
 // Hash routing between tabs
-const PAGES = ['home','impact','how','features','shoppers','stores','pro','story','founders','faq','privacy','contact'];
+const PAGES = ['home','impact','how','features','ai','shoppers','stores','pro','story','founders','faq','privacy','contact'];
 const links = document.getElementById('links');
 const show = () => {
   const h = location.hash.slice(1);
@@ -1507,6 +1580,7 @@ h3{font-weight:600;letter-spacing:-.02em}
   Object.assign(D, {"Snap any paper receipt. Our AI saves every item, in one free app.": ["Prenez votre ticket papier en photo. Notre IA enregistre chaque article, dans une seule app gratuite.", "Fotografeer je papieren kasticket. Onze AI bewaart elk artikel, in één gratis app."], "Pay. Snap. Done": ["Payez. Photographiez. C'est fait", "Betaal. Fotografeer. Klaar"], "Fit the whole receipt": ["Cadrez tout le ticket", "Zet het hele kasticket in beeld"], "Our AI reads every line in about 3 seconds.": ["Notre IA lit chaque ligne en 3 secondes environ.", "Onze AI leest elke regel in ongeveer 3 seconden."], "✓ Read by SCAVELY AI": ["✓ Lu par l'IA SCAVELY", "✓ Gelezen door SCAVELY AI"], "Card, Bancontact or cash. Take the paper receipt, just for a moment.": ["Carte, Bancontact ou espèces. Prenez le ticket papier, juste un instant.", "Kaart, Bancontact of cash. Neem het papieren kasticket, heel even maar."], "Snap, and it's yours.": ["Une photo, et il est à vous.", "Eén foto, en het is van jou."], "One photo and every item, the VAT and the return date are in your app. The paper can go.": ["Une photo et chaque article, la TVA et la date de retour sont dans votre app. Le papier peut partir.", "Eén foto en elk artikel, de btw en de retourdatum staan in je app. Het papier mag weg."], "Snap the receipt": ["Photographier le ticket", "Kasticket fotograferen"], "One photo of the paper receipt. Soon: a QR at the till instead.": ["Une photo du ticket papier. Bientôt : un QR en caisse à la place.", "Eén foto van het papieren kasticket. Binnenkort: een QR aan de kassa in de plaats."], "AI reads it": ["L'IA le lit", "De AI leest het"], "Store, total, VAT and every item, in about 3 seconds.": ["Magasin, total, TVA et chaque article, en 3 secondes environ.", "Winkel, totaal, btw en elk artikel, in ongeveer 3 seconden."], "Items, VAT and the return date. Paper binned.": ["Articles, TVA et date de retour. Papier jeté.", "Artikelen, btw en retourdatum. Papier weg."], "Your receipt, your phone and the store, connected. Each receipt you save brings you back with a better reason to return.": ["Votre ticket, votre téléphone et le magasin, connectés. Chaque ticket enregistré vous donne une meilleure raison de revenir.", "Je kasticket, je telefoon en de winkel, verbonden. Elk kasticket dat je bewaart, geeft je een betere reden om terug te komen."], "Snap": ["Photo", "Foto"], "AI": ["IA", "AI"]});
   Object.assign(D, {"Snap any paper receipt and our AI saves every item. Soon, just scan the QR at the till. One free app for every store.": ["Prenez n'importe quel ticket papier en photo, notre IA enregistre chaque article. Bientôt, il suffira de scanner le QR en caisse. Une seule app gratuite pour tous les magasins.", "Maak een foto van elk papieren kasticket, onze AI bewaart elk artikel. Binnenkort scan je gewoon de QR aan de kassa. Eén gratis app voor elke winkel."], "Receipt read in 3 s": ["Ticket lu en 3 s", "Kasticket gelezen in 3 s"], "Works with receipts from every store": ["Fonctionne avec les tickets de tous les magasins", "Werkt met kastickets van elke winkel"], "Take a photo of any paper receipt: our AI reads the store, the total and every item in seconds. Then you can bin the paper.": ["Prenez en photo n'importe quel ticket papier : notre IA lit le magasin, le total et chaque article en quelques secondes. Ensuite, le papier peut aller à la poubelle.", "Maak een foto van elk papieren kasticket: onze AI leest de winkel, het totaal en elk artikel in enkele seconden. Daarna mag het papier weg."], "Snap your receipt": ["Photographiez votre ticket", "Fotografeer je kasticket"], "Join the waitlist": ["Rejoindre la liste d'attente", "Op de wachtlijst"], "Next:": ["Ensuite :", "Straks:"], "scan the SCAVELY QR at the till and skip the paper entirely, coming to stores in Brussels.": ["scannez le QR SCAVELY en caisse et oubliez complètement le papier, bientôt dans les magasins de Bruxelles.", "scan de SCAVELY-QR aan de kassa en sla het papier helemaal over, binnenkort in winkels in Brussel."], "Are you a store?": ["Vous êtes un commerce ?", "Ben je een winkel?"], "At your bakery · today, 18:42": ["À votre boulangerie · aujourd'hui, 18:42", "Bij je bakker · vandaag, 18:42"], "You get a paper receipt, as usual": ["Vous recevez un ticket papier, comme d'habitude", "Je krijgt een papieren kasticket, zoals altijd"], "Itemised by our AI, searchable, paper binned": ["Détaillé par notre IA, consultable, papier jeté", "Gedetailleerd door onze AI, doorzoekbaar, papier weg"], "+1 receipt read": ["+1 ticket lu", "+1 kasticket gelezen"], "From paper to phone.": ["Du papier au téléphone.", "Van papier naar telefoon."], "No typing. Our AI reads every line for you.": ["Rien à taper. Notre IA lit chaque ligne pour vous.", "Niets te typen. Onze AI leest elke regel voor je."], "Be first to bin your paper receipts": ["Soyez les premiers à jeter vos tickets papier", "Wees de eerste die zijn papieren kastickets weggooit"], "SCAVELY is coming to the App Store. Leave your email and we'll tell you the day it's out.": ["SCAVELY arrive sur l'App Store. Laissez votre e-mail et on vous prévient le jour de la sortie.", "SCAVELY komt naar de App Store. Laat je e-mail achter en we laten je weten wanneer hij uit is."], "One email at launch. No spam, unsubscribe anytime.": ["Un seul e-mail au lancement. Pas de spam, désinscription à tout moment.", "Eén e-mail bij de lancering. Geen spam, altijd uitschrijven."], "Email": ["E-mail", "E-mail"]});
   Object.assign(D, {"Terms of use": ["Conditions d'utilisation", "Gebruiksvoorwaarden"]});
+  Object.assign(D, {"What our AI does": ["Ce que fait notre IA", "Wat onze AI doet"], "SCAVELY uses AI for two things: reading your paper receipts and answering questions about your spending. Here is exactly what it does, and what it doesn't.": ["SCAVELY utilise l'IA pour deux choses : lire vos tickets papier et répondre à vos questions sur vos dépenses. Voici exactement ce qu'elle fait, et ce qu'elle ne fait pas.", "SCAVELY gebruikt AI voor twee dingen: je papieren kastickets lezen en vragen over je uitgaven beantwoorden. Dit is precies wat ze doet, en wat niet."], "Store": ["Magasin", "Winkel"], "Date": ["Date", "Datum"], "Items": ["Articles", "Artikelen"], "VAT": ["TVA", "Btw"], "Photo": ["Photo", "Foto"], "It reads your receipts.": ["Elle lit vos tickets.", "Ze leest je kastickets."], "A photo, about 3 seconds": ["Une photo, environ 3 secondes", "Eén foto, ongeveer 3 seconden"], "Store, date, total, payment method and every line, as printed on the receipt.": ["Magasin, date, total, moyen de paiement et chaque ligne, tels qu'imprimés sur le ticket.", "Winkel, datum, totaal, betaalmiddel en elke regel, zoals afgedrukt op het kasticket."], "Finds the VAT": ["Trouve la TVA", "Vindt de btw"], "Spots the Belgian VAT rate on the receipt: 21, 12, 6 or 0%.": ["Repère le taux de TVA belge sur le ticket : 21, 12, 6 ou 0 %.", "Herkent het Belgische btw-tarief op het kasticket: 21, 12, 6 of 0%."], "You check before saving": ["Vous vérifiez avant d'enregistrer", "Jij controleert voor je bewaart"], "Nothing is saved until you confirm. Fix any line in one tap.": ["Rien n'est enregistré sans votre confirmation. Corrigez une ligne en un geste.", "Niets wordt bewaard zonder jouw bevestiging. Pas elke regel aan met één tik."], "No guessing": ["Pas d'invention", "Geen gokwerk"], "If the photo is not a receipt, or a line can't be read, it says so instead of making it up.": ["Si la photo n'est pas un ticket, ou qu'une ligne est illisible, elle le dit au lieu d'inventer.", "Is de foto geen kasticket, of is een regel onleesbaar, dan zegt ze dat in plaats van iets te verzinnen."], "Questions": ["Questions", "Vragen"], "It answers questions about your spending.": ["Elle répond à vos questions sur vos dépenses.", "Ze beantwoordt vragen over je uitgaven."], "How much did I spend on coffee this month?": ["Combien ai-je dépensé en café ce mois-ci ?", "Hoeveel heb ik deze maand aan koffie uitgegeven?"], "When did I buy my headphones?": ["Quand ai-je acheté mon casque ?", "Wanneer heb ik mijn koptelefoon gekocht?"], "Where do I spend the most?": ["Où est-ce que je dépense le plus ?", "Waar geef ik het meest uit?"], "From your receipts only": ["Uniquement à partir de vos tickets", "Alleen op basis van je kastickets"], "Every figure comes from the receipts you saved. If the answer isn't there, it tells you.": ["Chaque chiffre vient des tickets que vous avez enregistrés. Si la réponse n'y est pas, elle vous le dit.", "Elk cijfer komt uit de kastickets die je bewaard hebt. Staat het antwoord er niet in, dan zegt ze dat."], "In your language": ["Dans votre langue", "In jouw taal"], "Write in English, French or Dutch, and it answers in the same language.": ["Écrivez en français, en néerlandais ou en anglais : elle répond dans la même langue.", "Schrijf in het Nederlands, Frans of Engels: ze antwoordt in dezelfde taal."], "Short and practical": ["Court et pratique", "Kort en praktisch"], "A few sentences or a short list, not an essay.": ["Quelques phrases ou une courte liste, pas une dissertation.", "Een paar zinnen of een korte lijst, geen opstel."], "Your data": ["Vos données", "Je gegevens"], "It works only when you ask.": ["Elle ne travaille que quand vous le demandez.", "Ze werkt alleen als jij het vraagt."], "Only when you tap": ["Seulement quand vous touchez", "Alleen als jij tikt"], "A photo or a question is sent to the AI only when you use it. Nothing runs in the background.": ["Une photo ou une question n'est envoyée à l'IA que lorsque vous l'utilisez. Rien ne tourne en arrière-plan.", "Een foto of vraag gaat pas naar de AI als je ze gebruikt. Niets draait op de achtergrond."], "Not used to train AI": ["Pas utilisées pour entraîner l'IA", "Niet gebruikt om AI te trainen"], "Our AI provider does not use your receipts to train its models.": ["Notre fournisseur d'IA n'utilise pas vos tickets pour entraîner ses modèles.", "Onze AI-leverancier gebruikt je kastickets niet om zijn modellen te trainen."], "Fair limits": ["Des limites claires", "Duidelijke limieten"], "Free: 30 receipt photos a month and 20 questions a day. Pro: unlimited receipt photos.": ["Gratuit : 30 photos de tickets par mois et 20 questions par jour. Pro : photos de tickets illimitées.", "Gratis: 30 kasticketfoto's per maand en 20 vragen per dag. Pro: onbeperkt kasticketfoto's."], "The AI can make mistakes: always check what it read before you save. More in our privacy policy.": ["L'IA peut se tromper : vérifiez toujours ce qu'elle a lu avant d'enregistrer. Plus d'infos dans notre politique de confidentialité.", "De AI kan zich vergissen: controleer altijd wat ze gelezen heeft voor je bewaart. Meer in ons privacybeleid."], "Privacy policy": ["Politique de confidentialité", "Privacybeleid"], "Our AI": ["Notre IA", "Onze AI"]});
   Object.assign(D, {"What would your store save?": ["Combien votre magasin économiserait-il ?", "Hoeveel zou jouw winkel besparen?"], "Set your till's numbers. We count only the customers who actually choose the digital receipt.": ["Entrez les chiffres de votre caisse. Nous ne comptons que les clients qui choisissent vraiment le ticket numérique.", "Vul de cijfers van je kassa in. We tellen alleen de klanten die echt voor het digitale kasticket kiezen."], "Receipts per day": ["Tickets par jour", "Kastickets per dag"], "Customers who go paperless": ["Clients qui passent au numérique", "Klanten die papierloos gaan"], "Days open per year": ["Jours d'ouverture par an", "Openingsdagen per jaar"], "Average receipt length": ["Longueur moyenne du ticket", "Gemiddelde lengte van het kasticket"], "Short · café": ["Court · café", "Kort · café"], "Standard": ["Standard", "Standaard"], "Long · supermarket": ["Long · supermarché", "Lang · supermarkt"], "receipts not printed a year": ["tickets non imprimés par an", "kastickets per jaar niet afgedrukt"], "of thermal paper": ["de papier thermique", "thermisch papier"], "paper rolls not bought": ["rouleaux de papier en moins", "papierrollen minder gekocht"], "saved on rolls a year": ["économisés en rouleaux par an", "bespaard op rollen per jaar"], "CO₂e avoided": ["de CO₂e évités", "CO₂e vermeden"], "of water saved": ["d'eau économisée", "water bespaard"], "How we count: a standard receipt is 80 mm wide and about 20 cm long, printed on 48 g/m² thermal paper, so about 0.8 g. A 76 m roll weighs about 280 g and costs about €1.80. Each paper receipt also means about 2 g CO₂e and 5 cl of water (scaled to its length). Paper for one receipt is roughly 0.02 trees per 1,000 receipts, so trees only add up for big stores. Real figures depend on your paper and suppliers.": ["Notre calcul : un ticket standard fait 80 mm de large et environ 20 cm de long, sur du papier thermique de 48 g/m², soit environ 0,8 g. Un rouleau de 76 m pèse environ 280 g et coûte environ 1,80 €. Chaque ticket papier représente aussi environ 2 g de CO₂e et 5 cl d'eau (selon sa longueur). En arbres, 1 000 tickets représentent environ 0,02 arbre : ça ne compte vraiment que pour les grands magasins. Les chiffres réels dépendent de votre papier et de vos fournisseurs.", "Zo rekenen we: een standaard kasticket is 80 mm breed en ongeveer 20 cm lang, op thermisch papier van 48 g/m², dus ongeveer 0,8 g. Een rol van 76 m weegt ongeveer 280 g en kost ongeveer € 1,80. Elk papieren kasticket betekent ook ongeveer 2 g CO₂e en 5 cl water (afhankelijk van de lengte). In bomen is 1.000 kastickets ongeveer 0,02 boom: dat telt pas echt mee voor grote winkels. Echte cijfers hangen af van je papier en leveranciers."], "A store printing 2,000 receipts a day goes through about 160 paper rolls a month, roughly €280 (our estimate, thermal rolls at about €1.80). Every scan is one receipt less.": ["Un magasin qui imprime 2 000 tickets par jour utilise environ 160 rouleaux par mois, soit environ 280 € (notre estimation, rouleaux thermiques à environ 1,80 €). Chaque scan, c'est un ticket de moins.", "Een winkel die 2.000 kastickets per dag afdrukt, verbruikt ongeveer 160 papierrollen per maand, zo'n € 280 (onze schatting, thermische rollen aan ongeveer € 1,80). Elke scan is een kasticket minder."]});
   const REV = { fr: new Map(), nl: new Map() };
   for (const [k, v] of Object.entries(D)) { REV.fr.set(v[0], k); REV.nl.set(v[1], k); }
