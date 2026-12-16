@@ -128,7 +128,7 @@ a{color:inherit}
 .token::before{content:"";position:absolute;inset:11%;border-radius:24%;background:linear-gradient(160deg,#e9edf2,#cfd7e1);box-shadow:inset 0 3px 6px rgba(30,45,70,.25),inset 0 -2px 1px rgba(255,255,255,.9)}
 .token svg{position:absolute;inset:21%;width:58%;height:58%;filter:drop-shadow(0 1px 0 rgba(255,255,255,.9)) drop-shadow(0 -1px 0 rgba(15,30,58,.25))}
 .token svg>rect:first-child{fill:transparent}
-.token svg .rp{fill:#FBFCFD;filter:drop-shadow(0 .4px .5px rgba(15,30,58,.35))}.token svg .rl{fill:#A3AFBF}.token svg .rk{fill:#33445f}
+.token svg .rp,.cam svg .rp,.qrCopy .rp{fill:#FBFCFD;filter:drop-shadow(0 .4px .5px rgba(15,30,58,.35))}.token svg .rl,.cam svg .rl,.qrCopy .rl{fill:#A3AFBF}.token svg .rk,.cam svg .rk,.qrCopy .rk{fill:#33445f}
 .token svg rect[fill="#fff"]{fill:#dbe2ea}
 .token svg g,.token svg rect[fill="#0F1E3A"]{fill:#33445f}
 .token::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.75) 48%,transparent 60%);background-size:260% 100%;animation:shine 5.5s ease-in-out infinite;mix-blend-mode:soft-light;pointer-events:none}
@@ -257,7 +257,7 @@ a{color:inherit}
 .sv h4{margin:0;font-size:17px;letter-spacing:-.01em}
 .cam{background:#0d1626;border-radius:22px;height:330px;position:relative;display:grid;place-items:center;overflow:hidden}
 .cam .ttl{position:absolute;top:14px;left:0;right:0;text-align:center;color:#c9d4e6;font-size:12.5px;font-weight:600}
-.cam .fr{position:relative;width:170px;height:170px;background:#fff;border-radius:14px;padding:12px}
+.cam .fr{position:relative;width:170px;height:170px;background:#E9EEF3;border-radius:14px;padding:10px}
 .cam .fr svg{width:100%;height:100%}
 .cam .cn{position:absolute;inset:-14px;border:3px solid var(--tealL);border-radius:22px;clip-path:polygon(0 0,28% 0,28% 6%,6% 6%,6% 28%,0 28%,0 72%,6% 72%,6% 94%,28% 94%,28% 100%,72% 100%,72% 94%,94% 94%,94% 72%,100% 72%,100% 28%,94% 28%,94% 6%,72% 6%,72% 0,100% 0,100% 100%,0 100%)}
 .cam .line{position:absolute;left:8px;right:8px;height:3px;background:var(--tealL);box-shadow:0 0 18px 4px rgba(45,212,191,.7);border-radius:3px;animation:scanl 2.2s ease-in-out infinite}
@@ -1356,7 +1356,7 @@ h3{font-weight:600;letter-spacing:-.02em}
   }
   // Token copies of the QR
   const src = document.getElementById('qrHero');
-  document.querySelectorAll('.qrCopy').forEach((s) => { s.innerHTML = src ? src.innerHTML : ''; });
+  document.querySelectorAll('.qrCopy').forEach((s) => { s.innerHTML = src ? src.innerHTML : ''; if (src) s.setAttribute('viewBox', src.getAttribute('viewBox')); });
 
   // Sky folds into a card as you scroll
   const wrap = document.getElementById('skyw'), nav = document.querySelector('.nav');
