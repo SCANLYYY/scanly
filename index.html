@@ -65,8 +65,7 @@ a{color:inherit}
     </a>
     <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="links">Menu</button>
     <nav class="links" id="links" aria-label="Main">
-      <a href="#impact" class="imp">Impact</a><a href="#how">How it works</a><a href="#features">Features</a><a href="#ai">AI</a><a href="#shoppers">Shoppers</a><a href="#stores">Stores</a><a href="#pro">Pro</a>
-      <a href="#story">Our story</a><a href="#founders">Founders</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+      <a href="#how">How it works</a><a href="#features">Features</a><a href="#ai">AI</a><a href="#stores">Stores</a><a href="#pro">Pro</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
@@ -82,6 +81,8 @@ a{color:inherit}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
 .hero .top{display:grid;gap:22px;padding-bottom:clamp(36px,5vw,72px)}
 .soon{font-size:14px;color:var(--mut)}
+.phero .pk .pksoon{color:#0b8a7a;font-weight:800}
+.soonbar{background:#E0F7F4;border-radius:16px;padding:14px 18px;margin:0 0 26px;font-size:15px;color:var(--ink)}.soonbar b{color:var(--tealT)}
 .scene{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:clamp(8px,1.6vw,22px);padding-top:10px}
 .till{background:linear-gradient(#EEF2F7,#E3E9F1);border:1px solid var(--line);border-radius:26px 26px 0 0;padding:18px 18px 0;justify-self:end;width:min(100%,250px)}
 .till .scr{background:#fff;box-shadow:0 1px 0 var(--line);border-radius:16px;padding:18px;display:grid;justify-items:center;gap:10px;color:var(--navy)}
@@ -513,7 +514,7 @@ a{color:inherit}
 </div></div>
 
 <div class="band" style="padding-top:0"><div class="in">
-  <div class="sec-h"><h2>What would your store save?</h2><p class="lead">Set your till's numbers. We count only the customers who actually choose the digital receipt.</p></div>
+  <div class="sec-h"><span class="kick">Coming soon</span><h2>What would your store save?</h2><p class="lead">Set your till's numbers. We count only the customers who actually choose the digital receipt.</p></div>
   <div class="calc calc2">
     <div class="cin">
       <label for="rc"><span class="lt">Receipts per day</span><span class="n" id="rcN">400</span><input type="range" id="rc" min="50" max="3000" step="50" value="400"></label>
@@ -711,13 +712,7 @@ a{color:inherit}
 </section>
 
 <!-- ═════════════ SHOPPERS ═════════════ -->
-<section class="page" id="p-shoppers">
-<div class="band"><div class="in">
-  <div class="sec-h"><h2>Everything a receipt should have been.</h2><p class="lead">SCAVELY is free for shoppers. Here is what the app does today.</p></div>
-  <div class="grid" id="shopFeat"></div>
-  <p class="note">Available in English, French and Dutch.</p>
-</div></div>
-</section>
+
 
 <!-- ═════════════ STORES ═════════════ -->
 <section class="page" id="p-stores">
@@ -735,7 +730,8 @@ a{color:inherit}
 .phase i{font-style:normal;font-weight:800;color:var(--tealL);min-width:64px}
 </style>
 <div class="band"><div class="in">
-  <div class="sec-h"><h2>Stop printing. Start knowing your customers.</h2><p class="lead">SCAVELY is paid for by stores, not shoppers. In return you save on paper, show real ESG progress, and reach customers who just bought from you.</p></div>
+  <div class="sec-h"><span class="kick">Coming soon</span><h2>Stop printing. Start knowing your customers.</h2><p class="lead">SCAVELY is paid for by stores, not shoppers. In return you save on paper, show real ESG progress, and reach customers who just bought from you.</p></div>
+  <p class="soonbar"><b>Coming soon.</b> The SCAVELY QR at the till arrives with our first pilot stores in Brussels in 2027. Today, shoppers already use SCAVELY by photographing their paper receipts.</p>
   <div class="split">
     <ul class="list">
       <li><div><b>Lower printing costs</b><span>A store printing 2,000 receipts a day goes through about 160 paper rolls a month, roughly €280 (our estimate, thermal rolls at about €1.80). With the SCAVELY QR, every scan is one receipt less.</span></div></li>
@@ -835,32 +831,7 @@ a{color:inherit}
 </section>
 
 <!-- ═════════════ STORY ═════════════ -->
-<section class="page" id="p-story">
-<style>
-.tl{list-style:none;margin:0;padding:0;display:grid;gap:0;position:relative}
-.tl li{display:grid;grid-template-columns:150px 28px minmax(0,1fr);gap:16px;padding-bottom:30px;position:relative}
-.tl li::after{content:"";position:absolute;left:177px;top:22px;bottom:0;width:2px;background:var(--line)}
-.tl li:last-child::after{display:none}
-.tl time{font-weight:800;color:var(--tealT);white-space:nowrap;padding-top:1px}
-.tl .dot{width:16px;height:16px;border-radius:50%;background:var(--teal);margin:5px 0 0 6px;box-shadow:0 0 0 5px color-mix(in srgb,var(--teal) 20%,transparent)}
-.tl .dot.next{background:var(--bg);box-shadow:inset 0 0 0 2.5px var(--teal)}
-.tl div{display:grid;gap:6px}.tl p{color:var(--mut)}
-@media(max-width:600px){.tl li{grid-template-columns:24px minmax(0,1fr)}.tl time{grid-column:2}.tl .dot{grid-row:1;margin-left:0}.tl div{grid-column:2}.tl li::after{left:7px}}
-.quote{background:var(--navy);color:#fff;border-radius:24px;padding:clamp(24px,4vw,44px);font-size:clamp(20px,2.6vw,28px);font-weight:700;letter-spacing:-.01em;line-height:1.3}
-.quote small{display:block;margin-top:14px;font-size:15px;color:#c9d4e6;font-weight:500}
-</style>
-<div class="band"><div class="in" style="display:grid;gap:44px">
-  <div class="sec-h" style="margin:0"><h2>It started with a receipt nobody wanted.</h2><p class="lead">A Saturday checkout in Brussels. The receipt prints, gets a two-second glance, and lands in the bin by the door. A week later, the item needs to go back, and the proof of purchase is gone. Jules and Arthur had both lived that moment too many times, and started asking why, in a city where everyone pays by phone, the receipt was still made of paper.</p></div>
-  <div class="quote">"What if the QR code was at the till, linked to the cashier's screen, and changed for every customer?"<small>The question we wrote down on day one. It is still exactly how SCAVELY works today.</small></div>
-  <ol class="tl">
-    <li><time>Early 2026</time><span class="dot"></span><div><h3>The idea</h3><p>Store apps only show their own receipts, emails get lost, bank statements show no items. We wanted the opposite: one QR code at the till, renewed for every customer, and one app that keeps receipts from every store.</p></div></li>
-    <li><time>Feb 2026</time><span class="dot"></span><div><h3>Listening first</h3><p>Before writing a line of code, we talked with shoppers and sat down with a supermarket manager. Most people threw their receipts away right after paying, and many had lost one they actually needed. The store side was just as clear: paper costs money every single day.</p></div></li>
-    <li><time>Spring 2026</time><span class="dot"></span><div><h3>The model</h3><p>Free for shoppers, paid by stores. Start in Brussels with independent franchise stores, who decide quickly, then grow to restaurants and retail chains. Every new store makes the app more useful for everyone already using it.</p></div></li>
-    <li><time>Dec 2026</time><span class="dot"></span><div><h3>The app is real</h3><p>SCAVELY now runs on iPhone: receipts read by AI from a photo, receipt history, budgets, anti-waste deals by commune, price comparison and a Pro mode for the self-employed. The SCAVELY QR for stores comes next. Built in Brussels, in English, French and Dutch.</p></div></li>
-    <li><time>Next</time><span class="dot next"></span><div><h3>First stores, App Store launch</h3><p>Our first pilot stores in Brussels, the public release on the App Store, then the rest of Belgium.</p></div></li>
-  </ol>
-</div></div>
-</section>
+
 
 <!-- ═════════════ FOUNDERS ═════════════ -->
 <section class="page" id="p-founders">
@@ -913,21 +884,7 @@ a{color:inherit}
 </section>
 
 <!-- ═════════════ PRIVACY ═════════════ -->
-<section class="page" id="p-privacy">
-<style>.legal{max-width:760px;display:grid;gap:22px}.legal h3{margin-top:8px}.legal p,.legal li{color:var(--mut)}.legal ul{margin:0;padding-left:20px;display:grid;gap:6px}</style>
-<div class="band"><div class="in legal">
-  <h2>Privacy policy</h2>
-  <p>Last updated: 8 December 2026. This policy covers the SCAVELY app and this website.</p>
-  <h3>What we collect</h3>
-  <ul><li>Your email address and password (stored encrypted) to run your account.</li><li>The receipts you choose to save: store, date, items, prices, VAT, payment method and return deadline.</li><li>Settings you choose: language, commune, monthly budget, and Pro mode details (company name and VAT number) if you turn it on.</li></ul>
-  <h3>What we do with it</h3>
-  <ul><li>Show your receipts, budgets and insights to you, and nobody else.</li><li>Build anonymous price comparisons: item prices from saved receipts are stored without any link to your account.</li><li>We do not sell your data, and stores never see who you are.</li></ul>
-  <h3>Camera</h3>
-  <p>The camera is used to photograph your receipts and to read SCAVELY QR codes. A receipt photo is sent to our AI only to read it, and is kept with that receipt in your private account.</p>
-  <h3>Your rights</h3>
-  <p>Under the GDPR you can access, correct or delete your data. Delete your account from Account → Delete account in the app: your receipts are erased permanently. For any request, write to us at the address on the Contact page.</p>
-</div></div>
-</section>
+
 
 <!-- ═════════════ CONTACT ═════════════ -->
 <section class="page" id="p-contact">
@@ -972,8 +929,8 @@ a{color:inherit}
 <footer class="foot">
   <div class="in">
     <div><b>SCAVELY™</b>Your receipts, without the paper.<br>Made in Brussels.</div>
-    <div><b>Product</b><a href="#impact">Our impact</a><a href="#how">How it works</a><a href="#features">All features</a><a href="#ai">Our AI</a><a href="#shoppers">For shoppers</a><a href="#stores">For stores</a><a href="#pro">Pro mode</a></div>
-    <div><b>Company</b><a href="#story">Our story</a><a href="#founders">Founders</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+    <div><b>Product</b><a href="#how">How it works</a><a href="#features">All features</a><a href="#ai">Our AI</a><a href="#impact">Our impact</a><a href="#stores">For stores</a><a href="#pro">Pro mode</a></div>
+    <div><b>Company</b><a href="#founders">Founders</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
     <div><b>Legal</b><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="#contact">Support</a><a href="/magasin/">Store space</a></div>
   </div>
   <p class="in" style="margin-top:28px;font-size:13px">© 2026 SCAVELY. SCAVELY™ is a trademark of its founders (Benelux application filed).</p>
@@ -1082,7 +1039,7 @@ document.querySelectorAll('.fjump a').forEach((a) => a.addEventListener('click',
   if (location.hash !== '#features') location.hash = 'features';
   setTimeout(() => document.getElementById(a.dataset.go)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
 }));
-document.getElementById('shopFeat').innerHTML = SHOP.map(card).join('');
+{ const sf = document.getElementById('shopFeat'); if (sf) sf.innerHTML = SHOP.map(card).join(''); }
 document.getElementById('faqList').innerHTML = FAQ.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 
 // Hero token: a little paper receipt under the scan line (decorative)
@@ -1151,10 +1108,13 @@ document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('clic
 calc();
 
 // Hash routing between tabs
-const PAGES = ['home','impact','how','features','ai','shoppers','stores','pro','story','founders','faq','privacy','contact'];
+const PAGES = ['home','impact','how','features','ai','stores','pro','founders','faq','contact'];
+const ALIAS = { shoppers: 'features', story: 'founders' };
 const links = document.getElementById('links');
 const show = () => {
-  const h = location.hash.slice(1);
+  let h = location.hash.slice(1);
+  if (h === 'privacy') { location.replace('/privacy/'); return; }
+  if (ALIAS[h]) { history.replaceState(null, '', '#' + ALIAS[h]); h = ALIAS[h]; }
   const id = PAGES.includes(h) ? h : 'home';
   document.querySelectorAll('.page').forEach((p) => p.classList.toggle('on', p.id === 'p-' + id));
   links.querySelectorAll('a').forEach((a) => {
@@ -1163,7 +1123,7 @@ const show = () => {
   links.classList.remove('open');
   document.getElementById('menuBtn').setAttribute('aria-expanded', 'false');
   window.scrollTo(0, 0);
-  document.title = 'SCAVELY' + (id === 'home' ? '' : ' · ' + (links.querySelector(`a[href="#${id}"]`)?.textContent || 'Privacy'));
+  document.title = 'SCAVELY' + (id === 'home' ? '' : ' · ' + (links.querySelector(`a[href="#${id}"]`)?.textContent || ({ impact: 'Impact', founders: 'Founders' })[id] || ''));
 };
 window.addEventListener('hashchange', show);
 show();
@@ -1553,6 +1513,7 @@ h3{font-weight:600;letter-spacing:-.02em}
     head.innerHTML = forest() + '<div class="in"></div>';
     const box = head.querySelector('.in');
     const k = label(pg.id.slice(2)); if (k) box.insertAdjacentHTML('beforeend', `<span class="pk">${k}</span>`);
+    const kk = h2.previousElementSibling; if (kk && kk.classList.contains('kick')) { const pk = box.querySelector('.pk'); kk.className = 'pksoon'; if (pk) { pk.append(' · '); pk.appendChild(kk); } else { kk.className = 'pk'; box.appendChild(kk); } }
     let lead = h2.nextElementSibling; box.appendChild(h2);
     if (lead && lead.classList.contains('lead')) {
       const after = lead.nextElementSibling; box.appendChild(lead);
@@ -1582,6 +1543,7 @@ h3{font-weight:600;letter-spacing:-.02em}
   Object.assign(D, {"Terms of use": ["Conditions d'utilisation", "Gebruiksvoorwaarden"]});
   Object.assign(D, {"What our AI does": ["Ce que fait notre IA", "Wat onze AI doet"], "SCAVELY uses AI for two things: reading your paper receipts and answering questions about your spending. Here is exactly what it does, and what it doesn't.": ["SCAVELY utilise l'IA pour deux choses : lire vos tickets papier et répondre à vos questions sur vos dépenses. Voici exactement ce qu'elle fait, et ce qu'elle ne fait pas.", "SCAVELY gebruikt AI voor twee dingen: je papieren kastickets lezen en vragen over je uitgaven beantwoorden. Dit is precies wat ze doet, en wat niet."], "Store": ["Magasin", "Winkel"], "Date": ["Date", "Datum"], "Items": ["Articles", "Artikelen"], "VAT": ["TVA", "Btw"], "Photo": ["Photo", "Foto"], "It reads your receipts.": ["Elle lit vos tickets.", "Ze leest je kastickets."], "A photo, about 3 seconds": ["Une photo, environ 3 secondes", "Eén foto, ongeveer 3 seconden"], "Store, date, total, payment method and every line, as printed on the receipt.": ["Magasin, date, total, moyen de paiement et chaque ligne, tels qu'imprimés sur le ticket.", "Winkel, datum, totaal, betaalmiddel en elke regel, zoals afgedrukt op het kasticket."], "Finds the VAT": ["Trouve la TVA", "Vindt de btw"], "Spots the Belgian VAT rate on the receipt: 21, 12, 6 or 0%.": ["Repère le taux de TVA belge sur le ticket : 21, 12, 6 ou 0 %.", "Herkent het Belgische btw-tarief op het kasticket: 21, 12, 6 of 0%."], "You check before saving": ["Vous vérifiez avant d'enregistrer", "Jij controleert voor je bewaart"], "Nothing is saved until you confirm. Fix any line in one tap.": ["Rien n'est enregistré sans votre confirmation. Corrigez une ligne en un geste.", "Niets wordt bewaard zonder jouw bevestiging. Pas elke regel aan met één tik."], "No guessing": ["Pas d'invention", "Geen gokwerk"], "If the photo is not a receipt, or a line can't be read, it says so instead of making it up.": ["Si la photo n'est pas un ticket, ou qu'une ligne est illisible, elle le dit au lieu d'inventer.", "Is de foto geen kasticket, of is een regel onleesbaar, dan zegt ze dat in plaats van iets te verzinnen."], "Questions": ["Questions", "Vragen"], "It answers questions about your spending.": ["Elle répond à vos questions sur vos dépenses.", "Ze beantwoordt vragen over je uitgaven."], "How much did I spend on coffee this month?": ["Combien ai-je dépensé en café ce mois-ci ?", "Hoeveel heb ik deze maand aan koffie uitgegeven?"], "When did I buy my headphones?": ["Quand ai-je acheté mon casque ?", "Wanneer heb ik mijn koptelefoon gekocht?"], "Where do I spend the most?": ["Où est-ce que je dépense le plus ?", "Waar geef ik het meest uit?"], "From your receipts only": ["Uniquement à partir de vos tickets", "Alleen op basis van je kastickets"], "Every figure comes from the receipts you saved. If the answer isn't there, it tells you.": ["Chaque chiffre vient des tickets que vous avez enregistrés. Si la réponse n'y est pas, elle vous le dit.", "Elk cijfer komt uit de kastickets die je bewaard hebt. Staat het antwoord er niet in, dan zegt ze dat."], "In your language": ["Dans votre langue", "In jouw taal"], "Write in English, French or Dutch, and it answers in the same language.": ["Écrivez en français, en néerlandais ou en anglais : elle répond dans la même langue.", "Schrijf in het Nederlands, Frans of Engels: ze antwoordt in dezelfde taal."], "Short and practical": ["Court et pratique", "Kort en praktisch"], "A few sentences or a short list, not an essay.": ["Quelques phrases ou une courte liste, pas une dissertation.", "Een paar zinnen of een korte lijst, geen opstel."], "Your data": ["Vos données", "Je gegevens"], "It works only when you ask.": ["Elle ne travaille que quand vous le demandez.", "Ze werkt alleen als jij het vraagt."], "Only when you tap": ["Seulement quand vous touchez", "Alleen als jij tikt"], "A photo or a question is sent to the AI only when you use it. Nothing runs in the background.": ["Une photo ou une question n'est envoyée à l'IA que lorsque vous l'utilisez. Rien ne tourne en arrière-plan.", "Een foto of vraag gaat pas naar de AI als je ze gebruikt. Niets draait op de achtergrond."], "Not used to train AI": ["Pas utilisées pour entraîner l'IA", "Niet gebruikt om AI te trainen"], "Our AI provider does not use your receipts to train its models.": ["Notre fournisseur d'IA n'utilise pas vos tickets pour entraîner ses modèles.", "Onze AI-leverancier gebruikt je kastickets niet om zijn modellen te trainen."], "Fair limits": ["Des limites claires", "Duidelijke limieten"], "Free: 30 receipt photos a month and 20 questions a day. Pro: unlimited receipt photos.": ["Gratuit : 30 photos de tickets par mois et 20 questions par jour. Pro : photos de tickets illimitées.", "Gratis: 30 kasticketfoto's per maand en 20 vragen per dag. Pro: onbeperkt kasticketfoto's."], "The AI can make mistakes: always check what it read before you save. More in our privacy policy.": ["L'IA peut se tromper : vérifiez toujours ce qu'elle a lu avant d'enregistrer. Plus d'infos dans notre politique de confidentialité.", "De AI kan zich vergissen: controleer altijd wat ze gelezen heeft voor je bewaart. Meer in ons privacybeleid."], "Privacy policy": ["Politique de confidentialité", "Privacybeleid"], "Our AI": ["Notre IA", "Onze AI"]});
   Object.assign(D, {"A store printing 2,000 receipts a day goes through about 160 paper rolls a month, roughly €280 (our estimate, thermal rolls at about €1.80). With the SCAVELY QR, every scan is one receipt less.": ["Un magasin qui imprime 2 000 tickets par jour utilise environ 160 rouleaux de papier par mois, soit à peu près 280 € (notre estimation, rouleaux thermiques à environ 1,80 €). Avec le QR SCAVELY, chaque scan, c'est un ticket de moins.", "Een winkel die 2.000 kastickets per dag afdrukt, verbruikt ongeveer 160 papierrollen per maand, zo'n € 280 (onze schatting, thermische rollen aan ongeveer € 1,80). Met de SCAVELY-QR is elke scan een kasticket minder."]});
+  Object.assign(D, {"Coming soon.": ["Bientôt.", "Binnenkort."], "The SCAVELY QR at the till arrives with our first pilot stores in Brussels in 2027. Today, shoppers already use SCAVELY by photographing their paper receipts.": ["Le QR SCAVELY en caisse arrive avec nos premiers magasins pilotes à Bruxelles en 2027. Aujourd'hui, les clients utilisent déjà SCAVELY en photographiant leurs tickets papier.", "De SCAVELY-QR aan de kassa komt er met onze eerste pilotwinkels in Brussel in 2027. Vandaag gebruiken klanten SCAVELY al door hun papieren kastickets te fotograferen."]});
   Object.assign(D, {"What would your store save?": ["Combien votre magasin économiserait-il ?", "Hoeveel zou jouw winkel besparen?"], "Set your till's numbers. We count only the customers who actually choose the digital receipt.": ["Entrez les chiffres de votre caisse. Nous ne comptons que les clients qui choisissent vraiment le ticket numérique.", "Vul de cijfers van je kassa in. We tellen alleen de klanten die echt voor het digitale kasticket kiezen."], "Receipts per day": ["Tickets par jour", "Kastickets per dag"], "Customers who go paperless": ["Clients qui passent au numérique", "Klanten die papierloos gaan"], "Days open per year": ["Jours d'ouverture par an", "Openingsdagen per jaar"], "Average receipt length": ["Longueur moyenne du ticket", "Gemiddelde lengte van het kasticket"], "Short · café": ["Court · café", "Kort · café"], "Standard": ["Standard", "Standaard"], "Long · supermarket": ["Long · supermarché", "Lang · supermarkt"], "receipts not printed a year": ["tickets non imprimés par an", "kastickets per jaar niet afgedrukt"], "of thermal paper": ["de papier thermique", "thermisch papier"], "paper rolls not bought": ["rouleaux de papier en moins", "papierrollen minder gekocht"], "saved on rolls a year": ["économisés en rouleaux par an", "bespaard op rollen per jaar"], "CO₂e avoided": ["de CO₂e évités", "CO₂e vermeden"], "of water saved": ["d'eau économisée", "water bespaard"], "How we count: a standard receipt is 80 mm wide and about 20 cm long, printed on 48 g/m² thermal paper, so about 0.8 g. A 76 m roll weighs about 280 g and costs about €1.80. Each paper receipt also means about 2 g CO₂e and 5 cl of water (scaled to its length). Paper for one receipt is roughly 0.02 trees per 1,000 receipts, so trees only add up for big stores. Real figures depend on your paper and suppliers.": ["Notre calcul : un ticket standard fait 80 mm de large et environ 20 cm de long, sur du papier thermique de 48 g/m², soit environ 0,8 g. Un rouleau de 76 m pèse environ 280 g et coûte environ 1,80 €. Chaque ticket papier représente aussi environ 2 g de CO₂e et 5 cl d'eau (selon sa longueur). En arbres, 1 000 tickets représentent environ 0,02 arbre : ça ne compte vraiment que pour les grands magasins. Les chiffres réels dépendent de votre papier et de vos fournisseurs.", "Zo rekenen we: een standaard kasticket is 80 mm breed en ongeveer 20 cm lang, op thermisch papier van 48 g/m², dus ongeveer 0,8 g. Een rol van 76 m weegt ongeveer 280 g en kost ongeveer € 1,80. Elk papieren kasticket betekent ook ongeveer 2 g CO₂e en 5 cl water (afhankelijk van de lengte). In bomen is 1.000 kastickets ongeveer 0,02 boom: dat telt pas echt mee voor grote winkels. Echte cijfers hangen af van je papier en leveranciers."], "A store printing 2,000 receipts a day goes through about 160 paper rolls a month, roughly €280 (our estimate, thermal rolls at about €1.80). Every scan is one receipt less.": ["Un magasin qui imprime 2 000 tickets par jour utilise environ 160 rouleaux par mois, soit environ 280 € (notre estimation, rouleaux thermiques à environ 1,80 €). Chaque scan, c'est un ticket de moins.", "Een winkel die 2.000 kastickets per dag afdrukt, verbruikt ongeveer 160 papierrollen per maand, zo'n € 280 (onze schatting, thermische rollen aan ongeveer € 1,80). Elke scan is een kasticket minder."]});
   const REV = { fr: new Map(), nl: new Map() };
   for (const [k, v] of Object.entries(D)) { REV.fr.set(v[0], k); REV.nl.set(v[1], k); }
